@@ -1,1 +1,1 @@
-A snowman of maximum height 5cm, and radius of its largest ball not exceeding 2.5cm.
+A horned pegasus of body length 15cm, wingspan 10cm, and wings tilted 20 degrees upwards. Include details like eyes, mouth, hooves, textured horns, wings, and tails. The pegasus should look very majestic.

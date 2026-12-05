@@ -1,6 +1,10 @@
 import os
 from dotenv import load_dotenv
+import sys
+print(sys.path)
+sys.path.append("C:/Users/User/Createl/Planning")
 from Planning.generate_component_specs import generate_component_specs
+
 
 load_dotenv()
 api_key = os.getenv("HackClub_Key")

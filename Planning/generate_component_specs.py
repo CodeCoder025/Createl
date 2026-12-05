@@ -4,6 +4,7 @@ import json
 from openrouter import OpenRouter
 from planning_output_schema import DesignerAgentResponse
 
+
 def generate_component_specs(api_key):
     product_specs = Path("product_specs.md").read_text(encoding="utf-8")
     component_specs_agent_prompt = Path("Agent_Prompts/component_modeller.md").read_text(encoding="utf-8")
