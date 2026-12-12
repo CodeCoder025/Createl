@@ -133,7 +133,8 @@ class SketchPath(BaseModel):
     )
 
 SweepPath = Annotated[Union[CoordinatesPath,
-                            SketchPath],
+                            SketchPath,
+                            HelixPath],
                             Field(discriminator="path_type")]
 
 class SweepFeature(ParentFeatureClass):
@@ -236,25 +237,22 @@ class ProfileDescription(BaseModel):
     profile_description :str = Field(
         description="Description of the geometry which makes up the profile"
     )
+class CircularArc(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    center : Point2D
+    radius : float = Field(gt=0)
+    start_angle_deg : float
+    end_angle_deg : float
 
 class SketchDescription(BaseModel):
     model_config = ConfigDict(extra = "forbid")
     sketch_id : str = Field(
         description="The unique ID of this sketch"
     )
-    lines : None | list[
-        list[Point2D,Point2D]
-    ] = Field(
-        description="Start and end xy coordinates of every straight line to be drawn in the sketch"
+    lines : None | list[CircularArc, list[Point2D]] = Field(
+        description="List of lines for sketch. Splines defined by an ordered list of 2D points."
     )
 
-    curves: None | list[
-        list[
-            Point2D
-        ]
-    ] = Field(
-        description="x and y coordinates of every point through which a fitted spline passes through in order of which curve should traverse them, for every curve required in the sketch"
-    )
     profiles : list[ProfileDescription] = Field(
         description="List containing labels and details of all profiles formed from sketch."
     )

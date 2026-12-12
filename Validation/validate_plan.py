@@ -1,17 +1,39 @@
 import json
 from openrouter import OpenRouter
 from pathlib import Path
-#need to enforce hard rule that sections of the json not flagged out as problematic cannot be edited!
-#agent flags out what is wrong in terms of json hierrarchy, and gives a natural-language description of how it can be rectified
-#for something missing, agent can point out in natural language but with a high level of detail such that the planner agent can rectify the plan accordingly
-#need to allow rectification agent (not suggestor agent) to insert / delete parts too!
+from Validation.validate_plan_schema import PlanValidatorSchema
 
 def validate_plan(design_plan, api_key):
-    cleint = OpenRouter(api_key=api_key, server_url = "https://ai.hackclub.com/proxy/v1")
+    client = OpenRouter(api_key=api_key, server_url = "https://ai.hackclub.com/proxy/v1")
     prompt = Path("Agent_Prompts/component_validator.md").read_text(encoding="utf-8")
     product_description = Path("product_specs.md").read_text(encoding="utf-8")
 
-    messages = [{"role":"system","message":prompt},
+    messages = [{"role":"system","content":prompt},
                 {"role":"user","content":"Product Description %s"%product_description},
                 {"role":"user","content":"Design Plan %s"%design_plan}]
-    
+    schema = PlanValidatorSchema.model_json_schema()
+
+    chat = client.chat.send(
+        model="deepseek/deepseek-v4.1-flash-1017",
+        messages=messages,
+        tools= [{"type":"function",
+                 "function":{
+                     "name":"return_validation",
+                     "description":"Returns the result of the plan validation",
+                     "parameters":schema
+                 }}],
+        tool_choice="required"
+    )
+
+    while True:
+        if not chat.choices or len(chat.choices) == 0:
+            raise RuntimeError("Plan Validation Agent Failed to Return with Tool Call!")
+        else:
+            if chat.choices[0].message.tool_calls is None or len(chat.choices[0].message.tool_calls) == 0:
+                raise RuntimeError("Plan Validation Agent Failed to Return with Tool Call!")
+            else:
+                tool_call = chat.choices[0].message.tool_calls[0]
+                output = tool_call.function.arguments
+                return output
+                
+            

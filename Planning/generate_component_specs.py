@@ -5,13 +5,14 @@ from openrouter import OpenRouter
 from planning_output_schema import DesignerAgentResponse
 
 
-def generate_component_specs(api_key):
+def generate_component_specs(api_key, messages = None):
     product_specs = Path("product_specs.md").read_text(encoding="utf-8")
     component_specs_agent_prompt = Path("Agent_Prompts/component_modeller.md").read_text(encoding="utf-8")
     
     client = OpenRouter(api_key = api_key, server_url = "https://ai.hackclub.com/proxy/v1")
-    messages = [{"role":"system", "content":component_specs_agent_prompt},
-                {"role":"user", "content":product_specs}]
+    if messages == None:
+        messages = [{"role":"system", "content":component_specs_agent_prompt},
+                    {"role":"user", "content":product_specs}]
 
     schema = DesignerAgentResponse.model_json_schema()
     tools = [{"type":"function",

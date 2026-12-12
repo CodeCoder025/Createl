@@ -89,7 +89,7 @@ EntityIssue = Annotated[Union[UnnecessaryEntityIssue,
 class PlanValidatorSchema(BaseModel):
     model_config=ConfigDict(extra="forbid")
     validation_status : Literal["pass","fail","pass_with_warnings"]
-    issues : list[EntityIssue]
+    issues : list[EntityIssue] | None
     supporting_text : str | None = Field(
         default=None,
         description= "Any other relevant correction details that cannot be represented in other parts of the schema"
