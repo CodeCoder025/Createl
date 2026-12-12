@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import sys
+import json
 print(sys.path)
 sys.path.append("C:/Users/User/Createl/Planning")
 from Planning.generate_component_specs import generate_component_specs
@@ -16,3 +17,7 @@ if __name__ == "__main__":
         raise ValueError("Unable to Retrieve API key!")
     
     generate_component_specs(api_key.strip())
+
+    design_plan = json.load("C:/Users/User/Createl/component_descriptions.json")
+
+    

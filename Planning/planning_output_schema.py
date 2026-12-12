@@ -104,6 +104,17 @@ class RevolveFeature(ParentFeatureClass):
     result_body_id: str = Field(
             description="ID of the resultant body after this feature executes. May be identical to the target body's ID if the feature modifies an existing body."
         )
+class HelixPath(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    path_type: Literal["Helix"]
+    radius : float
+    pitch: float = Field(
+        description="Axial distance travelled per complete revolution of the helix"
+    )
+    number_of_turns : int
+    intial_angle :float = Field(
+        description="The angular starting position, in degrees, of the coil"
+    )
 
 class CoordinatesPath(BaseModel):
     model_config=ConfigDict(extra="forbid")
