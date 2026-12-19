@@ -40,7 +40,7 @@ def generate_component_specs(api_key, messages = None):
                 if response.message.tool_calls[0].function.name == "return_components":
                     output = json.loads(response.message.tool_calls[0].function.arguments)
                     with open("component_descriptions.json", "w", encoding = "utf-8") as file:
-                        json.dump(response.message.tool_calls[0].function.arguments, file, indent = 4)
+                        json.dump(output, file, indent = 4)
                     return output
                 else:
                     print(response.message.tool_calls[0].function.name)

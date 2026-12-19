@@ -3,14 +3,15 @@ from openrouter import OpenRouter
 from pathlib import Path
 from Validation.validate_plan_schema import PlanValidatorSchema
 
-def validate_plan(design_plan, api_key):
+def validate_plan(design_plan, validation_logs, api_key):
     client = OpenRouter(api_key=api_key, server_url = "https://ai.hackclub.com/proxy/v1")
     prompt = Path("Agent_Prompts/component_validator.md").read_text(encoding="utf-8")
     product_description = Path("product_specs.md").read_text(encoding="utf-8")
 
     messages = [{"role":"system","content":prompt},
-                {"role":"user","content":"Product Description %s"%product_description},
-                {"role":"user","content":"Design Plan %s"%design_plan}]
+                {"role":"system","content":str(validation_logs)},
+                {"role":"user","content":"Product Description: %s \n\n\n Design Plan: %s"%(product_description, design_plan)}]
+    
     schema = PlanValidatorSchema.model_json_schema()
 
     chat = client.chat.send(
