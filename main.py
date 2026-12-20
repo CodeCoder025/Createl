@@ -33,8 +33,8 @@ if __name__ == "__main__":
         validation_output = json.loads(validation_output_json)
         validation_logs["validation_feedback_%s"%correction_count] = validation_output_json
 
-        with open("Agent_Logs/validation_plan_logs.txt", "a") as f:
-            f.write(str(validation_output))
+        with open("Agent_Logs/validation_plan_logs.txt", "w") as f:
+            json.dump(validation_logs, "Agent_Logs/validation_plan_logs.json")
 
         if validation_output["validation_status"] == "pass":
             break

@@ -1,1 +1,601 @@
-"{\"components\": {\"Frame\": {\"component_path\": \"Frame\", \"occurrences\": [{\"occurrence_name\": \"Frame_Occurrence\", \"rotation_angle\": 0, \"rotation_axis\": \"z\", \"position\": {\"x\": 0, \"y\": 0, \"z\": 0}}], \"sketches\": [{\"sketch_id\": \"sketch_001\", \"lines\": null, \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Closed C-shaped frame profile drawn on the YZ plane at X = 0 (sketch u = Y, v = Z). Closed polyline through the following points in order: (0, 0) -> (118, 0) -> (118, 18) -> (18, 18) -> (18, 162) -> (118, 162) -> (118, 180) -> (0, 180) -> back to (0, 0). This forms a vertical spine of 18 mm thickness (Y = 0 to 18) running the full 180 mm height, a lower arm (Z = 0 to 18) extending 100 mm in +Y, and an upper arm (Z = 162 to 180) extending 100 mm in +Y. The open throat between the arms spans Z = 18 to 162 and Y = 18 to 118.\"}]}, {\"sketch_id\": \"sketch_002\", \"lines\": [{\"center\": {\"x\": 0, \"y\": 105.5}, \"radius\": 6.7, \"start_angle_deg\": 0, \"end_angle_deg\": 360}], \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Full circle of diameter 13.4 mm centred at X = 0, Y = 105.5, drawn on the horizontal plane at Z = 18 (the upper face of the lower frame arm). This circle represents the threaded screw opening (internal-thread clearance bore) in the lower arm, sized to give 0.2 mm radial clearance on the screw's 13 mm root diameter while the 16 mm thread crests engage the arm material.\"}]}], \"features\": [{\"feature_id\": \"feature_001\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_001\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 25, \"direction\": \"symmetric\", \"operation\": \"new_body\", \"taper_angle_deg\": 0, \"target_body_id\": null, \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_002\", \"feature_type\": \"fillet\", \"edges\": [{\"body_ID\": \"body_001\", \"edge_description\": \"Concave edge at the junction of the lower arm's upper (throat-facing) face at Z = 18 and the spine's throat-facing face at Y = 18; runs along the X direction from X = -12.5 to X = +12.5 at (Y = 18, Z = 18).\"}, {\"body_ID\": \"body_001\", \"edge_description\": \"Concave edge at the junction of the upper arm's lower (throat-facing) face at Z = 162 and the spine's throat-facing face at Y = 18; runs along the X direction from X = -12.5 to X = +12.5 at (Y = 18, Z = 162).\"}], \"radius_mm\": 20, \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_003\", \"feature_type\": \"fillet\", \"edges\": [{\"body_ID\": \"body_001\", \"edge_description\": \"Convex edge between the lower arm's front end face (Y = 118) and its bottom face (Z = 0); runs along the X direction from X = -12.5 to X = +12.5 at (Y = 118, Z = 0).\"}, {\"body_ID\": \"body_001\", \"edge_description\": \"Convex edge between the upper arm's front end face (Y = 118) and its top face (Z = 180); runs along the X direction from X = -12.5 to X = +12.5 at (Y = 118, Z = 180).\"}], \"radius_mm\": 3, \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_004\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_002\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 20, \"direction\": \"negative\", \"operation\": \"cut\", \"taper_angle_deg\": 0, \"target_body_id\": \"body_001\", \"result_body_id\": \"body_001\"}]}, \"FixedJaw\": {\"component_path\": \"FixedJaw\", \"occurrences\": [{\"occurrence_name\": \"FixedJaw_Occurrence\", \"rotation_angle\": 0, \"rotation_axis\": \"z\", \"position\": {\"x\": 0, \"y\": 105.5, \"z\": 153}}], \"sketches\": [{\"sketch_id\": \"sketch_001\", \"lines\": null, \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Rectangle on the horizontal plane at local Z = -9 (sketch u = X, v = Y) with corners (-15, -12.5), (15, -12.5), (15, 12.5), (-15, 12.5), forming a 30 mm wide (X) by 25 mm deep (Y) rectangular profile centred on the component origin.\"}]}], \"features\": [{\"feature_id\": \"feature_001\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_001\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 18, \"direction\": \"positive\", \"operation\": \"new_body\", \"taper_angle_deg\": 0, \"target_body_id\": null, \"result_body_id\": \"body_001\"}]}, \"MovableJaw\": {\"component_path\": \"MovableJaw\", \"occurrences\": [{\"occurrence_name\": \"MovableJaw_Occurrence\", \"rotation_angle\": 0, \"rotation_axis\": \"z\", \"position\": {\"x\": 0, \"y\": 105.5, \"z\": 125}}], \"sketches\": [{\"sketch_id\": \"sketch_001\", \"lines\": null, \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Rectangle on the horizontal plane at local Z = -9 (sketch u = X, v = Y) with corners (-15, -12.5), (15, -12.5), (15, 12.5), (-15, 12.5), forming a 30 mm wide (X) by 25 mm deep (Y) rectangular profile centred on the component origin. The extruded top face (local Z = +9) is the upper clamping contact face.\"}]}], \"features\": [{\"feature_id\": \"feature_001\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_001\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 18, \"direction\": \"positive\", \"operation\": \"new_body\", \"taper_angle_deg\": 0, \"target_body_id\": null, \"result_body_id\": \"body_001\"}]}, \"ClampingScrew\": {\"component_path\": \"ClampingScrew\", \"occurrences\": [{\"occurrence_name\": \"ClampingScrew_Occurrence\", \"rotation_angle\": 0, \"rotation_axis\": \"z\", \"position\": {\"x\": 0, \"y\": 105.5, \"z\": 33}}], \"sketches\": [{\"sketch_id\": \"sketch_001\", \"lines\": [{\"center\": {\"x\": 0, \"y\": 0}, \"radius\": 6.5, \"start_angle_deg\": 0, \"end_angle_deg\": 360}], \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Full circle of diameter 13 mm (minor/root diameter of the thread) centred on the screw axis at the local origin, drawn on the horizontal plane at local Z = -75, which is the bottom end of the 150 mm long screw shaft.\"}]}, {\"sketch_id\": \"sketch_002\", \"lines\": null, \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Triangular thread cross-section drawn on the XZ plane (local Y = 0, sketch u = X, v = Z) at the start of the helical path. Vertices: (6.5, -46.5), (6.5, -43.5), (8.0, -45.0). The 3 mm long base lies on the shaft surface at radius 6.5 mm (diameter 13 mm) and the apex reaches radius 8.0 mm, giving a thread of 3 mm pitch and 16 mm major diameter. The profile is placed at the helix start point (X = 6.5, Y = 0, local Z = -45).\"}]}, {\"sketch_id\": \"sketch_003\", \"lines\": [{\"center\": {\"x\": 0, \"y\": -63}, \"radius\": 3.1, \"start_angle_deg\": 0, \"end_angle_deg\": 360}], \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Full circle of diameter 6.2 mm centred on the screw axis at local Y = 0, Z = -63 (12 mm above the screw's bottom face at local Z = -75), drawn on a plane normal to the X axis at local X = -6.5 (sketch u = Y, v = Z). This circle represents the transverse through-bore that receives the \u00d86 mm handle with 0.1 mm radial running clearance.\"}]}], \"features\": [{\"feature_id\": \"feature_001\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_001\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 150, \"direction\": \"positive\", \"operation\": \"new_body\", \"taper_angle_deg\": 0, \"target_body_id\": null, \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_002\", \"feature_type\": \"sweep\", \"profile\": {\"sketch_ID\": \"sketch_002\", \"profile_id\": \"profile_001\"}, \"sweep_path\": {\"path_type\": \"Helix\", \"radius\": 6.5, \"pitch\": 3, \"number_of_turns\": 40, \"intial_angle\": 0}, \"operation\": \"join\", \"target_body_id\": \"body_001\", \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_003\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_003\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 13, \"direction\": \"positive\", \"operation\": \"cut\", \"taper_angle_deg\": 0, \"target_body_id\": \"body_001\", \"result_body_id\": \"body_001\"}]}, \"PressurePad\": {\"component_path\": \"PressurePad\", \"occurrences\": [{\"occurrence_name\": \"PressurePad_Occurrence\", \"rotation_angle\": 0, \"rotation_axis\": \"z\", \"position\": {\"x\": 0, \"y\": 105.5, \"z\": 112}}], \"sketches\": [{\"sketch_id\": \"sketch_001\", \"lines\": [{\"center\": {\"x\": 0, \"y\": 0}, \"radius\": 12.5, \"start_angle_deg\": 0, \"end_angle_deg\": 360}], \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Full circle of diameter 25 mm centred on the component origin, drawn on the horizontal plane at local Z = -4, which is the bottom face of the 8 mm thick disc.\"}]}], \"features\": [{\"feature_id\": \"feature_001\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_001\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 8, \"direction\": \"positive\", \"operation\": \"new_body\", \"taper_angle_deg\": 0, \"target_body_id\": null, \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_002\", \"feature_type\": \"fillet\", \"edges\": [{\"body_ID\": \"body_001\", \"edge_description\": \"Circular edge at the top flat face of the disc, at local Z = +4, diameter 25 mm, where the flat face meets the cylindrical rim.\"}, {\"body_ID\": \"body_001\", \"edge_description\": \"Circular edge at the bottom flat face of the disc, at local Z = -4, diameter 25 mm, where the flat face meets the cylindrical rim.\"}], \"radius_mm\": 1.5, \"result_body_id\": \"body_001\"}]}, \"Handle\": {\"component_path\": \"Handle\", \"occurrences\": [{\"occurrence_name\": \"Handle_Occurrence\", \"rotation_angle\": 0, \"rotation_axis\": \"z\", \"position\": {\"x\": 0, \"y\": 105.5, \"z\": -30}}], \"sketches\": [{\"sketch_id\": \"sketch_001\", \"lines\": [{\"center\": {\"x\": 0, \"y\": 0}, \"radius\": 3, \"start_angle_deg\": 0, \"end_angle_deg\": 360}], \"profiles\": [{\"profile_id\": \"profile_001\", \"profile_description\": \"Full circle of diameter 6 mm centred on the component origin, drawn on the YZ plane at local X = -50 (sketch u = Y, v = Z), which is the left end of the 100 mm long handle rod.\"}]}], \"features\": [{\"feature_id\": \"feature_001\", \"feature_type\": \"extrude\", \"profile\": {\"sketch_ID\": \"sketch_001\", \"profile_id\": \"profile_001\"}, \"distance_mm\": 100, \"direction\": \"positive\", \"operation\": \"new_body\", \"taper_angle_deg\": 0, \"target_body_id\": null, \"result_body_id\": \"body_001\"}, {\"feature_id\": \"feature_002\", \"feature_type\": \"fillet\", \"edges\": [{\"body_ID\": \"body_001\", \"edge_description\": \"Circular edge at the left end of the handle rod, at local X = -50, diameter 6 mm, where the flat end face meets the cylindrical surface.\"}, {\"body_ID\": \"body_001\", \"edge_description\": \"Circular edge at the right end of the handle rod, at local X = +50, diameter 6 mm, where the flat end face meets the cylindrical surface.\"}], \"radius_mm\": 2.5, \"result_body_id\": \"body_001\"}]}}, \"assembly_instructions\": \"GLOBAL COORDINATE SYSTEM: Z is vertical and coincides with the screw axis direction; +Y runs from the frame spine towards the jaw tips (throat depth direction); X is the transverse/width direction.\\n\\n1. FRAME (position 0,0,0; no rotation). The C-frame is a single rigid body: a 25 mm wide (X), 18 mm thick spine running from Z = 0 to Z = 180, an upper arm at Z = 162 to 180 and a lower arm at Z = 0 to 18, both arms extending 100 mm in +Y (to Y = 118). The concave throat transitions are filleted at R20, giving a smooth curved connection into both arms. A 13.4 mm clearance opening representing the internal thread is cut vertically through the lower arm at X = 0, Y = 105.5. Place at the assembly origin.\\n\\n2. FIXED JAW (position 0, 105.5, 153; no rotation). Its top face (Z = 162) mates flush against the underside of the frame's upper arm, and it hangs downward so that its lower face at Z = 144 is the flat stationary clamping face, perpendicular to the screw axis. Bond/weld or otherwise rigidly join it to the frame so that the joint has zero degrees of freedom. The jaw spans X = -15 to +15 and Y = 93 to 118, i.e. it sits at the inner end of the upper arm and is centred on the screw axis.\\n\\n3. CLAMPING SCREW (position 0, 105.5, 33; no rotation). The 150 mm long M16-style screw (13 mm root diameter, 16 mm major diameter, 3 mm pitch thread modelled over the upper 120 mm) is coaxial with the lower-arm opening at X = 0, Y = 105.5. It occupies Z = -42 to Z = 108, so it passes through the lower arm (Z = 0 to 18), protrudes 42 mm below the frame, and its upper end terminates at Z = 108. Constrain it with a revolute (cylindrical) joint about the Z axis relative to the frame and with a threaded/helical mechanical joint of 3 mm lead (one revolution = 3 mm axial travel), so the screw can rotate freely while advancing or retracting axially. Do NOT rigidly lock this degree of freedom. Near its lower end the screw has a transverse \u00d86.2 mm through-bore running along X at global Z = -30 (local Z = -63, i.e. 12 mm above the screw's bottom face), which receives the handle.\\n\\n4. PRESSURE PAD (position 0, 105.5, 112; no rotation). The 25 mm diameter, 8 mm thick disc is coaxial with the screw and occupies Z = 108 to 116, sitting directly on the screw's upper end (Z = 108) and directly beneath the movable jaw. Model the connection as a captive swivel joint: the pad is axially fixed to the screw tip but free to rotate about Z relative to the screw, so the screw can turn without rotating the pad against the workpiece. Its upper face at Z = 116 is flat and perpendicular to the screw axis.\\n\\n5. MOVABLE JAW (position 0, 105.5, 125; no rotation). The 30 x 25 x 18 mm block occupies Z = 116 to 134 and rests on top of the pressure pad. Its upper face at Z = 134 is the flat moving clamping face, parallel to the fixed jaw face at Z = 144 and directly below it (10 mm nominal jaw gap in the as-shown position). Couple the movable jaw to the pad/screw tip so that it translates with the screw along Z but does not rotate: use a translational (slider) joint along Z to the frame, or a rigid joint to the swivelling pad. It must remain parallel to the fixed jaw throughout its travel and must not contact the frame within its operating range.\\n\\n6. HANDLE (position 0, 105.5, -30; no rotation). The 100 mm long, 6 mm diameter rod runs along the X axis, centred on the screw axis, and passes through the transverse \u00d86.2 mm through-bore near the lower end of the screw (12 mm above the screw's bottom face), extending approximately 50 mm to each side. The 0.1 mm radial clearance gives a sliding fit; the handle is free to slide axially through that hole while remaining rotationally coupled to the screw. Model it as a cylindrical/slider joint along X relative to the screw.\\n\\nVERIFICATION: The screw axis passes through the centre of both jaws and the centre of the threaded lower-arm opening. The fixed jaw (Z = 144 face) and movable jaw (Z = 134 face) are vertically aligned and face one another with flat, parallel contact faces. The throat region between the arms (Y = 18 to 93, Z = 18 to 144) remains clear for workpiece insertion, and the handle is fully clear of the frame below Z = 0. The handle now passes through a real bore in the screw rather than intersecting solid metal. The assembly preserves the intended degrees of freedom: screw rotation and axial translation, pad and jaw rotation-free translation with the screw, and axial sliding of the handle.\"}"
+{
+    "components": {
+        "Frame": {
+            "component_path": "Frame",
+            "occurrences": [
+                {
+                    "occurrence_name": "Frame:1",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_frame_profile",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "profile_frame_c",
+                            "profile_description": "Closed C-shaped planar profile on a plane perpendicular to X (drawn in the Y-Z plane). Outline (mm): spine at Y=-25..0 spanning Z=0..180; lower arm Z=0..25 extending to Y=100; upper arm Z=155..180 extending to Y=100; throat notch opening toward +Y occupying Y=0..100, Z=25..155. Each arm is 25 mm tall in Z, throat depth is 100 mm in Y, overall height is 180 mm. Outer transitions (back and arm corners) are rounded. Extruded 18 mm symmetric about the X axis (X=-9..+9) to create the single continuous C-frame body, giving the spine (Y=-25..0, Z=0..180), lower arm (Y=-25..100, Z=0..25), upper arm (Y=-25..100, Z=155..180) and open throat (Y=0..100, Z=25..155)."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_frame_hole",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 6.65,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_frame_hole",
+                            "profile_description": "Circle of diameter 13.3 (radius 6.65) on the plane of the lower arm at Z=0 (and coaxial through the arm to Z=25), centered at X=0, Y=87.5, coaxial with the clamping screw. This is the tap-drill (minor / internal-thread crest) bore for the mating internal thread, cut straight through the full 25 mm lower arm (Z=0..25) in the +Z direction."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_frame_thread",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "profile_frame_thread",
+                            "profile_description": "Internal thread groove cross-section (small triangular/trapezoidal profile) spanning radial 6.65..8.2 mm about the screw axis (X=0, Y=87.5), on a horizontal plane at Z=0. Swept helically to cut the internal thread into the wall of the drilled bore: minor/crest diameter ~13.3 mm (radius 6.65), major/root diameter ~16.4 mm (radius 8.2), pitch 3 mm, single start, right hand, SAME hand as the external thread, ~9 turns through the full 25 mm arm thickness (Z=0..25, over-running harmlessly to Z=27). The internal major (root, r8.2) clears the 16 mm external crest (r8) and the internal minor (crest, r6.65) clears the ~13 mm external root (r6.5) so the flanks mesh with only normal thread clearance. Angular phase is synchronised with the external thread: the screw's helical sweep start angle is set to 60 deg so that at Z=0 the external crest centre coincides with this internal groove centre (both helices 3 mm pitch, single start, identical hand)."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_frame_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_frame_profile",
+                        "profile_id": "profile_frame_c"
+                    },
+                    "distance_mm": 18,
+                    "direction": "symmetric",
+                    "operation": "new_body",
+                    "result_body_id": "body_frame_001"
+                },
+                {
+                    "feature_id": "feature_frame_hole_cut",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_frame_hole",
+                        "profile_id": "profile_frame_hole"
+                    },
+                    "distance_mm": 25,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "target_body_id": "body_frame_001",
+                    "result_body_id": "body_frame_001"
+                },
+                {
+                    "feature_id": "feature_frame_thread",
+                    "feature_type": "sweep",
+                    "profile": {
+                        "sketch_ID": "sketch_frame_thread",
+                        "profile_id": "profile_frame_thread"
+                    },
+                    "sweep_path": {
+                        "path_type": "Helix",
+                        "radius": 7.4,
+                        "pitch": 3,
+                        "number_of_turns": 9,
+                        "intial_angle": 0
+                    },
+                    "operation": "cut",
+                    "target_body_id": "body_frame_001",
+                    "result_body_id": "body_frame_001"
+                }
+            ]
+        },
+        "FixedJaw": {
+            "component_path": "FixedJaw",
+            "occurrences": [
+                {
+                    "occurrence_name": "FixedJaw:1",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_fixedjaw",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "profile_fixedjaw",
+                            "profile_description": "Rectangle 30 mm (X) by 25 mm (Y) on a horizontal plane at Z=137, centered at X=0, Y=87.5, spanning X=-15..15, Y=75..100. Extruded 18 mm in +Z to form the fixed jaw block spanning Z=137..155; top face at Z=155 mates the underside of the upper frame arm and the bottom face at Z=137 is the fixed clamping surface."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_fixedjaw_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_fixedjaw",
+                        "profile_id": "profile_fixedjaw"
+                    },
+                    "distance_mm": 18,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "result_body_id": "body_fixedjaw"
+                }
+            ]
+        },
+        "MovableJaw": {
+            "component_path": "MovableJaw",
+            "occurrences": [
+                {
+                    "occurrence_name": "MovableJaw:1",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_movablejaw",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "profile_movablejaw",
+                            "profile_description": "Rectangle 30 mm (X) by 25 mm (Y) on a horizontal plane at Z=97, centered at X=0, Y=87.5, spanning X=-15..15, Y=75..100. Extruded 18 mm in +Z to form the movable jaw block spanning Z=97..115; upper contact face at Z=115 (facing the fixed jaw at Z=137, leaving the 22 mm clamping gap) and lower face at Z=97 resting on the pressure pad."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_movablejaw_recess",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 9.9,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_movablejaw_recess",
+                            "profile_description": "Circle of diameter 19.8 (radius 9.9) on the underside of the movable jaw at Z=97, centered at X=0, Y=87.5, coaxial with the screw and pad. Cut 1 mm upward (Z=97..98) to form a shallow recess that receives the pad's \u00d820 top boss, forming a 0.1 mm radial interference press fit over the \u00d820 pad boss so the pad and jaw are rigidly joined and translate together as one unit in both the clamp and release directions."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_movablejaw_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_movablejaw",
+                        "profile_id": "profile_movablejaw"
+                    },
+                    "distance_mm": 18,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "result_body_id": "body_movablejaw"
+                },
+                {
+                    "feature_id": "feature_movablejaw_recess",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_movablejaw_recess",
+                        "profile_id": "profile_movablejaw_recess"
+                    },
+                    "distance_mm": 1,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "target_body_id": "body_movablejaw",
+                    "result_body_id": "body_movablejaw"
+                }
+            ]
+        },
+        "PressurePad": {
+            "component_path": "PressurePad",
+            "occurrences": [
+                {
+                    "occurrence_name": "PressurePad:1",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_pressurepad",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 12.5,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_pressurepad",
+                            "profile_description": "Circle of diameter 25 (radius 12.5) on a horizontal plane at Z=89, centered at X=0, Y=87.5, coaxial with the screw axis. Extruded 8 mm in +Z to form the swivel pressure disc spanning Z=89..97, sitting directly beneath the movable jaw."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_pressurepad_boss",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 10.0,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_pressurepad_boss",
+                            "profile_description": "Circle of diameter 20 (radius 10) at Z=97, centered at X=0, Y=87.5. Extruded 1 mm in +Z and joined (Z=97..98) to form a top locating boss that seats into the matching \u00d819.8 recess in the movable-jaw underside with a 0.1 mm radial interference, providing a press fit that keys the pad to the jaw for a rigid joint."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_pressurepad_bore",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 6.2,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_pressurepad_bore",
+                            "profile_description": "Circle of diameter 12.4 (radius 6.2) at Z=89, centered at X=0, Y=87.5, coaxial with the screw. Cut 5 mm in +Z (Z=89..94) to form the lower bore that receives the screw neck (\u00d812) with 0.1 mm radial clearance so the screw can rotate freely about Z."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_pressurepad_counterbore",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 7.2,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_pressurepad_counterbore",
+                            "profile_description": "Circle of diameter 14.4 (radius 7.2) at Z=94, centered at X=0, Y=87.5, coaxial with the screw. Cut 2 mm in +Z (Z=94..96) to form the internal counterbore pocket that axially captures the screw retaining head (\u00d814) between its floor (Z=94) and ceiling (Z=96), transmitting force both up and down while allowing rotation."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_pressurepad_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_pressurepad",
+                        "profile_id": "profile_pressurepad"
+                    },
+                    "distance_mm": 8,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "result_body_id": "body_pressurepad"
+                },
+                {
+                    "feature_id": "feature_pressurepad_boss",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_pressurepad_boss",
+                        "profile_id": "profile_pressurepad_boss"
+                    },
+                    "distance_mm": 1,
+                    "direction": "positive",
+                    "operation": "join",
+                    "target_body_id": "body_pressurepad",
+                    "result_body_id": "body_pressurepad"
+                },
+                {
+                    "feature_id": "feature_pressurepad_bore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_pressurepad_bore",
+                        "profile_id": "profile_pressurepad_bore"
+                    },
+                    "distance_mm": 5,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "target_body_id": "body_pressurepad",
+                    "result_body_id": "body_pressurepad"
+                },
+                {
+                    "feature_id": "feature_pressurepad_counterbore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_pressurepad_counterbore",
+                        "profile_id": "profile_pressurepad_counterbore"
+                    },
+                    "distance_mm": 2,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "target_body_id": "body_pressurepad",
+                    "result_body_id": "body_pressurepad"
+                }
+            ]
+        },
+        "ClampingScrew": {
+            "component_path": "ClampingScrew",
+            "occurrences": [
+                {
+                    "occurrence_name": "ClampingScrew:1",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_screw_shaft",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 8,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_screw_shaft",
+                            "profile_description": "Circle of diameter 16 (radius 8) on a horizontal plane at Z=-61, centered at X=0, Y=87.5 (screw axis). Extruded 150 mm in +Z to form the cylindrical shaft spanning Z=-61..89."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_screw_thread",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "profile_screw_thread",
+                            "profile_description": "Thread groove cross-section (small triangular/trapezoidal profile) spanning radial 6.5..8 mm about the screw axis (X=0, Y=87.5). Swept helically (40 turns, 3 mm pitch = ~120 mm) to cut the external thread into the 16 mm shaft, covering at least Z=-25..59 and, anchored at the shaft base, the full engagement/travel zone: crest radius 8 mm (16 mm major diameter, flush with the shaft OD), root radius 6.5 mm (~13 mm minor diameter), pitch 3 mm, single start, right hand (identical hand to the internal thread). The groove is cut INTO the shaft so the crest does not exceed radius 8 mm, radially clearing the internal thread (root r8.2) of the frame. The helical sweep start angle is set to 60 deg (rather than 0 deg) so that, given the sweep is anchored at the shaft base Z=-61 and the frame's internal thread profile lies at Z=0, the external crest centre at Z=0 coincides with the frame's internal groove centre (phase synchronised: internalGroove - externalGroove = 180 deg), giving clean flank contact over the whole engaged band Z=0..25."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_screw_handlehole",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 87.5,
+                                "y": -50
+                            },
+                            "radius": 3.2,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_screw_handlehole",
+                            "profile_description": "Circle of diameter 6.4 (radius 3.2) on a plane perpendicular to X, centered at world Y=87.5, Z=-50, defining the transverse handle through-hole along the X-axis fully through the 16 mm shaft (X about -8..+8)."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_screw_neck",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 6,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_screw_neck",
+                            "profile_description": "Circle of diameter 12 (radius 6) at Z=89, centered at X=0, Y=87.5. Extruded 5 mm in +Z and joined (Z=89..94) to form the reduced neck above the threaded shaft. The step from the \u00d816 shaft (r8) down to the \u00d812 neck (r6) creates an upward-facing axial shoulder (r6..8) at Z=89 that bears on the pad underside; the neck itself (\u00d812) is outside the load-carrying thread region and gives 0.1 mm radial clearance for rotation."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sketch_screw_head",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0,
+                                "y": 87.5
+                            },
+                            "radius": 7,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_screw_head",
+                            "profile_description": "Circle of diameter 14 (radius 7) at Z=94, centered at X=0, Y=87.5. Extruded 2 mm in +Z and joined (Z=94..96) to form the retaining head that is captured inside the pad's \u00d814.4 counterbore pocket. The head is larger than the \u00d812.4 lower bore, so the screw cannot pull out; the head transmits upward force via its top face and downward force via its bottom face on the pocket floor, while the 0.1 mm radial clearance lets the screw rotate relative to the pad about Z."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_screw_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_screw_shaft",
+                        "profile_id": "profile_screw_shaft"
+                    },
+                    "distance_mm": 150,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "result_body_id": "body_screw"
+                },
+                {
+                    "feature_id": "feature_screw_thread",
+                    "feature_type": "sweep",
+                    "profile": {
+                        "sketch_ID": "sketch_screw_thread",
+                        "profile_id": "profile_screw_thread"
+                    },
+                    "sweep_path": {
+                        "path_type": "Helix",
+                        "radius": 7.25,
+                        "pitch": 3,
+                        "number_of_turns": 40,
+                        "intial_angle": 60
+                    },
+                    "operation": "cut",
+                    "target_body_id": "body_screw",
+                    "result_body_id": "body_screw"
+                },
+                {
+                    "feature_id": "feature_screw_handlehole",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_screw_handlehole",
+                        "profile_id": "profile_screw_handlehole"
+                    },
+                    "distance_mm": 18,
+                    "direction": "symmetric",
+                    "operation": "cut",
+                    "target_body_id": "body_screw",
+                    "result_body_id": "body_screw"
+                },
+                {
+                    "feature_id": "feature_screw_neck",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_screw_neck",
+                        "profile_id": "profile_screw_neck"
+                    },
+                    "distance_mm": 5,
+                    "direction": "positive",
+                    "operation": "join",
+                    "target_body_id": "body_screw",
+                    "result_body_id": "body_screw"
+                },
+                {
+                    "feature_id": "feature_screw_head",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_screw_head",
+                        "profile_id": "profile_screw_head"
+                    },
+                    "distance_mm": 2,
+                    "direction": "positive",
+                    "operation": "join",
+                    "target_body_id": "body_screw",
+                    "result_body_id": "body_screw"
+                }
+            ]
+        },
+        "Handle": {
+            "component_path": "Handle",
+            "occurrences": [
+                {
+                    "occurrence_name": "Handle:1",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_handle",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 87.5,
+                                "y": -50
+                            },
+                            "radius": 3,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_handle",
+                            "profile_description": "Circle of diameter 6 (radius 3) on a plane perpendicular to X, centered at world Y=87.5, Z=-50, coaxial with the screw cross-hole. Extruded 100 mm along X (symmetric) to form the handle rod spanning X=-50..+50, perpendicular to the screw Z-axis."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_handle_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_handle",
+                        "profile_id": "profile_handle"
+                    },
+                    "distance_mm": 100,
+                    "direction": "symmetric",
+                    "operation": "new_body",
+                    "result_body_id": "body_handle"
+                }
+            ]
+        }
+    },
+    "assembly_instructions": "All six components are modelled in a common world coordinate system. Z is vertical and coincides with the screw axis at X=0, Y=87.5; +Y points toward the open front of the C-frame; X is the width direction; units are millimetres. The frame is a C-shaped profile (spine Y=-25..0, lower arm Z=0..25, upper arm Z=155..180, throat Y=0..100, Z=25..155) extruded 18 mm symmetric in X (X=-9..+9) as a single continuous new body (feature_frame_extrude, extrude operation, symmetric, 18 mm) forming the spine, both arms and the open throat of body_frame_001. The lower-arm opening is a THREADED bore, not a plain clearance hole: the C-frame body is first drilled by a straight \u00d813.3 (radius 6.65) cut extruded +25 mm fully through Z=0..25 (feature_frame_hole_cut, cut on body_frame_001), then tapped to a nominal \u00d816 internal major (root) diameter (~\u00d816.4, radius 8.2) by a helical groove sweep (pitch 3 mm, single start, right hand, ~9 turns) cutting into body_frame_001. The clamping screw is a \u00d816 shaft from Z=-61 to Z=89 at X=0, Y=87.5 carrying an external thread (crest \u00d816 / radius 8, root \u00d813 / radius 6.5, pitch 3 mm, single start, right hand) swept over the shaft so a continuous threaded band remains engaged within the frame band Z=0..25 throughout the full \u00b122 mm jaw travel; the external crest (r8) clears the internal root (r8.2) and the external root (r6.5) clears the internal crest (r6.65), so the flanks mesh with normal thread clearance and rotation about Z is converted into axial translation along Z while the frame reacts the clamping thrust. The two helices share the same pitch (3 mm, single start) and the same hand (right hand), and their angular phase is explicitly synchronised: the screw's helical sweep start angle is set to 60 deg so that, accounting for the 61 mm offset between the screw thread anchor plane (Z=-61) and the frame's internal-thread profile plane (Z=0), the external crest centre at Z=0 coincides with the internal groove centre at Z=0 (internal groove phase minus external groove phase = 180 deg). No positional values are changed by this re-phasing. Above the threaded shaft the screw is turned down to a \u00d812 neck (r6, Z=89..94) and a \u00d814 retaining head (r7, Z=94..96). The pressure pad is a \u00d825 disc (Z=89..97) coaxial with the screw, carrying an internal stepped pocket: a lower \u00d812.4 bore (Z=89..94) that clears the neck (free rotation) and an upper \u00d814.4 counterbore pocket (Z=94..96) that captures the head. When the screw advances (+Z) the head top and the shaft shoulder bear upward on the pad; when it retracts (-Z) the head bottom bears downward on the counterbore floor, so axial force is transmitted in BOTH directions while the pad is free to swivel about Z \u2014 a captive swivel coupling (the head is retained as a collar/snap ring when the pad is assembled onto the neck). The pad's top boss (\u00d820, Z=97..98) seats into a matching \u00d819.8 recess (radius 9.9) in the underside of the movable jaw (Z=97..115), giving a 0.1 mm radial interference press fit; the pad and jaw are rigidly joined at this seat so they translate together as one unit in both the clamp and release directions (positive retention drives the jaw downward when the screw retracts). The pad top face at Z=97 remains in full face contact with the jaw underside at Z=97, and this press fit does not affect the pad's separate coaxial internal swivel geometry (\u00d812.4 bore at Z=89..94 and \u00d814.4 counterbore at Z=94..96), which stays clearanced by 0.2 mm diametral relative to the screw neck \u00d812 and retaining head \u00d814 so the screw can rotate about Z. The movable jaw (30x25x18, Z=97..115) presents its top contact face at Z=115 toward the fixed jaw face at Z=137, leaving the 22 mm clamping gap; the fixed jaw (30x25x18, Z=137..155) mates the underside of the upper arm. The handle is a \u00d86, 100 mm rod along X through the \u00d86.4 cross-hole at Y=87.5, Z=-50. The handle slides axially in the cross-hole, the screw rotates about Z and advances/retracts through the threaded frame bore, the captive swivel pad swivels without turning the jaw, and the pad+jaw translate axially while staying parallel to the fixed jaw. Threads are represented in simplified geometric form while retaining the \u00d816 external major diameter, the \u00d813.3/\u00d816.4 internal thread, 3 mm pitch, and vertical orientation."
+}
