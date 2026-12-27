@@ -9,17 +9,17 @@ import json
 from dotenv import load_dotenv
 import os
 
-async def model_components(api_key):
+async def model_components(api_key, messages = None):
     async with FusionMCP() as fusion:
         output = await fusion.session.list_tools() #there is a bit of mismatch between openrouter tool formatting and that returned
         tools = []
-        for tool in output:
-            if tool[0] != "tools":
+        for data in output: #some metadata returned too in output, so we filter
+            if data[0] != "tools":
                 continue
             else:
-                raw_tools = tool[1]
+                raw_tools = data[1] 
 
-        for tool in raw_tools: #or try list(raw_tools)
+        for tool in raw_tools:
             tools.append({"type":"function",
                           "function":{
                               "name":tool.name,
@@ -33,14 +33,15 @@ async def model_components(api_key):
                           "description":"called when modelling is complete",
                           "parameters":None
                       }})
-        client = OpenRouter(api_key=api_key, server_url="https://ai.hackclub.com/proxy/v1")
+        client = OpenRouter(api_key=api_key, server_url="https://openrouter.ai/api/v1")
 
         instruction = Path("Agent_Prompts/component_modeller.md").read_text(encoding="utf-8")
         
         with open("component_descriptions.json", "r") as file:
             modelling_instructions = json.load(file)
 
-        messages = [{"role":"system", "content":instruction},
+        if messages == None:
+            messages = [{"role":"system", "content":instruction},
                     {"role":"user","content":json.dumps(modelling_instructions)}]
 
         while True:
@@ -59,7 +60,3 @@ async def model_components(api_key):
                     arguments = json.loads(tool_call.function.arguments)
                     result = await fusion.session.call_tool(tool_name, arguments=arguments)
                     messages.append({"role":"tool","tool_call_id":tool_call.id,"content":str(result.content)})
-
-load_dotenv()
-api_key = os.getenv("HackClub_Key")
-asyncio.run(model_components(api_key))

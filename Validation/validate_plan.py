@@ -4,7 +4,7 @@ from pathlib import Path
 from Validation.validate_plan_schema import PlanValidatorSchema
 
 def validate_plan(design_plan, validation_logs, api_key):
-    client = OpenRouter(api_key=api_key, server_url = "https://ai.hackclub.com/proxy/v1")
+    client = OpenRouter(api_key=api_key, server_url = "https://openrouter.ai/api/v1")
     prompt = Path("Agent_Prompts/component_validator.md").read_text(encoding="utf-8")
     product_description = Path("product_specs.md").read_text(encoding="utf-8")
 

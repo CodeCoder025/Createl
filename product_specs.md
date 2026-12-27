@@ -1,189 +1,257 @@
-# **Screw Clamp — Detailed Product Description for Createl**
+Product Description: Traditional Snowman
 
-## **1. Product Overview**
+1. Product Overview
+   Create a traditional, cheerful snowman consisting of three vertically stacked spherical snow sections of decreasing diameter. The snowman should have a recognisable winter appearance, featuring a black top hat, orange carrot nose, coal facial features, brown twig arms, black buttons and a red scarf.
 
-A screw clamp is a mechanical fastening and holding device designed to apply adjustable compressive force to secure an object between two opposing jaws. The clamp uses a threaded screw mechanism to convert rotational motion into linear motion, allowing the movable jaw to advance toward or retract from the fixed jaw.
+The model should be constructed as a parametric CAD assembly, with individual components represented separately in the component hierarchy wherever practical. Each component should have clearly defined dimensions, positions, orientations and geometric relationships.
 
-The device consists of a rigid structural frame, a fixed jaw, a movable jaw, a threaded clamping screw, a rotating handle, and contact pads that distribute clamping force across the workpiece. The frame provides structural support and resists deformation under load, while the screw mechanism provides controlled adjustment of the clamping distance and pressure.
+The snowman should stand upright on a flat horizontal surface without requiring external support.
 
-The clamp is intended for applications such as woodworking, metalworking, assembly, gluing, positioning, and temporary workpiece fixation.
+Use the following coordinate convention:
 
-## **2. Main Components**
+- Global X-axis: Horizontal, left to right.
+- Global Y-axis: Front-to-back, with the snowman's face pointing towards positive Y.
+- Global Z-axis: Vertical, with the ground plane at Z = 0.
+  All dimensions are specified in millimetres.
 
-### **A. Structural Frame**
+2. Main Body
+   The main body consists of three approximately spherical snow sections stacked vertically along the global Z-axis. Each section should be centred on the same vertical axis (X = 0, Y = 0).
+   2.1 Bottom Snowball
 
-The frame is the primary load-bearing structure of the clamp. It forms a rigid C-shaped profile with an open throat, allowing objects to be inserted between the fixed and movable jaws.
+- Shape: Spherical solid.
+- Diameter: 160 mm.
+- Radius: 80 mm.
+- Centre position: (0, 0, 80).
+- The bottommost point must touch the ground plane at Z = 0.
+- This section forms the primary supporting base of the snowman.
+- The surface should have subtle irregularities to imitate compacted snow, rather than appearing perfectly manufactured.
+  2.2 Middle Snowball
+- Shape: Approximately spherical solid.
+- Diameter: 120 mm.
+- Radius: 60 mm.
+- Centre position: (0, 0, 190).
+- The section should overlap slightly with the bottom snowball to create a visually connected assembly.
+- This section forms the snowman's torso.
+- Its surface should have a similar white, slightly irregular snow texture.
+  2.3 Head Snowball
+- Shape: Approximately spherical solid.
+- Diameter: 85 mm.
+- Radius: 42.5 mm.
+- Centre position: (0, 0, 270).
+- The head should overlap slightly with the middle snowball.
+- Its surface should be approximately spherical, with subtle imperfections.
+- The head should be sufficiently exposed to accommodate the facial features and hat.
+  The three sections must remain vertically aligned, with the bottom snowball being the largest and the head being the smallest.
 
-- Geometry: A thick, elongated C-shaped body with a curved or rounded outer transition connecting the upper and lower arms.
-- Cross-section: Rectangular or slightly rounded rectangular, with a substantial thickness to resist bending and torsional deformation.
-- Upper arm: Extends inward from the upper end of the frame and terminates in the fixed jaw.
-- Lower arm: Extends inward from the lower end of the frame and supports the threaded screw assembly.
-- Throat: The open region between the two arms, providing clearance for the workpiece.
-- Material: Cast iron, steel, or another rigid structural metal.
-- Surface: Smooth external surfaces with rounded edges and no sharp corners.
+3. Facial Features
+   All facial features must be positioned on the forward-facing surface of the head, oriented towards the positive Y direction.
+   3.1 Eyes
 
-The frame should be modeled as a single continuous rigid body. Its curved connecting section should transition smoothly into both arms without abrupt discontinuities.
+- Quantity: 2.
+- Shape: Small spherical solids.
+- Diameter: 8 mm each.
+- Material: Black coal.
+- Approximate centre positions:
+  - Left eye: (-15, 34, 285).
+  - Right eye: (15, 34, 285).
+- The eyes must be symmetrically positioned about the X = 0 plane.
+- They should be located in the upper half of the head.
+- Each eye should be partially embedded into the snow surface, with enough of the spherical solid exposed to remain visually distinguishable.
+  3.2 Nose
+- Quantity: 1.
+- Shape: Elongated tapered cone resembling a carrot.
+- Length: 35 mm.
+- Base diameter: 12 mm.
+- Tip diameter: Approximately 1 mm.
+- Material: Orange carrot.
+- Position: Centred horizontally between the two eyes, slightly below their vertical level.
+- Orientation: Projects outwards from the front of the head along the positive Y-axis.
+- The wider base must be embedded into the head, while the pointed end remains exposed.
+  The nose should have a smooth, continuous taper from its wide base to its narrow tip.
+  3.3 Mouth
+- Shape: Arrangement of small spherical coal pieces.
+- Quantity: 5.
+- Diameter: 5 mm each.
+- Material: Black coal.
+- Position: Below the nose on the forward-facing surface of the head.
+- Arrangement: The five pieces should form a shallow upward-curving arc.
+- The arrangement should be approximately symmetrical about the X = 0 plane.
+- Each coal piece should be partially embedded into the snow surface.
+  The mouth should create a friendly smiling expression.
 
-### **B. Fixed Jaw**
+4. Arms
+   The snowman should have two brown twig-like arms extending from opposite sides of the middle snowball.
+   4.1 Left Arm
 
-The fixed jaw is the stationary clamping surface located at the inner end of the upper frame arm.
+- Shape: Cylindrical branch.
+- Length: 100 mm.
+- Diameter: 12 mm.
+- Material: Brown wood.
+- Approximate attachment position: (-52, 0, 195).
+- Orientation: Extends diagonally upwards and outwards from the left side of the torso.
+- The branch should penetrate slightly into the middle snowball to create a secure-looking connection.
+- Its exposed end should be rounded rather than sharply cut.
+  4.2 Right Arm
+- Shape: Cylindrical branch.
+- Length: 100 mm.
+- Diameter: 12 mm.
+- Material: Brown wood.
+- Approximate attachment position: (52, 0, 195).
+- Orientation: Extends diagonally upwards and outwards from the right side of the torso.
+- Its orientation should approximately mirror the left arm across the X = 0 plane.
+- The branch should penetrate slightly into the middle snowball.
+  Both arms should remain clearly distinguishable from the snow body and should not intersect the head or scarf.
 
-- Shape: A thick rectangular or slightly rounded block projecting inward from the frame.
-- Orientation: Its clamping face is perpendicular to the longitudinal axis of the screw.
-- Position: Located directly above the movable jaw and aligned with the screw's direction of travel.
-- Contact surface: A flat, horizontal face that engages the upper surface of the workpiece.
-- Construction: Integral with the frame or rigidly attached to it.
+5. Buttons
+   Three black coal buttons should be arranged vertically along the forward-facing surface of the middle snowball.
 
-The fixed jaw should be sufficiently thick to distribute the applied load into the frame without excessive localized deformation.
+- Quantity: 3.
+- Shape: Spherical solids.
+- Diameter: 10 mm each.
+- Material: Black coal.
+- Horizontal position: X = 0.
+- Approximate vertical positions:
+  - Upper button: Z = 225 mm.
+  - Middle button: Z = 200 mm.
+  - Lower button: Z = 175 mm.
+- The buttons should be evenly spaced.
+- Each button should be partially embedded into the middle snowball.
+  The buttons should be positioned along the front surface, facing positive Y, and should remain visually distinguishable from one another.
 
-### **C. Movable Jaw**
+6. Hat
+   The snowman should wear a traditional black top hat positioned on top of its head.
 
-The movable jaw is the component that travels along the screw axis to clamp or release the workpiece.
+The hat consists of two separate components: a flat circular brim and a hollow cylindrical crown.
+6.1 Hat Brim
 
-- Shape: A compact rectangular block with a flat upper contact face.
-- Orientation: The contact face is parallel to the fixed jaw's contact face.
-- Position: Located below the fixed jaw and connected to the upper end of the clamping screw.
-- Motion: Translates vertically along the screw axis as the screw rotates.
-- Contact surface: Flat and approximately equal in area to the fixed jaw's contact surface.
+- Shape: Flat annular disc.
+- Outer diameter: 100 mm.
+- Inner diameter: 45 mm.
+- Thickness: 8 mm.
+- Material: Black fabric.
+- Orientation: Horizontal, perpendicular to the global Z-axis.
+- Centre position: (0, 0, 315).
+- The brim should extend beyond the circumference of the head.
+- Its central opening should accommodate the cylindrical crown.
+  6.2 Hat Crown
+- Shape: Hollow cylindrical section.
+- Outer diameter: 60 mm.
+- Inner diameter: 50 mm.
+- Height: 65 mm.
+- Material: Black fabric.
+- Orientation: Vertical, parallel to the global Z-axis.
+- Position: Centred on the hat brim.
+- The bottom of the crown should connect to the upper surface of the brim.
+- The top should be closed by a flat circular surface.
+  The crown and brim must form a single recognisable top hat, with the crown extending vertically upwards.
 
-The movable jaw should remain perpendicular to the screw axis throughout its travel.
+7. Scarf
+   The snowman should wear a red scarf wrapped around the junction between its head and middle snowball.
 
-A swiveling contact pad may be incorporated into the movable jaw to accommodate slightly angled or uneven workpiece surfaces.
+The scarf should consist of a main collar and two hanging fabric ends.
+7.1 Main Scarf Collar
 
-### **D. Clamping Screw**
+- Shape: Curved band wrapping around the neck region.
+- Material: Red fabric.
+- Height: 25 mm.
+- Radial thickness: Approximately 8 mm.
+- Position: Approximately between Z = 225 mm and Z = 250 mm.
+- The collar should follow the curvature of the snowman's neck region.
+- It should wrap around the torso rather than forming a straight rectangular block.
+- The collar should have slightly rounded edges to resemble soft fabric.
+  The collar should appear continuous around the neck, with its front section visible beneath the head.
+  7.2 Hanging Scarf Ends
+- Quantity: 2.
+- Shape: Elongated rectangular fabric strips.
+- Material: Red fabric.
+- Length: Approximately 55 mm each.
+- Width: 18 mm.
+- Thickness: 5 mm.
+- Position: Attached to the front portion of the scarf collar.
+- Orientation: Hang downwards along the front of the middle snowball.
+- The two ends should have slightly different orientations and lengths to create a natural appearance.
+- Their edges should be slightly rounded.
+  Both scarf ends must connect to the main collar without visible gaps.
 
-The clamping screw is the main force-generating component of the clamp. It converts rotational input from the handle into controlled linear displacement.
+8. Materials and Appearance
+   Component Material Appearance
+   Bottom snowball Snow Matte white
+   Middle snowball Snow Matte white
+   Head snowball Snow Matte white
+   Left eye Coal Matte black
+   Right eye Coal Matte black
+   Nose Carrot Vivid orange
+   Mouth pieces Coal Matte black
+   Left arm Wood Natural brown
+   Right arm Wood Natural brown
+   Upper button Coal Matte black
+   Middle button Coal Matte black
+   Lower button Coal Matte black
+   Hat brim Fabric Matte black
+   Hat crown Fabric Matte black
+   Scarf collar Fabric Red
+   Scarf ends Fabric Red
+   The snow should have a slightly irregular surface, while the accessories should have relatively smooth surfaces.
 
-- Geometry: A long cylindrical shaft with an external helical thread.
-- Orientation: Vertical, with its longitudinal axis passing through the center of the movable jaw and perpendicular to both clamping faces.
-- Position: Extends upward through the threaded opening in the lower frame arm.
-- Thread: Continuous helical thread extending along the usable screw length.
-- Upper end: Connected to the movable jaw through a pivoting or swiveling joint.
-- Lower end: Terminates in a handle assembly.
+Material assignments should be applied independently to the relevant components so that their appearance can be modified without changing the underlying geometry. 9. Assembly and Geometric Constraints
+The following requirements must be satisfied in the completed model.
+9.1 Body Geometry
 
-The screw should be modeled as a cylindrical shaft with a helical thread profile. The thread may be represented geometrically or simplified for CAD performance, provided its external diameter, thread pitch, and functional orientation are retained.
+1. All three snowballs must be approximately spherical.
+2. Their centres must lie along the same vertical axis.
+3. The bottom snowball must rest on the ground plane at Z = 0.
+4. The middle snowball must overlap the bottom snowball.
+5. The head must overlap the middle snowball.
+6. The three snowballs must form a visually coherent, vertically stacked body.
+   9.2 Facial Geometry
+7. All facial features must face the positive Y direction.
+8. The two eyes must be symmetrically positioned.
+9. The nose must be centred between the eyes.
+10. The nose must not intersect either eye.
+11. The mouth must be positioned below the nose.
+12. The mouth pieces must form a symmetrical curved arrangement.
+13. All facial features must intersect the head sufficiently to avoid appearing detached.
+    9.3 Accessories
+14. Both arms must connect to the middle snowball.
+15. The arms should extend diagonally outwards and upwards.
+16. The arms should be approximately symmetrical.
+17. The three buttons must be vertically aligned.
+18. The hat brim must be horizontal.
+19. The hat crown must be centred on the brim.
+20. The crown must connect to the brim without unintended gaps.
+21. The scarf collar must wrap around the neck region.
+22. Both scarf ends must connect to the collar.
+23. The scarf must not excessively penetrate the underlying snow geometry.
+24. Accessories must not unintentionally intersect one another.
+    9.4 Overall Assembly
+25. The completed snowman must stand upright on a flat horizontal surface.
+26. All components must be positioned consistently with their intended functions.
+27. No component should be unintentionally detached from the assembly.
+28. No component should contain invalid or degenerate geometry.
+29. The model should remain recognisable as a traditional snowman when viewed from the front.
+30. Modelling Recommendations
+    The model should be constructed using standard parametric CAD operations.
+    Component Suggested CAD Operations
+    Snowballs Sphere primitives
+    Eyes Sphere primitives
+    Nose Revolve or tapered extrusion
+    Mouth Sphere primitives
+    Arms Circular sketches and extrusions
+    Buttons Sphere primitives
+    Hat brim Annular sketch and extrusion
+    Hat crown Circular sketch and extrusion
+    Scarf collar Curved sketch and sweep or extrusion
+    Scarf ends Rectangular sketches and extrusions
+    Each major component should have a descriptive name in the component hierarchy. For example, BottomSnowball, MiddleSnowball, Head, CarrotNose, LeftArm, RightArm, HatBrim, HatCrown and ScarfCollar.
 
-The screw must be able to rotate freely within the frame while advancing or retracting axially through its threaded engagement.
+Where multiple identical components exist, they should be modelled as separate occurrences or instances where appropriate. 11. Expected Final Result
+The completed model should resemble a traditional, cheerful snowman with:
 
-### **E. Swivel Pressure Pad**
-
-The pressure pad is the contact element attached to the upper end of the screw. It transmits the screw's axial force to the workpiece.
-
-- Shape: A circular disc or shallow cylindrical pad.
-- Diameter: Slightly wider than the screw's major diameter.
-- Thickness: Relatively small compared with its diameter.
-- Position: Directly beneath the movable jaw.
-- Connection: A pivoting joint or captive swivel connection that allows the screw to rotate without forcing the contact pad to rotate against the workpiece.
-- Contact surface: Flat, smooth, and perpendicular to the screw axis.
-
-The swivel pad should remain aligned with the movable jaw while allowing relative rotation between the screw and the jaw assembly.
-
-### **F. Handle**
-
-The handle provides manual torque for rotating the clamping screw.
-
-- Geometry: A straight cylindrical metal rod.
-- Orientation: Horizontal, perpendicular to the screw axis.
-- Position: Passes through a transverse hole near the lower end of the screw.
-- Length: Extends approximately equal distances on both sides of the screw's central axis.
-- End features: Rounded or slightly enlarged ends to prevent sharp edges and improve handling.
-
-The handle should be able to slide axially through the screw's transverse hole while remaining mechanically coupled to the screw for rotational motion.
-
-## **3. Assembly and Spatial Relationships**
-
-The clamp should be assembled in the following arrangement:
-
-1. The C-shaped frame forms the main rigid body.
-2. The fixed jaw projects inward from the upper arm of the frame.
-3. A threaded opening passes vertically through the lower arm.
-4. The clamping screw is inserted through this threaded opening.
-5. The movable jaw is connected to the upper end of the screw.
-6. The screw's lower end extends below the lower frame arm.
-7. The handle passes horizontally through a transverse hole near the lower end of the screw.
-
-The fixed jaw and movable jaw must be vertically aligned and face one another.
-
-The screw axis should pass approximately through the center of the movable jaw and the center of the threaded opening in the lower arm.
-
-The frame must maintain a clear internal throat between the jaws, allowing a workpiece to be inserted without interference from the screw or handle assembly.
-
-## **4. Suggested Parametric Dimensions**
-
-The following dimensions describe a medium-sized general-purpose screw clamp. They are illustrative starting values rather than dimensions for a particular commercial model.
-
-| Component    | Parameter            | Suggested Dimension |
-| ------------ | -------------------- | ------------------- |
-| Frame        | Overall height       | 180 mm              |
-| Frame        | Throat depth         | 100 mm              |
-| Frame        | Structural thickness | 18 mm               |
-| Frame        | Arm width            | 25 mm               |
-| Fixed jaw    | Width                | 30 mm               |
-| Fixed jaw    | Depth                | 25 mm               |
-| Fixed jaw    | Thickness            | 18 mm               |
-| Movable jaw  | Width                | 30 mm               |
-| Movable jaw  | Depth                | 25 mm               |
-| Movable jaw  | Thickness            | 18 mm               |
-| Screw        | Major diameter       | 16 mm               |
-| Screw        | Thread pitch         | 3 mm                |
-| Screw        | Total length         | 150 mm              |
-| Pressure pad | Diameter             | 25 mm               |
-| Pressure pad | Thickness            | 8 mm                |
-| Handle       | Diameter             | 6 mm                |
-| Handle       | Total length         | 100 mm              |
-
-## **5. Functional Behavior**
-
-The clamp operates through a screw-driven linear adjustment mechanism.
-
-When the user rotates the handle clockwise, the screw advances upward through the threaded lower arm. This pushes the movable jaw toward the fixed jaw, reducing the gap between the two contact surfaces and applying compressive force to the workpiece.
-
-When the user rotates the handle counterclockwise, the screw retracts downward, increasing the gap between the jaws and releasing the workpiece.
-
-The relationship between screw rotation and linear displacement is determined by the thread pitch.
-
-For a single-start thread with a pitch of 3 mm, one complete revolution produces approximately 3 mm of axial displacement.
-
-The frame reacts against the applied clamping force, completing the mechanical load path between the fixed jaw, workpiece, movable jaw, screw, and lower frame arm.
-
-## **6. CAD Modeling Requirements for Createl**
-
-The clamp should be represented as a multi-component assembly rather than a single monolithic solid.
-
-### **Required Components**
-
-- `Frame`: C-shaped rigid structural body.
-- `FixedJaw`: Stationary clamping surface.
-- `MovableJaw`: Translating clamping block.
-- `ClampingScrew`: Threaded cylindrical shaft.
-- `PressurePad`: Circular contact element.
-- `Handle`: Transverse cylindrical rod.
-
-### **Required Geometric Relationships**
-
-- The fixed jaw must be rigidly connected to the frame.
-- The screw must be coaxial with the threaded opening in the lower frame arm.
-- The screw must be constrained by a threaded joint or an equivalent rotational-to-linear motion relationship.
-- The movable jaw must be connected to the screw through an appropriate joint.
-- The pressure pad must be coaxial with the screw and positioned at its upper end.
-- The handle must pass through the transverse hole in the screw.
-- The handle must be perpendicular to the screw axis.
-- The movable jaw must remain parallel to the fixed jaw throughout its travel.
-- The movable jaw must not collide with the frame during its intended operating range.
-
-### **Suggested Modeling Sequence**
-
-1. Create the C-shaped frame using a sketch and extrusion, or a profile-based solid modeling operation.
-2. Create the fixed jaw as an integral frame feature or a separate block.
-3. Create the threaded screw shaft as a cylindrical component.
-4. Add the external helical thread using a thread or helix-based feature.
-5. Create the movable jaw as a rectangular solid.
-6. Create the pressure pad as a circular disc.
-7. Add the handle as a cylindrical rod.
-8. Create the threaded opening in the lower frame arm.
-9. Assemble the screw into the frame using a threaded or equivalent kinematic joint.
-10. Connect the movable jaw and pressure pad to the screw.
-11. Insert the handle into the transverse hole.
-12. Apply assembly constraints and verify clearances and operating motion.
-
-**Important design consideration:** The screw, movable jaw, and handle must not be rigidly constrained in a way that prevents the screw from rotating or translating. The assembly should preserve the clamp's intended mechanical degrees of freedom.
+- Three progressively smaller spherical snow sections.
+- A black cylindrical top hat with a wide brim.
+- Two black coal eyes.
+- A protruding orange carrot nose.
+- A five-piece coal smile.
+- Two outward-extending brown twig arms.
+- Three vertically aligned black buttons.
+- A red scarf wrapped around its neck, with two hanging ends.

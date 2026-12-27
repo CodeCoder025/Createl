@@ -3,16 +3,21 @@ from dotenv import load_dotenv
 import sys
 import json
 from pathlib import Path
+import asyncio
 print(sys.path)
 sys.path.append("C:/Users/User/Createl/Planning")
 from Planning.generate_component_specs import generate_component_specs
 from Validation.validate_plan import validate_plan
+from Validation.validate_model import validate_model
+from Modelling.model_components import model_components
 
 load_dotenv()
-api_key = os.getenv("HackClub_Key")
+api_key = os.getenv("OpenRouter_Key")
 
 if __name__ == "__main__":
     with open("Agent_Logs/validation_plan_logs.txt", "w") as f:
+        f.write("")
+    with open("Agent_Logs/validation_model_logs.txt", "w") as f:
         f.write("")
 
     if api_key is not None:
@@ -23,18 +28,19 @@ if __name__ == "__main__":
     generate_component_specs(api_key.strip())
     print("Designer Agent Has Finished Running!")
 
-    correction_count = 1
-    validation_logs = {}
+    plan_validation_count = 0
+    plan_validation_logs = {}
     while True:
+        plan_validation_count += 1
         with open("component_descriptions.json","r") as f:
             design_plan = str(json.load(f))
 
-        validation_output_json = validate_plan(design_plan, validation_logs, api_key)
+        validation_output_json = validate_plan(design_plan, plan_validation_logs, api_key)
         validation_output = json.loads(validation_output_json)
-        validation_logs["validation_feedback_%s"%correction_count] = validation_output_json
+        plan_validation_logs["validation_feedback_%s"%plan_validation_count] = validation_output_json
 
         with open("Agent_Logs/validation_plan_logs.txt", "w") as f:
-            json.dump(validation_logs, "Agent_Logs/validation_plan_logs.json")
+            json.dump(plan_validation_logs, "Agent_Logs/validation_plan_logs.json")
 
         if validation_output["validation_status"] == "pass":
             break
@@ -46,5 +52,37 @@ if __name__ == "__main__":
                                           ]
             
             generate_component_specs(api_key.strip(), messages = rectification_instructions)
-            print("Rectification Agent has Finished Correction No. %s"%correction_count)
-            correction_count += 1
+            print("Rectification Agent has Finished Correction No. %s"%plan_validation_count)
+    
+    asyncio.run(model_components(api_key))
+
+    model_validation_count = 0
+    model_validation_logs = {}
+    desired_outcome = Path("product_specs.md").read_text(encoding="utf-8")
+
+    while True:
+        model_validation_count += 1
+        validator_system_prompt = Path("Agent_Prompts/model_validator.md").read_text(encoding="utf-8")
+        validator_messages = [{"role":"system","content":validator_system_prompt},
+                              {"role":"system","content":"Validation Feedback History: %s"%str(model_validation_logs)},
+                              {"role":"user","content":"Desired Product: %s"%desired_outcome}]
+        validation_feedback = asyncio.run(validate_model(api_key, validator_messages))
+
+        if validation_feedback["state"] == "pass":
+            break
+        else:
+            model_validation_logs["validation_feedback_%s"%model_validation_count] = validation_feedback
+            with open("Agent_Logs/validation_model_logs.json", "w") as file:
+                json.dump(model_validation_logs, file)
+            print("#%s: Model Validator Agent Returned State %s"%(model_validation_count, validation_feedback["state"]))
+
+            
+            rectifier_system_instruction = Path("Agent_Prompts/model_rectifier.md").read_text(encoding="utf-8")
+        
+            rectifier_messages = [{"role":"system","content":rectifier_system_instruction},
+                        {"role":"user","content":"Changes Required: %s"%str(validation_feedback)}]
+            
+            asyncio.run(model_components(api_key, messages=rectifier_messages))
+            print("#%s: Model Rectifier Agent Finished Job"%model_validation_count)
+
+    print("Process Complete!")

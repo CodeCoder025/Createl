@@ -3,7 +3,7 @@ from mcp import ClientSession #allows for commands to actually be executed in MC
 from mcp.client.streamable_http import streamable_http_client #merely facilitates communication between program and MCP app
 
 class FusionMCP:
-    async def __aenter__(self):
+    async def __aenter__(self): #executes automatically when program enters automatically into its asynchronous context manager
         self.stack = AsyncExitStack()
         read_stream, write_stream = (await self.stack.enter_async_context(
             streamable_http_client("http://127.0.0.1:27182/mcp")
