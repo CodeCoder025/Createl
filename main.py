@@ -15,9 +15,9 @@ load_dotenv()
 api_key = os.getenv("OpenRouter_Key")
 
 if __name__ == "__main__":
-    with open("Agent_Logs/validation_plan_logs.txt", "w") as f:
+    with open("Agent_Logs/validation_plan_logs.json", "w") as f:
         f.write("")
-    with open("Agent_Logs/validation_model_logs.txt", "w") as f:
+    with open("Agent_Logs/validation_model_logs.json", "w") as f:
         f.write("")
 
     if api_key is not None:
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         validation_output = json.loads(validation_output_json)
         plan_validation_logs["validation_feedback_%s"%plan_validation_count] = validation_output_json
 
-        with open("Agent_Logs/validation_plan_logs.txt", "w", encoding = "utf-8") as f:
+        with open("Agent_Logs/validation_plan_logs.json", "w", encoding = "utf-8") as f:
             json.dump(plan_validation_logs, f, indent = 4)
 
         print("#%s: Plan Validator Agent Returned State %s"%(plan_validation_count, validation_output["validation_status"]))
