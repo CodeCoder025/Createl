@@ -1,601 +1,973 @@
 {
     "components": {
-        "Frame": {
-            "component_path": "Frame",
+        "BottomSnowball": {
+            "component_path": "Snowman/BottomSnowball",
             "occurrences": [
                 {
-                    "occurrence_name": "Frame:1",
+                    "occurrence_name": "BottomSnowball",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
                     "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 80.0
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_frame_profile",
-                    "lines": null,
-                    "profiles": [
-                        {
-                            "profile_id": "profile_frame_c",
-                            "profile_description": "Closed C-shaped planar profile on a plane perpendicular to X (drawn in the Y-Z plane). Outline (mm): spine at Y=-25..0 spanning Z=0..180; lower arm Z=0..25 extending to Y=100; upper arm Z=155..180 extending to Y=100; throat notch opening toward +Y occupying Y=0..100, Z=25..155. Each arm is 25 mm tall in Z, throat depth is 100 mm in Y, overall height is 180 mm. Outer transitions (back and arm corners) are rounded. Extruded 18 mm symmetric about the X axis (X=-9..+9) to create the single continuous C-frame body, giving the spine (Y=-25..0, Z=0..180), lower arm (Y=-25..100, Z=0..25), upper arm (Y=-25..100, Z=155..180) and open throat (Y=0..100, Z=25..155)."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_frame_hole",
+                    "sketch_id": "sketch_001",
                     "lines": [
                         {
                             "center": {
-                                "x": 0,
-                                "y": 87.5
+                                "x": 0.0,
+                                "y": 0.0
                             },
-                            "radius": 6.65,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
+                            "radius": 80.0,
+                            "start_angle_deg": -90.0,
+                            "end_angle_deg": 90.0
+                        },
+                        {
+                            "center": {
+                                "x": -2000.0,
+                                "y": 0.0
+                            },
+                            "radius": 2001.599,
+                            "start_angle_deg": -2.29,
+                            "end_angle_deg": 2.29
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_id": "profile_frame_hole",
-                            "profile_description": "Circle of diameter 13.3 (radius 6.65) on the plane of the lower arm at Z=0 (and coaxial through the arm to Z=25), centered at X=0, Y=87.5, coaxial with the clamping screw. This is the tap-drill (minor / internal-thread crest) bore for the mating internal thread, cut straight through the full 25 mm lower arm (Z=0..25) in the +Z direction."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_frame_thread",
-                    "lines": null,
-                    "profiles": [
-                        {
-                            "profile_id": "profile_frame_thread",
-                            "profile_description": "Internal thread groove cross-section (small triangular/trapezoidal profile) spanning radial 6.65..8.2 mm about the screw axis (X=0, Y=87.5), on a horizontal plane at Z=0. Swept helically to cut the internal thread into the wall of the drilled bore: minor/crest diameter ~13.3 mm (radius 6.65), major/root diameter ~16.4 mm (radius 8.2), pitch 3 mm, single start, right hand, SAME hand as the external thread, ~9 turns through the full 25 mm arm thickness (Z=0..25, over-running harmlessly to Z=27). The internal major (root, r8.2) clears the 16 mm external crest (r8) and the internal minor (crest, r6.65) clears the ~13 mm external root (r6.5) so the flanks mesh with only normal thread clearance. Angular phase is synchronised with the external thread: the screw's helical sweep start angle is set to 60 deg so that at Z=0 the external crest centre coincides with this internal groove centre (both helices 3 mm pitch, single start, identical hand)."
+                            "profile_id": "profile_001",
+                            "profile_description": "Closed semi-circular region of radius 80 in the XY plane, entirely on the +X side of the Y axis. Bounded by the r=80 semi-circular arc running from (0,-80) through (80,0) to (0,80), and closed by the near-straight arc (radius 2001.599 centred at (-2000,0)) running from (0,-80) back to (0,80) essentially along the Y axis. Revolved 360 deg about the Y axis this profile produces a solid sphere of radius 80 centred on the local origin (the tiny flat at the poles is 1.6 mm wide)."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_frame_extrude",
+                    "feature_id": "feature_001",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "sketch_001",
+                        "profile_id": "profile_001"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_001"
+                }
+            ]
+        },
+        "MiddleSnowball": {
+            "component_path": "Snowman/MiddleSnowball",
+            "occurrences": [
+                {
+                    "occurrence_name": "MiddleSnowball",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 190.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_002",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 60.0,
+                            "start_angle_deg": -90.0,
+                            "end_angle_deg": 90.0
+                        },
+                        {
+                            "center": {
+                                "x": -1500.0,
+                                "y": 0.0
+                            },
+                            "radius": 1501.199,
+                            "start_angle_deg": -2.29,
+                            "end_angle_deg": 2.29
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_002",
+                            "profile_description": "Closed semi-circular region of radius 60 in the XY plane on the +X side of the Y axis, bounded by the r=60 semicircle from (0,-60) through (60,0) to (0,60) and closed by the near-straight arc (radius 1501.199 centred at (-1500,0)) from (0,-60) back to (0,60). Revolved about Y it yields a sphere of radius 60 centred on the local origin."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_002",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "sketch_002",
+                        "profile_id": "profile_002"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_002"
+                }
+            ]
+        },
+        "Head": {
+            "component_path": "Snowman/Head",
+            "occurrences": [
+                {
+                    "occurrence_name": "Head",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 270.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_003",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 42.5,
+                            "start_angle_deg": -90.0,
+                            "end_angle_deg": 90.0
+                        },
+                        {
+                            "center": {
+                                "x": -1062.5,
+                                "y": 0.0
+                            },
+                            "radius": 1063.349,
+                            "start_angle_deg": -2.29,
+                            "end_angle_deg": 2.29
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_003",
+                            "profile_description": "Closed semi-circular region of radius 42.5 in the XY plane on the +X side of the Y axis, bounded by the r=42.5 semicircle from (0,-42.5) through (42.5,0) to (0,42.5) and closed by the near-straight arc (radius 1063.349 centred at (-1062.5,0)). Revolved about Y it yields the head sphere of radius 42.5 centred on the local origin."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_003",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "sketch_003",
+                        "profile_id": "profile_003"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_003"
+                }
+            ]
+        },
+        "CoalEye": {
+            "component_path": "Snowman/CoalEye",
+            "occurrences": [
+                {
+                    "occurrence_name": "LeftEye",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": -15.0,
+                        "y": 34.0,
+                        "z": 285.0
+                    }
+                },
+                {
+                    "occurrence_name": "RightEye",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 15.0,
+                        "y": 34.0,
+                        "z": 285.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_004",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 4.0,
+                            "start_angle_deg": -90.0,
+                            "end_angle_deg": 90.0
+                        },
+                        {
+                            "center": {
+                                "x": -100.0,
+                                "y": 0.0
+                            },
+                            "radius": 100.08,
+                            "start_angle_deg": -2.29,
+                            "end_angle_deg": 2.29
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_004",
+                            "profile_description": "Closed semi-circular region of radius 4 in the XY plane on the +X side of the Y axis, bounded by the r=4 semicircle from (0,-4) through (4,0) to (0,4) and closed by the near-straight arc (radius 100.08 centred at (-100,0)). Revolved about Y it yields a 8 mm diameter coal sphere centred on the local origin."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_004",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "sketch_004",
+                        "profile_id": "profile_004"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_004"
+                }
+            ]
+        },
+        "CarrotNose": {
+            "component_path": "Snowman/CarrotNose",
+            "occurrences": [
+                {
+                    "occurrence_name": "CarrotNose",
+                    "rotation_angle": -1.5708,
+                    "rotation_axis": "x",
+                    "position": {
+                        "x": 0.0,
+                        "y": 32.0,
+                        "z": 280.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_005",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 6.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 6.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_005",
+                            "profile_description": "Solid circular disc of radius 6 (the carrot base, 12 mm diameter) centred at the local origin in the XY plane, formed by the two semi-circular arcs."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_005",
                     "feature_type": "extrude",
                     "profile": {
-                        "sketch_ID": "sketch_frame_profile",
-                        "profile_id": "profile_frame_c"
+                        "sketch_ID": "sketch_005",
+                        "profile_id": "profile_005"
                     },
-                    "distance_mm": 18,
+                    "distance_mm": 35.0,
+                    "direction": "positive",
+                    "taper_angle_deg": 8.93,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_005"
+                }
+            ]
+        },
+        "MouthCoal": {
+            "component_path": "Snowman/MouthCoal",
+            "occurrences": [
+                {
+                    "occurrence_name": "MouthCoal_1",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": -12.0,
+                        "y": 39.5,
+                        "z": 266.0
+                    }
+                },
+                {
+                    "occurrence_name": "MouthCoal_2",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": -6.0,
+                        "y": 40.3,
+                        "z": 262.5
+                    }
+                },
+                {
+                    "occurrence_name": "MouthCoal_3",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 40.4,
+                        "z": 261.0
+                    }
+                },
+                {
+                    "occurrence_name": "MouthCoal_4",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 6.0,
+                        "y": 40.3,
+                        "z": 262.5
+                    }
+                },
+                {
+                    "occurrence_name": "MouthCoal_5",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 12.0,
+                        "y": 39.5,
+                        "z": 266.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_006",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 2.5,
+                            "start_angle_deg": -90.0,
+                            "end_angle_deg": 90.0
+                        },
+                        {
+                            "center": {
+                                "x": -62.5,
+                                "y": 0.0
+                            },
+                            "radius": 62.55,
+                            "start_angle_deg": -2.29,
+                            "end_angle_deg": 2.29
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_006",
+                            "profile_description": "Closed semi-circular region of radius 2.5 in the XY plane on the +X side of the Y axis, bounded by the r=2.5 semicircle from (0,-2.5) through (2.5,0) to (0,2.5) and closed by the near-straight arc (radius 62.55 centred at (-62.5,0)). Revolved about Y it yields a 5 mm diameter coal sphere centred on the local origin."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_006",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "sketch_006",
+                        "profile_id": "profile_006"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_006"
+                }
+            ]
+        },
+        "LeftArm": {
+            "component_path": "Snowman/LeftArm",
+            "occurrences": [
+                {
+                    "occurrence_name": "LeftArm",
+                    "rotation_angle": -0.8727,
+                    "rotation_axis": "y",
+                    "position": {
+                        "x": -90.302,
+                        "y": 0.0,
+                        "z": 227.139
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_007",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 6.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 6.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_007",
+                            "profile_description": "Solid circular disc of radius 6 (12 mm diameter branch cross-section) centred at the local origin in the XY plane."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_007",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_007",
+                        "profile_id": "profile_007"
+                    },
+                    "distance_mm": 100.0,
                     "direction": "symmetric",
+                    "taper_angle_deg": 0.0,
                     "operation": "new_body",
-                    "result_body_id": "body_frame_001"
+                    "target_body_id": null,
+                    "result_body_id": "body_007"
                 },
                 {
-                    "feature_id": "feature_frame_hole_cut",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_frame_hole",
-                        "profile_id": "profile_frame_hole"
-                    },
-                    "distance_mm": 25,
-                    "direction": "positive",
-                    "operation": "cut",
-                    "target_body_id": "body_frame_001",
-                    "result_body_id": "body_frame_001"
-                },
-                {
-                    "feature_id": "feature_frame_thread",
-                    "feature_type": "sweep",
-                    "profile": {
-                        "sketch_ID": "sketch_frame_thread",
-                        "profile_id": "profile_frame_thread"
-                    },
-                    "sweep_path": {
-                        "path_type": "Helix",
-                        "radius": 7.4,
-                        "pitch": 3,
-                        "number_of_turns": 9,
-                        "intial_angle": 0
-                    },
-                    "operation": "cut",
-                    "target_body_id": "body_frame_001",
-                    "result_body_id": "body_frame_001"
+                    "feature_id": "feature_008",
+                    "feature_type": "fillet",
+                    "edges": [
+                        {
+                            "body_ID": "body_007",
+                            "edge_description": "The circular edge of radius 6 at the +Z end of the branch cylinder (local z = +50), bounding the flat end cap that will be the exposed outer tip of the left arm"
+                        }
+                    ],
+                    "radius_mm": 6.0,
+                    "result_body_id": "body_007"
                 }
             ]
         },
-        "FixedJaw": {
-            "component_path": "FixedJaw",
+        "RightArm": {
+            "component_path": "Snowman/RightArm",
             "occurrences": [
                 {
-                    "occurrence_name": "FixedJaw:1",
+                    "occurrence_name": "RightArm",
+                    "rotation_angle": 0.8727,
+                    "rotation_axis": "y",
                     "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "x": 90.302,
+                        "y": 0.0,
+                        "z": 227.139
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_fixedjaw",
-                    "lines": null,
+                    "sketch_id": "sketch_008",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 6.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 6.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        }
+                    ],
                     "profiles": [
                         {
-                            "profile_id": "profile_fixedjaw",
-                            "profile_description": "Rectangle 30 mm (X) by 25 mm (Y) on a horizontal plane at Z=137, centered at X=0, Y=87.5, spanning X=-15..15, Y=75..100. Extruded 18 mm in +Z to form the fixed jaw block spanning Z=137..155; top face at Z=155 mates the underside of the upper frame arm and the bottom face at Z=137 is the fixed clamping surface."
+                            "profile_id": "profile_008",
+                            "profile_description": "Solid circular disc of radius 6 (12 mm diameter branch cross-section) centred at the local origin in the XY plane."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_fixedjaw_extrude",
+                    "feature_id": "feature_009",
                     "feature_type": "extrude",
                     "profile": {
-                        "sketch_ID": "sketch_fixedjaw",
-                        "profile_id": "profile_fixedjaw"
+                        "sketch_ID": "sketch_008",
+                        "profile_id": "profile_008"
                     },
-                    "distance_mm": 18,
-                    "direction": "positive",
-                    "operation": "new_body",
-                    "result_body_id": "body_fixedjaw"
-                }
-            ]
-        },
-        "MovableJaw": {
-            "component_path": "MovableJaw",
-            "occurrences": [
-                {
-                    "occurrence_name": "MovableJaw:1",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_movablejaw",
-                    "lines": null,
-                    "profiles": [
-                        {
-                            "profile_id": "profile_movablejaw",
-                            "profile_description": "Rectangle 30 mm (X) by 25 mm (Y) on a horizontal plane at Z=97, centered at X=0, Y=87.5, spanning X=-15..15, Y=75..100. Extruded 18 mm in +Z to form the movable jaw block spanning Z=97..115; upper contact face at Z=115 (facing the fixed jaw at Z=137, leaving the 22 mm clamping gap) and lower face at Z=97 resting on the pressure pad."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_movablejaw_recess",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 9.9,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_movablejaw_recess",
-                            "profile_description": "Circle of diameter 19.8 (radius 9.9) on the underside of the movable jaw at Z=97, centered at X=0, Y=87.5, coaxial with the screw and pad. Cut 1 mm upward (Z=97..98) to form a shallow recess that receives the pad's \u00d820 top boss, forming a 0.1 mm radial interference press fit over the \u00d820 pad boss so the pad and jaw are rigidly joined and translate together as one unit in both the clamp and release directions."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_movablejaw_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_movablejaw",
-                        "profile_id": "profile_movablejaw"
-                    },
-                    "distance_mm": 18,
-                    "direction": "positive",
-                    "operation": "new_body",
-                    "result_body_id": "body_movablejaw"
-                },
-                {
-                    "feature_id": "feature_movablejaw_recess",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_movablejaw_recess",
-                        "profile_id": "profile_movablejaw_recess"
-                    },
-                    "distance_mm": 1,
-                    "direction": "positive",
-                    "operation": "cut",
-                    "target_body_id": "body_movablejaw",
-                    "result_body_id": "body_movablejaw"
-                }
-            ]
-        },
-        "PressurePad": {
-            "component_path": "PressurePad",
-            "occurrences": [
-                {
-                    "occurrence_name": "PressurePad:1",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_pressurepad",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 12.5,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_pressurepad",
-                            "profile_description": "Circle of diameter 25 (radius 12.5) on a horizontal plane at Z=89, centered at X=0, Y=87.5, coaxial with the screw axis. Extruded 8 mm in +Z to form the swivel pressure disc spanning Z=89..97, sitting directly beneath the movable jaw."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_pressurepad_boss",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 10.0,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_pressurepad_boss",
-                            "profile_description": "Circle of diameter 20 (radius 10) at Z=97, centered at X=0, Y=87.5. Extruded 1 mm in +Z and joined (Z=97..98) to form a top locating boss that seats into the matching \u00d819.8 recess in the movable-jaw underside with a 0.1 mm radial interference, providing a press fit that keys the pad to the jaw for a rigid joint."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_pressurepad_bore",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 6.2,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_pressurepad_bore",
-                            "profile_description": "Circle of diameter 12.4 (radius 6.2) at Z=89, centered at X=0, Y=87.5, coaxial with the screw. Cut 5 mm in +Z (Z=89..94) to form the lower bore that receives the screw neck (\u00d812) with 0.1 mm radial clearance so the screw can rotate freely about Z."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_pressurepad_counterbore",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 7.2,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_pressurepad_counterbore",
-                            "profile_description": "Circle of diameter 14.4 (radius 7.2) at Z=94, centered at X=0, Y=87.5, coaxial with the screw. Cut 2 mm in +Z (Z=94..96) to form the internal counterbore pocket that axially captures the screw retaining head (\u00d814) between its floor (Z=94) and ceiling (Z=96), transmitting force both up and down while allowing rotation."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_pressurepad_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_pressurepad",
-                        "profile_id": "profile_pressurepad"
-                    },
-                    "distance_mm": 8,
-                    "direction": "positive",
-                    "operation": "new_body",
-                    "result_body_id": "body_pressurepad"
-                },
-                {
-                    "feature_id": "feature_pressurepad_boss",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_pressurepad_boss",
-                        "profile_id": "profile_pressurepad_boss"
-                    },
-                    "distance_mm": 1,
-                    "direction": "positive",
-                    "operation": "join",
-                    "target_body_id": "body_pressurepad",
-                    "result_body_id": "body_pressurepad"
-                },
-                {
-                    "feature_id": "feature_pressurepad_bore",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_pressurepad_bore",
-                        "profile_id": "profile_pressurepad_bore"
-                    },
-                    "distance_mm": 5,
-                    "direction": "positive",
-                    "operation": "cut",
-                    "target_body_id": "body_pressurepad",
-                    "result_body_id": "body_pressurepad"
-                },
-                {
-                    "feature_id": "feature_pressurepad_counterbore",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_pressurepad_counterbore",
-                        "profile_id": "profile_pressurepad_counterbore"
-                    },
-                    "distance_mm": 2,
-                    "direction": "positive",
-                    "operation": "cut",
-                    "target_body_id": "body_pressurepad",
-                    "result_body_id": "body_pressurepad"
-                }
-            ]
-        },
-        "ClampingScrew": {
-            "component_path": "ClampingScrew",
-            "occurrences": [
-                {
-                    "occurrence_name": "ClampingScrew:1",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_screw_shaft",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 8,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_screw_shaft",
-                            "profile_description": "Circle of diameter 16 (radius 8) on a horizontal plane at Z=-61, centered at X=0, Y=87.5 (screw axis). Extruded 150 mm in +Z to form the cylindrical shaft spanning Z=-61..89."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_screw_thread",
-                    "lines": null,
-                    "profiles": [
-                        {
-                            "profile_id": "profile_screw_thread",
-                            "profile_description": "Thread groove cross-section (small triangular/trapezoidal profile) spanning radial 6.5..8 mm about the screw axis (X=0, Y=87.5). Swept helically (40 turns, 3 mm pitch = ~120 mm) to cut the external thread into the 16 mm shaft, covering at least Z=-25..59 and, anchored at the shaft base, the full engagement/travel zone: crest radius 8 mm (16 mm major diameter, flush with the shaft OD), root radius 6.5 mm (~13 mm minor diameter), pitch 3 mm, single start, right hand (identical hand to the internal thread). The groove is cut INTO the shaft so the crest does not exceed radius 8 mm, radially clearing the internal thread (root r8.2) of the frame. The helical sweep start angle is set to 60 deg (rather than 0 deg) so that, given the sweep is anchored at the shaft base Z=-61 and the frame's internal thread profile lies at Z=0, the external crest centre at Z=0 coincides with the frame's internal groove centre (phase synchronised: internalGroove - externalGroove = 180 deg), giving clean flank contact over the whole engaged band Z=0..25."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_screw_handlehole",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 87.5,
-                                "y": -50
-                            },
-                            "radius": 3.2,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_screw_handlehole",
-                            "profile_description": "Circle of diameter 6.4 (radius 3.2) on a plane perpendicular to X, centered at world Y=87.5, Z=-50, defining the transverse handle through-hole along the X-axis fully through the 16 mm shaft (X about -8..+8)."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_screw_neck",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 6,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_screw_neck",
-                            "profile_description": "Circle of diameter 12 (radius 6) at Z=89, centered at X=0, Y=87.5. Extruded 5 mm in +Z and joined (Z=89..94) to form the reduced neck above the threaded shaft. The step from the \u00d816 shaft (r8) down to the \u00d812 neck (r6) creates an upward-facing axial shoulder (r6..8) at Z=89 that bears on the pad underside; the neck itself (\u00d812) is outside the load-carrying thread region and gives 0.1 mm radial clearance for rotation."
-                        }
-                    ]
-                },
-                {
-                    "sketch_id": "sketch_screw_head",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 87.5
-                            },
-                            "radius": 7,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_screw_head",
-                            "profile_description": "Circle of diameter 14 (radius 7) at Z=94, centered at X=0, Y=87.5. Extruded 2 mm in +Z and joined (Z=94..96) to form the retaining head that is captured inside the pad's \u00d814.4 counterbore pocket. The head is larger than the \u00d812.4 lower bore, so the screw cannot pull out; the head transmits upward force via its top face and downward force via its bottom face on the pocket floor, while the 0.1 mm radial clearance lets the screw rotate relative to the pad about Z."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_screw_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_screw_shaft",
-                        "profile_id": "profile_screw_shaft"
-                    },
-                    "distance_mm": 150,
-                    "direction": "positive",
-                    "operation": "new_body",
-                    "result_body_id": "body_screw"
-                },
-                {
-                    "feature_id": "feature_screw_thread",
-                    "feature_type": "sweep",
-                    "profile": {
-                        "sketch_ID": "sketch_screw_thread",
-                        "profile_id": "profile_screw_thread"
-                    },
-                    "sweep_path": {
-                        "path_type": "Helix",
-                        "radius": 7.25,
-                        "pitch": 3,
-                        "number_of_turns": 40,
-                        "intial_angle": 60
-                    },
-                    "operation": "cut",
-                    "target_body_id": "body_screw",
-                    "result_body_id": "body_screw"
-                },
-                {
-                    "feature_id": "feature_screw_handlehole",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_screw_handlehole",
-                        "profile_id": "profile_screw_handlehole"
-                    },
-                    "distance_mm": 18,
+                    "distance_mm": 100.0,
                     "direction": "symmetric",
-                    "operation": "cut",
-                    "target_body_id": "body_screw",
-                    "result_body_id": "body_screw"
+                    "taper_angle_deg": 0.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_008"
                 },
                 {
-                    "feature_id": "feature_screw_neck",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_screw_neck",
-                        "profile_id": "profile_screw_neck"
-                    },
-                    "distance_mm": 5,
-                    "direction": "positive",
-                    "operation": "join",
-                    "target_body_id": "body_screw",
-                    "result_body_id": "body_screw"
-                },
-                {
-                    "feature_id": "feature_screw_head",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_screw_head",
-                        "profile_id": "profile_screw_head"
-                    },
-                    "distance_mm": 2,
-                    "direction": "positive",
-                    "operation": "join",
-                    "target_body_id": "body_screw",
-                    "result_body_id": "body_screw"
+                    "feature_id": "feature_010",
+                    "feature_type": "fillet",
+                    "edges": [
+                        {
+                            "body_ID": "body_008",
+                            "edge_description": "The circular edge of radius 6 at the +Z end of the branch cylinder (local z = +50), bounding the flat end cap that will be the exposed outer tip of the right arm"
+                        }
+                    ],
+                    "radius_mm": 6.0,
+                    "result_body_id": "body_008"
                 }
             ]
         },
-        "Handle": {
-            "component_path": "Handle",
+        "Button": {
+            "component_path": "Snowman/Button",
             "occurrences": [
                 {
-                    "occurrence_name": "Handle:1",
+                    "occurrence_name": "UpperButton",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
                     "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "x": 0.0,
+                        "y": 47.5,
+                        "z": 225.0
+                    }
+                },
+                {
+                    "occurrence_name": "MiddleButton",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 58.0,
+                        "z": 200.0
+                    }
+                },
+                {
+                    "occurrence_name": "LowerButton",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 56.9,
+                        "z": 175.0
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_handle",
+                    "sketch_id": "sketch_009",
                     "lines": [
                         {
                             "center": {
-                                "x": 87.5,
-                                "y": -50
+                                "x": 0.0,
+                                "y": 0.0
                             },
-                            "radius": 3,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
+                            "radius": 5.0,
+                            "start_angle_deg": -90.0,
+                            "end_angle_deg": 90.0
+                        },
+                        {
+                            "center": {
+                                "x": -125.0,
+                                "y": 0.0
+                            },
+                            "radius": 125.1,
+                            "start_angle_deg": -2.29,
+                            "end_angle_deg": 2.29
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_id": "profile_handle",
-                            "profile_description": "Circle of diameter 6 (radius 3) on a plane perpendicular to X, centered at world Y=87.5, Z=-50, coaxial with the screw cross-hole. Extruded 100 mm along X (symmetric) to form the handle rod spanning X=-50..+50, perpendicular to the screw Z-axis."
+                            "profile_id": "profile_009",
+                            "profile_description": "Closed semi-circular region of radius 5 in the XY plane on the +X side of the Y axis, bounded by the r=5 semicircle from (0,-5) through (5,0) to (0,5) and closed by the near-straight arc (radius 125.1 centred at (-125,0)). Revolved about Y it yields a 10 mm diameter coal sphere centred on the local origin."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_handle_extrude",
+                    "feature_id": "feature_011",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "sketch_009",
+                        "profile_id": "profile_009"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_009"
+                }
+            ]
+        },
+        "HatBrim": {
+            "component_path": "Snowman/HatBrim",
+            "occurrences": [
+                {
+                    "occurrence_name": "HatBrim",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 311.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_010",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 50.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 50.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 22.5,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 22.5,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_010",
+                            "profile_description": "Annular (ring) region in the XY plane between the concentric outer circle of radius 50 (100 mm diameter) and the inner circle of radius 22.5 (45 mm diameter), both centred at the local origin. This ring is extruded 8 mm along +Z to form the hat brim."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_012",
                     "feature_type": "extrude",
                     "profile": {
-                        "sketch_ID": "sketch_handle",
-                        "profile_id": "profile_handle"
+                        "sketch_ID": "sketch_010",
+                        "profile_id": "profile_010"
                     },
-                    "distance_mm": 100,
-                    "direction": "symmetric",
+                    "distance_mm": 8.0,
+                    "direction": "positive",
+                    "taper_angle_deg": 0.0,
                     "operation": "new_body",
-                    "result_body_id": "body_handle"
+                    "target_body_id": null,
+                    "result_body_id": "body_010"
+                }
+            ]
+        },
+        "HatCrown": {
+            "component_path": "Snowman/HatCrown",
+            "occurrences": [
+                {
+                    "occurrence_name": "HatCrown",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 319.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_011",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 30.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 30.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_011",
+                            "profile_description": "Solid circular disc of radius 30 (60 mm outer diameter) centred at the local origin in the XY plane, forming the outer envelope of the hat crown."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_013",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_011",
+                        "profile_id": "profile_011"
+                    },
+                    "distance_mm": 65.0,
+                    "direction": "positive",
+                    "taper_angle_deg": 0.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_011"
+                },
+                {
+                    "feature_id": "feature_014",
+                    "feature_type": "shell",
+                    "faces_to_remove": [
+                        {
+                            "body_ID": "body_011",
+                            "face_description": "The flat circular bottom face of the crown cylinder located on the sketch plane at local z = 0, normal pointing in the -Z direction (the face that sits on the hat brim)"
+                        }
+                    ],
+                    "thickness_mm": 5.0,
+                    "result_body_id": "body_011"
+                }
+            ]
+        },
+        "ScarfCollar": {
+            "component_path": "Snowman/ScarfCollar",
+            "occurrences": [
+                {
+                    "occurrence_name": "ScarfCollar",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 232.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_012",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 46.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 46.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 38.0,
+                            "start_angle_deg": 0.0,
+                            "end_angle_deg": 180.0
+                        },
+                        {
+                            "center": {
+                                "x": 0.0,
+                                "y": 0.0
+                            },
+                            "radius": 38.0,
+                            "start_angle_deg": 180.0,
+                            "end_angle_deg": 360.0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_012",
+                            "profile_description": "Annular (ring) region in the XY plane between the concentric outer circle of radius 46 and the inner circle of radius 38 (8 mm radial fabric thickness), both centred at the local origin. Extruded 25 mm along +Z this forms the scarf collar that wraps continuously around the neck."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_015",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_012",
+                        "profile_id": "profile_012"
+                    },
+                    "distance_mm": 25.0,
+                    "direction": "positive",
+                    "taper_angle_deg": 0.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_012"
+                },
+                {
+                    "feature_id": "feature_016",
+                    "feature_type": "fillet",
+                    "edges": [
+                        {
+                            "body_ID": "body_012",
+                            "edge_description": "The outer circular edge of radius 46 at the top face of the collar band (local z = 25)"
+                        },
+                        {
+                            "body_ID": "body_012",
+                            "edge_description": "The outer circular edge of radius 46 at the bottom face of the collar band (local z = 0)"
+                        }
+                    ],
+                    "radius_mm": 1.5,
+                    "result_body_id": "body_012"
+                }
+            ]
+        },
+        "ScarfEnd": {
+            "component_path": "Snowman/ScarfEnd",
+            "occurrences": [
+                {
+                    "occurrence_name": "LeftScarfEnd",
+                    "rotation_angle": 2.0749,
+                    "rotation_axis": "x",
+                    "position": {
+                        "x": -16.0,
+                        "y": 56.5,
+                        "z": 208.5
+                    }
+                },
+                {
+                    "occurrence_name": "RightScarfEnd",
+                    "rotation_angle": 2.0899,
+                    "rotation_axis": "x",
+                    "position": {
+                        "x": 15.0,
+                        "y": 56.0,
+                        "z": 207.5
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sketch_013",
+                    "lines": [
+                        {
+                            "center": {
+                                "x": -37.5139,
+                                "y": 0.0
+                            },
+                            "radius": 46.5139,
+                            "start_angle_deg": -36.25,
+                            "end_angle_deg": 36.25
+                        },
+                        {
+                            "center": {
+                                "x": 37.5139,
+                                "y": 0.0
+                            },
+                            "radius": 46.5139,
+                            "start_angle_deg": 143.75,
+                            "end_angle_deg": 216.25
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_id": "profile_013",
+                            "profile_description": "Pointed-oval (lens) fabric strip 55 mm long along the Y axis (from (0,-27.5) to (0,27.5)) and 18 mm wide along the X axis (from (-9,0) to (9,0)), centred at the local origin in the XY plane. Bounded by the r=46.5139 arc bulging to +X and the r=46.5139 arc bulging to -X, giving softly rounded long edges."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "feature_017",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sketch_013",
+                        "profile_id": "profile_013"
+                    },
+                    "distance_mm": 5.0,
+                    "direction": "positive",
+                    "taper_angle_deg": 0.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "body_013"
                 }
             ]
         }
     },
-    "assembly_instructions": "All six components are modelled in a common world coordinate system. Z is vertical and coincides with the screw axis at X=0, Y=87.5; +Y points toward the open front of the C-frame; X is the width direction; units are millimetres. The frame is a C-shaped profile (spine Y=-25..0, lower arm Z=0..25, upper arm Z=155..180, throat Y=0..100, Z=25..155) extruded 18 mm symmetric in X (X=-9..+9) as a single continuous new body (feature_frame_extrude, extrude operation, symmetric, 18 mm) forming the spine, both arms and the open throat of body_frame_001. The lower-arm opening is a THREADED bore, not a plain clearance hole: the C-frame body is first drilled by a straight \u00d813.3 (radius 6.65) cut extruded +25 mm fully through Z=0..25 (feature_frame_hole_cut, cut on body_frame_001), then tapped to a nominal \u00d816 internal major (root) diameter (~\u00d816.4, radius 8.2) by a helical groove sweep (pitch 3 mm, single start, right hand, ~9 turns) cutting into body_frame_001. The clamping screw is a \u00d816 shaft from Z=-61 to Z=89 at X=0, Y=87.5 carrying an external thread (crest \u00d816 / radius 8, root \u00d813 / radius 6.5, pitch 3 mm, single start, right hand) swept over the shaft so a continuous threaded band remains engaged within the frame band Z=0..25 throughout the full \u00b122 mm jaw travel; the external crest (r8) clears the internal root (r8.2) and the external root (r6.5) clears the internal crest (r6.65), so the flanks mesh with normal thread clearance and rotation about Z is converted into axial translation along Z while the frame reacts the clamping thrust. The two helices share the same pitch (3 mm, single start) and the same hand (right hand), and their angular phase is explicitly synchronised: the screw's helical sweep start angle is set to 60 deg so that, accounting for the 61 mm offset between the screw thread anchor plane (Z=-61) and the frame's internal-thread profile plane (Z=0), the external crest centre at Z=0 coincides with the internal groove centre at Z=0 (internal groove phase minus external groove phase = 180 deg). No positional values are changed by this re-phasing. Above the threaded shaft the screw is turned down to a \u00d812 neck (r6, Z=89..94) and a \u00d814 retaining head (r7, Z=94..96). The pressure pad is a \u00d825 disc (Z=89..97) coaxial with the screw, carrying an internal stepped pocket: a lower \u00d812.4 bore (Z=89..94) that clears the neck (free rotation) and an upper \u00d814.4 counterbore pocket (Z=94..96) that captures the head. When the screw advances (+Z) the head top and the shaft shoulder bear upward on the pad; when it retracts (-Z) the head bottom bears downward on the counterbore floor, so axial force is transmitted in BOTH directions while the pad is free to swivel about Z \u2014 a captive swivel coupling (the head is retained as a collar/snap ring when the pad is assembled onto the neck). The pad's top boss (\u00d820, Z=97..98) seats into a matching \u00d819.8 recess (radius 9.9) in the underside of the movable jaw (Z=97..115), giving a 0.1 mm radial interference press fit; the pad and jaw are rigidly joined at this seat so they translate together as one unit in both the clamp and release directions (positive retention drives the jaw downward when the screw retracts). The pad top face at Z=97 remains in full face contact with the jaw underside at Z=97, and this press fit does not affect the pad's separate coaxial internal swivel geometry (\u00d812.4 bore at Z=89..94 and \u00d814.4 counterbore at Z=94..96), which stays clearanced by 0.2 mm diametral relative to the screw neck \u00d812 and retaining head \u00d814 so the screw can rotate about Z. The movable jaw (30x25x18, Z=97..115) presents its top contact face at Z=115 toward the fixed jaw face at Z=137, leaving the 22 mm clamping gap; the fixed jaw (30x25x18, Z=137..155) mates the underside of the upper arm. The handle is a \u00d86, 100 mm rod along X through the \u00d86.4 cross-hole at Y=87.5, Z=-50. The handle slides axially in the cross-hole, the screw rotates about Z and advances/retracts through the threaded frame bore, the captive swivel pad swivels without turning the jaw, and the pad+jaw translate axially while staying parallel to the fixed jaw. Threads are represented in simplified geometric form while retaining the \u00d816 external major diameter, the \u00d813.3/\u00d816.4 internal thread, 3 mm pitch, and vertical orientation."
+    "assembly_instructions": "PLACEMENT CONVENTION (read first). Every component is modelled in its own local coordinate system and its occurrences place that local geometry in the world. The occurrence `position` is the world location of the component's LOCAL ORIGIN, and `rotation_angle` (radians) rotates the component about the named global axis through that local origin. Sketches are always on the local XY plane (local z = 0); an extrude with direction \"positive\" grows along local +Z; \"symmetric\" grows +/- half the distance about local z = 0. Local origins per component: spheres (BottomSnowball, MiddleSnowball, Head, CoalEye, MouthCoal, Button) = sphere centre; CarrotNose = centre of the carrot base disc, cone grows to local z = +35; LeftArm/RightArm = mid-length of the branch, axis along local Z, tip at local z = +50; HatBrim = centre of its bottom face, thickness 8 upwards; HatCrown = centre of its bottom face, height 65 upwards; ScarfCollar = centre of its bottom face, height 25 upwards; ScarfEnd = centre of the lens strip, thickness 5 towards local +Z.\n\n1. SNOW BODY. BottomSnowball (sphere r80) at (0,0,80) so its lowest point touches Z=0. MiddleSnowball (sphere r60) at (0,0,190) overlapping the bottom ball between Z=130 and Z=160. Head (sphere r42.5) at (0,0,270) overlapping the middle ball between Z=227.5 and Z=250. All three spheres are concentric about the X=0, Y=0 vertical axis. The tiny 2%-of-radius flat at each sphere's poles is a modelling artefact of the closed revolve profile and is visually negligible; the snowballs should be given a matte white snow appearance with a subtly irregular (not mirror-smooth) surface.\n\n2. FACIAL FEATURES (all face +Y). CoalEye component (sphere r4, 8 mm diameter) is instanced twice: LeftEye at (-15,34,285) and RightEye at (15,34,285) - each centre is about 2.4 mm inside the head surface so roughly 1.6 mm of coal protrudes. CarrotNose is modelled as a disc of radius 6 extruded 35 mm along +Z with an 8.93 deg taper ending at a 1 mm tip; its occurrence rotates -1.5708 rad about X (local +Z -> global +Y) and positions the base centre at (0,32,280), giving base at (0,32,280) and tip at (0,67,280) - the base is buried ~9 mm in the head and the nose protrudes ~26 mm. MouthCoal (sphere r2.5, 5 mm diameter) is instanced five times along a shallow upward-curving (smiling) arc at (-12,39.5,266), (-6,40.3,262.5), (0,40.4,261), (6,40.3,262.5), (12,39.5,266); each is embedded ~1.1 mm, symmetric about X=0 and clearly below the nose. Give eyes and mouth a matte black coal appearance, the nose a vivid orange carrot appearance.\n\n3. ARMS. LeftArm and RightArm are cylinders r6 x 100 long, symmetric about their local origin, with the +Z end filleted at r6 into a rounded tip. LeftArm occurrence: position (-90.302, 0, 227.139), rotation -0.8727 rad about Y - the branch runs from (-52,0,195), buried ~8 mm inside the middle snowball, up and out to its rounded tip at (-128.6,0,259.3). RightArm occurrence: position (90.302, 0, 227.139), rotation +0.8727 rad about Y - mirror image, from (52,0,195) to (128.6,0,259.3). Neither arm reaches the head, hat or scarf. Give them a natural brown wood appearance.\n\n4. BUTTONS. Button component (sphere r5, 10 mm diameter) is instanced three times vertically on the front of the middle snowball: UpperButton (0,47.5,225), MiddleButton (0,58,200), LowerButton (0,56.9,175). Each is embedded ~1.2 mm into the torso, evenly spaced 25 mm apart, all at X=0 facing +Y. Matte black coal appearance.\n\n5. HAT. HatBrim: annulus outer r50 / inner r22.5 extruded 8 mm, occurrence at (0,0,311) so the brim occupies Z=311..319 and is centred on the head axis, extending well beyond the head (r42.5). The head top (Z=312.5) rises into the brim's 45 mm central opening without touching it. HatCrown: solid disc r30 extruded 65 mm then shelled 5 mm from the bottom face, giving outer \u00d860 / inner \u00d850, closed flat top, open bottom; occurrence at (0,0,319) so it sits exactly on the brim's upper face and rises to Z=384. Both hat parts are concentric at X=0,Y=0; matte black fabric appearance.\n\n6. SCARF COLLAR. Annulus outer r46 / inner r38 (8 mm radial thickness) extruded 25 mm, occurrence at (0,0,232) so the collar spans Z=232..257 and wraps continuously around the neck region. Its inner wall bites ~5 mm into the snow at its lower rim and ~2 mm at its upper rim, bridging the narrow neck in between, so it never floats or penetrates excessively. Outer top and bottom rim edges are filleted 1.5 mm for a soft fabric look. Red fabric appearance.\n\n7. SCARF ENDS. ScarfEnd is a pointed-oval fabric strip 55 mm long, 18 mm wide, 5 mm thick, instanced twice. LeftScarfEnd: local origin at (-16,56.5,208.5), rotated 2.0749 rad about X, so the strip runs from about (-16,43,233) at its top (buried inside the collar wall, no visible gap) forward and down to (-16,70,184) hanging over the chest. RightScarfEnd: local origin at (15,56,207.5), rotated 2.0899 rad about X, running from about (15,42,232) down to (15,70,183). The different tilt angles give the two ends slightly different, natural orientations. They are placed at X=-16 and X=+15 so they clear both the central buttons (X=-5..5) and the torso surface (max clearance ~1 mm at the deepest point). Red fabric appearance.\n\n8. VALIDATION. Ground contact at Z=0 (bottom of base sphere). All parts share the X=0,Y=0 vertical axis except the intentionally offset facial, arm, button and scarf-end features. No accessory intersects another: buttons stop at Z=230 below the collar's Z=232 start; scarf ends run outside the button columns; the crown sits on, not in, the brim; the head passes through the brim opening without contact. Total height 384 mm, standing unsupported and upright, recognisable as a traditional snowman when viewed from +Y.\n\n9. APPEARANCE SUMMARY (assign materials per component so they can be changed independently of geometry): Bottom/Middle/Head snowballs - matte white snow with slight surface irregularity; CoalEye, MouthCoal, Button - matte black coal; CarrotNose - vivid orange; LeftArm/RightArm - natural brown wood; HatBrim/HatCrown - matte black fabric; ScarfCollar/ScarfEnd - red fabric. All accessories should be relatively smooth compared with the snow."
 }

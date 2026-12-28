@@ -1,13 +1,13 @@
-## I need to make a proper README
+# Createl
 
-Improvements to make to planner agent:
+## Overview
 
-Then:
+Createl is an AI-powered parametric CAD system that transforms natural-language product descriptions into structured, executable 3D models in Autodesk Fusion 360. It uses a multi-agent pipeline to plan component geometry, generate feature-based designs, and iteratively validate and rectify models for geometric and mechanical feasibility, aiming to automate the transition from conceptual designs to functional CAD assemblies.
 
-- write output schema + prompt for model validator
-- need to implement rectifier "sublogic" in model_components.py with different inputs and system prompt
+## Keywords
 
-Architecture:
-Planner --->[Validator1 ---> Rectifier1 (same codefile as planner)] until pass state achieved ---> Modeller ---> [Validator2 ---> Rectifier2 (same codefile as Modeller)] until pass state achieved ---> output file
-
-Note to self: $0.467 spent on openrouter key before snowman
+- text-to-3D-model
+- multi-agent workflow
+- autodesk fusion 360
+- CAD design
+- AI

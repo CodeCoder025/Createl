@@ -39,10 +39,12 @@ if __name__ == "__main__":
         validation_output = json.loads(validation_output_json)
         plan_validation_logs["validation_feedback_%s"%plan_validation_count] = validation_output_json
 
-        with open("Agent_Logs/validation_plan_logs.txt", "w") as f:
-            json.dump(plan_validation_logs, "Agent_Logs/validation_plan_logs.json")
+        with open("Agent_Logs/validation_plan_logs.txt", "w", encoding = "utf-8") as f:
+            json.dump(plan_validation_logs, f, indent = 4)
 
-        if validation_output["validation_status"] == "pass":
+        print("#%s: Plan Validator Agent Returned State %s"%(plan_validation_count, validation_output["validation_status"]))
+
+        if validation_output["validation_status"] != "fail":
             break
         else:
             rectification_rules = Path("Agent_Prompts/component_rectifier.md").read_text(encoding="utf-8")
@@ -52,7 +54,7 @@ if __name__ == "__main__":
                                           ]
             
             generate_component_specs(api_key.strip(), messages = rectification_instructions)
-            print("Rectification Agent has Finished Correction No. %s"%plan_validation_count)
+            print("#%s: Plan Rectifier Agent Finished Job"%plan_validation_count)
     
     asyncio.run(model_components(api_key))
 
@@ -66,14 +68,14 @@ if __name__ == "__main__":
         validator_messages = [{"role":"system","content":validator_system_prompt},
                               {"role":"system","content":"Validation Feedback History: %s"%str(model_validation_logs)},
                               {"role":"user","content":"Desired Product: %s"%desired_outcome}]
-        validation_feedback = asyncio.run(validate_model(api_key, validator_messages))
+        validation_feedback = json.loads(asyncio.run(validate_model(api_key, validator_messages)))
 
-        if validation_feedback["state"] == "pass":
+        if validation_feedback["state"] != "fail":
             break
         else:
             model_validation_logs["validation_feedback_%s"%model_validation_count] = validation_feedback
-            with open("Agent_Logs/validation_model_logs.json", "w") as file:
-                json.dump(model_validation_logs, file)
+            with open("Agent_Logs/validation_model_logs.json", "w", encoding = "utf-8") as file:
+                json.dump(model_validation_logs, file, indent = 4)
             print("#%s: Model Validator Agent Returned State %s"%(model_validation_count, validation_feedback["state"]))
 
             
