@@ -64,7 +64,10 @@ async def model_components(api_key, messages = None):
                     return
                 else:
                     tool_name = tool_call.function.name
-                    arguments = json.loads(tool_call.function.arguments)
+                    try:
+                        arguments = json.loads(tool_call.function.arguments)
+                    except:
+                        arguments = json.loads(tool_call.function.arguments)
                     result = await fusion.session.call_tool(tool_name, arguments=arguments)
                     messages.append({"role":"assistant", "content":chat.choices[0].message.content})
                     messages.append({"role":"tool","tool_call_id":tool_call.id,"content":str(result.content)})

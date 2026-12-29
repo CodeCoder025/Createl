@@ -1,8 +1,4 @@
-1.36
-
-Next steps: (small)
-
-- test entire workflow and fix bugs, publish mvp version
+2.27 spend before pinball machine
 
 Next steps: (Big)
 

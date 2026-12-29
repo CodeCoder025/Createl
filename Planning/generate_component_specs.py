@@ -46,9 +46,16 @@ def generate_component_specs(api_key, messages = None):
                 raise RuntimeError("Designer Agent Failed to Return with Tool Call!")
             else:
                 if response.message.tool_calls[0].function.name == "return_components":
-                    output = json.loads(response.message.tool_calls[0].function.arguments)
-                    with open("component_descriptions.json", "w", encoding = "utf-8") as file:
-                        json.dump(output, file, indent = 4)
+                    try:
+                        output = json.loads(response.message.tool_calls[0].function.arguments)
+                    except:
+                        output = json.loads(response.message.tool_calls[0].function.arguments)
+                    try:
+                        with open("component_descriptions.json", "w", encoding = "utf-8") as file:
+                            json.dump(output, file, indent = 4)
+                    except:
+                        with open("component_descriptions.json", "w", encoding = "utf-8") as file:
+                                                json.dump(output, file, indent = 4)
                     return output
                 else:
                     print(response.message.tool_calls[0].function.name)

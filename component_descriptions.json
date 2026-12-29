@@ -1,774 +1,166 @@
 {
+    "assembly_instructions": "COORDINATE SYSTEM: all components are modelled in the playfield frame (mm): +X to the player's right, +Y toward the back, Z=0 at the playfield upper surface, +Z up perpendicular to the playfield. The entire finished assembly is then given a rigid-body tilt of 6.5 deg about the X axis (front lower than back) for placement on the desk; every \"up the lane / down the slope\" behaviour follows from this tilt. The model itself is built flat and the tilt applied at the end.\n\nCABINET & PLAYFIELD: The cabinet_shell (outer 326x596, walls 18 mm, bottom panel 12 mm at Z=-72..-60, walls rising to Z=+30) encloses the 290x560x12 mm playfield_panel. The playfield rests on FOUR 12 x 12 mm cleats (Z=-24..-12) built into the inner faces of the left and right walls: a front cleat (Y 0-145) and a rear cleat (Y 161-560) on each side, each 12 mm wide (X 0-12 on the left, X 278-290 on the right), with its top face flush at Z=-12 under the playfield underside. The 16 mm gap Y 145-161 in each cleat line is the clearance window for the \u00d88 push-button shafts, which run along X at Y=153, Z=-23 (occupying Y 149-157, Z -27..-19): 4 mm clear fore and aft of the shaft, so each shaft travels its 16 mm stroke entirely along X without touching any cabinet material. The mechanism bay between the playfield underside (Z=-12) and the bottom panel (Z=-60) houses the flipper cranks and button shafts.\n\nFEET: front_foot pairs sit at (12,12) and (278,12) hanging from Z=-72 to -87 (15 mm tall); rear_foot pairs sit at (12,548) and (278,548) hanging from Z=-72 to -154 (82 mm tall). The 67 mm height difference over the 596 mm length sets the 6.5 deg incline; M6 studs (not modelled) fix them into the bottom panel.\n\nCORNER: the corner_guide fills the top-right cabinet corner behind its concave R70 (centre 220,490) face, continuous with the right wall (X=290) and back wall (Y=560). A 3 mm clear acrylic corner hood (not modelled) is screwed onto the wall tops above it (Z=+30..+33) over X 220-290, Y 480-560 to stop the fast ball hopping the wall.\n\nSHOOTER LANE & PLUNGER: the 24 mm-wide shooter lane is X 266-290, bounded left by shooter_lane_divider (X 261-266, Y 86-470, rounded R2.5 nose at Y=86) and right by the right wall. The plunger_assembly is coaxial with the lane centreline (X=278) at ball-centre height Z=+8: the pusher plate is \u00d822 (r=11 about X=278, Z=8) but D-shaped \u2014 the circular arc is kept only on or above the playfield, closed by a straight chord on Z=0 between (270.45,0) and (285.55,0) \u2014 so it spans X 267-289 at Z=8 and Z 0-19 in height; it therefore sits exactly on the playfield surface with no interference (the full \u00d822 circle used to dip 3 mm into the panel) and still blocks the whole ball section (the ball spans Z 0-16 at rest). Its front face is at Y=25 (rest), the \u00d88 rod runs back in -Y through the \u00d822.5 front-wall bore, and the \u00d826 knurled knob protrudes from the front face. A \u00d820 spring (free 110 mm, installed 60 mm; not modelled) traps between the front-wall outer face and a rod collar and drives the 40 mm stroke. With the plunger at rest the steel_ball rests on the lane floor against the pusher plate, centre at (278,33,8).\n\nRETURN: the drain_rail (6 mm thick, 16 mm tall, oblique from (0,190) to (254,56)) forms the front boundary of the play area, leaving a dead triangle in front of it. A drained ball lands on its uphill face and the 6.5 deg slope plus the rail skew create a ~3 deg down-slope that carries it right to the free end at (254,56). The one-way gate is now modelled as component one_way_gate (single occurrence at the origin, all geometry defined in global playfield coordinates): a \u00d83 x 22 mm vertical pivot pin at (261,86) pressed into the divider nose; a separate 0.6 mm thick spring-steel flap 28 mm long x 20 mm tall (Z 1-21) whose vertical mid-plane contains the pivot axis and whose free end lies at (254.64,58.73) \u2014 2.8 mm from the rail's free end \u2014 so at rest the flap spans and closes the 30.8 mm passage between the rail end and the divider nose; and a \u00d83 x 10 mm stop pin at (253.65,62.41) on the play-area (-X) side of the flap near its free end. Because the flap is a separate body from the pin it pivots freely: a ball arriving along the rail pushes it counter-clockwise (free end swinging +X into the shooter lane over X 266-290) and passes through to the plunger, while the stop pin prevents it swinging clockwise into the play area.\n\nFLIPPERS, BUTTONS & LINKAGE: left/right_flipper_assembly drop their \u00d86 shafts through the \u00d86.1 playfield bores down to Z=-28. The blades sit on top (Z 1..+10), each a tapered blade 18 mm wide at the hub and 11 mm at the tip that now extends 5 mm behind the pivot and carries a \u00d814 x 9 mm hub boss (Z 1..+10) centred on the pivot and surrounding the \u00d86 shaft, at the stated rest attitude (25 deg below the X axis, tips at (119.3,158.1) and (141.8,158.1), 22.5 mm gap centred on X=130.5). Below the playfield each shaft carries a 22 mm crank at Z=-26..-20 ending in a \u00d86 roller knob at (83,153) / (178,153) pointing -Y. The left/right_button_assembly shafts sit exactly at the crank mid-plane Z=-23 (Y=153) with their flat inner ends touching those knobs (left shaft end X=79, right shaft end X=182): the left button pushes +X, the right button -X, so a 16 mm push swings each crank and produces the correct mirror-image 45 deg blade lift; the button and flipper return springs restore them to the rest stops. Each shaft passes freely through the \u00d88.5 bore in the cabinet side wall and through the 16 mm gap (Y 145-161) left between the front and rear support cleats, so the whole \u00d88 x 16 mm stroke is clear of cabinet material. Bronze bushings in the wall bores and nylon guide blocks under the playfield (not modelled) steady the shafts.\n\nPLAYFIELD FURNITURE: recoil_bumper (3 off) at (70,410),(130,450),(190,410) \u2014 sprung caps on fixed posts giving a passive pop via springs and rubber rings (rings not modelled). rubber_post (2 off) at (108,330),(153,330). slingshot_post (4 off) at (40,250),(46,200),(221,250),(215,200); the slingshot_band component is instantiated twice to provide the two \u00d83 mm silicone rebound bands at ball-centre height Z=+8 (band material Z 6.5-9.5): the left band at position (43,225,0) with rotation 0, the right band at position (218,225,0) rotated -0.2388 rad (-13.68 deg) about Z, which maps the loop exactly onto the mirrored right post pair. Each band is a rigid closed ring: two straight legs offset \u00b15.5 mm from the line joining the post centres of its pair, closed by R5.5 semicircular ends centred on the posts (outer boundary at \u00b17 mm, inner boundary at \u00b14 mm, i.e. coincident with the \u00d88 post surfaces so the band is taut against the posts without intersecting them). The left ball-facing (+X) leg runs from (45.46,250.66) to (51.46,200.66) and the right ball-facing (-X) leg from (215.54,250.66) to (209.54,200.66); the bands therefore bridge the ~50 mm gap between each post pair, closing the lower left and lower right boundaries of the playfield so the \u00d816 ball is contained, and leave the centre lane between them (X \u2248 52 to 209) open, with the nearest flipper hub edge (X \u2248 74.7) about 24 mm clear of the left band leg. target_plate (3 off) stand at X faces \u224830 with centres at Y=470,505,540, oriented so their +X rubber faces rebound a ball travelling left along the back wall. All these stand on the playfield between the corner guide and the flippers, leaving continuous ball-width paths down the centre and both sides. The slingshot bands are modelled rigid (their elastic stretch is not represented); the remaining springs and rubber rings are noted here but not modelled as solids to keep the model parametric and simple.\n\nBACKBOX: the decorative backbox (326x60x140) sits on top of the rear wall centred on the cabinet width; a printed 3 mm acrylic backglass (not modelled) is let into its front face. The whole machine is symmetric left-to-right except the right-hand shooter lane and the left-hand target bank, matching a classic narrow-body pinball layout.",
     "components": {
-        "BottomSnowball": {
-            "component_path": "BottomSnowball",
-            "occurrences": [
-                {
-                    "occurrence_name": "BottomSnowball",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 80
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_bottom_snowball",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 80,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_bottom_snowball",
-                            "profile_description": "Full circular disc of radius 80 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of radius 80 mm."
-                        }
-                    ]
-                }
-            ],
+        "cabinet_shell": {
+            "component_path": "cabinet_shell",
             "features": [
                 {
-                    "feature_id": "feature_bottom_snowball_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_bottom_snowball",
-                        "profile_id": "profile_bottom_snowball"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
+                    "feature_id": "f_cabinet_outer",
+                    "feature_type": "loft",
                     "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_bottom_snowball"
-                }
-            ]
-        },
-        "MiddleSnowball": {
-            "component_path": "MiddleSnowball",
-            "occurrences": [
-                {
-                    "occurrence_name": "MiddleSnowball",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 190
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_middle_snowball",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 60,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
                     "profiles": [
                         {
-                            "profile_id": "profile_middle_snowball",
-                            "profile_description": "Full circular disc of radius 60 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of radius 60 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_middle_snowball_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_middle_snowball",
-                        "profile_id": "profile_middle_snowball"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_middle_snowball"
-                }
-            ]
-        },
-        "Head": {
-            "component_path": "Head",
-            "occurrences": [
-                {
-                    "occurrence_name": "Head",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 270
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_head",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 42.5,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_head",
-                            "profile_description": "Full circular disc of radius 42.5 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of radius 42.5 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_head_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_head",
-                        "profile_id": "profile_head"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_head"
-                }
-            ]
-        },
-        "Eye": {
-            "component_path": "Eye",
-            "occurrences": [
-                {
-                    "occurrence_name": "LeftEye",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": -15,
-                        "y": 34,
-                        "z": 285
-                    }
-                },
-                {
-                    "occurrence_name": "RightEye",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 15,
-                        "y": 34,
-                        "z": 285
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_eye",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 4,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_eye",
-                            "profile_description": "Full circular disc of radius 4 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of diameter 8 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_eye_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_eye",
-                        "profile_id": "profile_eye"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_eye"
-                }
-            ]
-        },
-        "CarrotNose": {
-            "component_path": "CarrotNose",
-            "occurrences": [
-                {
-                    "occurrence_name": "CarrotNose",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 30,
-                        "z": 277
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_nose",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 6,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_nose",
-                            "profile_description": "Circle of diameter 12 mm on the XZ plane at the local origin, with normal along +Y. Extruded in the +Y direction with a taper to form the carrot nose."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_nose_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_nose",
-                        "profile_id": "profile_nose"
-                    },
-                    "distance_mm": 35,
-                    "direction": "positive",
-                    "operation": "new_body",
-                    "taper_angle_deg": 8.93,
-                    "target_body_id": null,
-                    "result_body_id": "body_nose"
-                }
-            ]
-        },
-        "MouthPiece": {
-            "component_path": "MouthPiece",
-            "occurrences": [
-                {
-                    "occurrence_name": "MouthPiece1",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": -12,
-                        "y": 39.5,
-                        "z": 262
-                    }
-                },
-                {
-                    "occurrence_name": "MouthPiece2",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": -6,
-                        "y": 40.1,
-                        "z": 259
-                    }
-                },
-                {
-                    "occurrence_name": "MouthPiece3",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 40,
-                        "z": 257
-                    }
-                },
-                {
-                    "occurrence_name": "MouthPiece4",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 6,
-                        "y": 40.1,
-                        "z": 259
-                    }
-                },
-                {
-                    "occurrence_name": "MouthPiece5",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 12,
-                        "y": 39.5,
-                        "z": 262
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_mouth_piece",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 2.5,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_mouth_piece",
-                            "profile_description": "Full circular disc of radius 2.5 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of diameter 5 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_mouth_piece_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_mouth_piece",
-                        "profile_id": "profile_mouth_piece"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_mouth_piece"
-                }
-            ]
-        },
-        "Arm": {
-            "component_path": "Arm",
-            "occurrences": [
-                {
-                    "occurrence_name": "RightArm",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 50,
-                        "y": 0,
-                        "z": 193
-                    }
-                },
-                {
-                    "occurrence_name": "LeftArm",
-                    "rotation_angle": 3.141592653589793,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": -50,
-                        "y": 0,
-                        "z": 193
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_arm_profile",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 6,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_arm",
-                            "profile_description": "Circle of diameter 12 mm on a plane perpendicular to the arm axis at the local origin. The arm axis points 30 degrees above the +X axis in the XZ plane (direction vector (0.866, 0, 0.5))."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_arm_sweep",
-                    "feature_type": "sweep",
-                    "profile": {
-                        "sketch_ID": "sketch_arm_profile",
-                        "profile_id": "profile_arm"
-                    },
-                    "sweep_path": {
-                        "path_type": "Coordinates",
-                        "path_coordinates": [
-                            {
-                                "x": 0,
-                                "y": 0,
-                                "z": 0
-                            },
-                            {
-                                "x": 86.6025,
-                                "y": 0,
-                                "z": 50
-                            }
-                        ]
-                    },
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_arm"
-                },
-                {
-                    "feature_id": "feature_arm_fillet",
-                    "feature_type": "fillet",
-                    "edges": [
-                        {
-                            "body_ID": "body_arm",
-                            "edge_description": "Circular edge at the outer end of the arm (local coordinates approximately (86.6, 0, 50)), perpendicular to the arm axis."
-                        }
-                    ],
-                    "radius_mm": 6,
-                    "result_body_id": "body_arm"
-                }
-            ]
-        },
-        "Button": {
-            "component_path": "Button",
-            "occurrences": [
-                {
-                    "occurrence_name": "UpperButton",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 52,
-                        "z": 218
-                    }
-                },
-                {
-                    "occurrence_name": "MiddleButton",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 58.8,
-                        "z": 196.5
-                    }
-                },
-                {
-                    "occurrence_name": "LowerButton",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 57.5,
-                        "z": 175
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_button",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 5,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_button",
-                            "profile_description": "Full circular disc of radius 5 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of diameter 10 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_button_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_button",
-                        "profile_id": "profile_button"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_button"
-                }
-            ]
-        },
-        "HatBrim": {
-            "component_path": "HatBrim",
-            "occurrences": [
-                {
-                    "occurrence_name": "HatBrim",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 310
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_hat_brim",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 50,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
+                            "profile_id": "p_cabinet_outer",
+                            "sketch_ID": "sk_cabinet_outer"
                         },
                         {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 22.5,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
+                            "profile_id": "p_cabinet_outer",
+                            "sketch_ID": "sk_cabinet_outer"
                         }
                     ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_hat_brim_annulus",
-                            "profile_description": "Annular region between two concentric circles on the XY plane: outer radius 50 mm, inner radius 22.5 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_hat_brim_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_hat_brim",
-                        "profile_id": "profile_hat_brim_annulus"
-                    },
-                    "distance_mm": 8,
-                    "direction": "symmetric",
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_hat_brim"
-                }
-            ]
-        },
-        "HatCrown": {
-            "component_path": "HatCrown",
-            "occurrences": [
-                {
-                    "occurrence_name": "HatCrown",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
-                    "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 314
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_hat_crown",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0,
-                                "y": 0
-                            },
-                            "radius": 30,
-                            "start_angle_deg": 0,
-                            "end_angle_deg": 360
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_id": "profile_hat_crown",
-                            "profile_description": "Full circular disc of radius 30 mm on the XY plane at the local origin."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_hat_crown_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_hat_crown",
-                        "profile_id": "profile_hat_crown"
-                    },
-                    "distance_mm": 65,
-                    "direction": "positive",
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_hat_crown"
+                    "result_body_id": "body_cabinet",
+                    "target_body_id": null
                 },
                 {
-                    "feature_id": "feature_hat_crown_shell",
-                    "feature_type": "shell",
-                    "faces_to_remove": [
+                    "feature_id": "f_cabinet_outer",
+                    "feature_type": "loft",
+                    "operation": "new_body",
+                    "profiles": [
                         {
-                            "body_ID": "body_hat_crown",
-                            "face_description": "Circular bottom face of the crown cylinder at local Z=0, normal pointing in -Z."
+                            "profile_id": "p_cabinet_outer",
+                            "sketch_ID": "sk_cabinet_outer"
+                        },
+                        {
+                            "profile_id": "p_cabinet_outer",
+                            "sketch_ID": "sk_cabinet_outer"
                         }
                     ],
-                    "thickness_mm": 5,
-                    "result_body_id": "body_hat_crown"
+                    "result_body_id": "body_cabinet",
+                    "target_body_id": null
                 }
-            ]
-        },
-        "ScarfCollar": {
-            "component_path": "ScarfCollar",
+            ],
             "occurrences": [
                 {
-                    "occurrence_name": "ScarfCollar",
-                    "rotation_angle": 0,
-                    "rotation_axis": "z",
+                    "occurrence_name": "cabinet_shell_main",
                     "position": {
                         "x": 0,
                         "y": 0,
-                        "z": 225
-                    }
+                        "z": 0
+                    },
+                    "rotation_angle": 0,
+                    "rotation_axis": "z"
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_scarf_collar",
                     "lines": null,
                     "profiles": [
                         {
-                            "profile_id": "profile_scarf_collar",
-                            "profile_description": "Closed trapezoidal profile in the XZ plane with vertices (x,z): (48,0), (56,0), (45,25), (37,25). This represents the radial cross-section of the collar: inner radius 48 mm at the bottom, inner radius 37 mm at the top, outer radius 56 mm at the bottom, outer radius 45 mm at the top. Revolve about the Z axis."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_scarf_collar_revolve",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "sketch_ID": "sketch_scarf_collar",
-                        "profile_id": "profile_scarf_collar"
-                    },
-                    "axis": "z",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_scarf_collar"
-                },
-                {
-                    "feature_id": "feature_scarf_collar_fillet",
-                    "feature_type": "fillet",
-                    "edges": [
-                        {
-                            "body_ID": "body_scarf_collar",
-                            "edge_description": "Outer circular edge at the top of the collar (local Z=25, radius 45 mm)."
-                        },
-                        {
-                            "body_ID": "body_scarf_collar",
-                            "edge_description": "Outer circular edge at the bottom of the collar (local Z=0, radius 56 mm)."
+                            "profile_description": "Rectangle on the base plane Z=-72 mm, corners (-18,-18),(308,-18),(308,578),(-18,578) mm. This is the 326 x 596 mm outer footprint of the cabinet.",
+                            "profile_id": "p_cabinet_outer"
                         }
                     ],
-                    "radius_mm": 2,
-                    "result_body_id": "body_scarf_collar"
-                }
-            ]
-        },
-        "ScarfEnd": {
-            "component_path": "ScarfEnd",
-            "occurrences": [
-                {
-                    "occurrence_name": "ScarfEndLeft",
-                    "rotation_angle": 0.25,
-                    "rotation_axis": "x",
-                    "position": {
-                        "x": -15,
-                        "y": 49.4,
-                        "z": 235
-                    }
+                    "sketch_id": "sk_cabinet_outer"
                 },
                 {
-                    "occurrence_name": "ScarfEndRight",
-                    "rotation_angle": 0.25,
-                    "rotation_axis": "x",
-                    "position": {
-                        "x": 15,
-                        "y": 49.4,
-                        "z": 235
-                    }
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_scarf_end",
                     "lines": null,
                     "profiles": [
                         {
-                            "profile_id": "profile_scarf_end",
-                            "profile_description": "Rectangular profile on the XY plane centered at the local origin: width 18 mm along X, depth 5 mm along Y. Extruded in the -Z direction to create a hanging strip of length 55 mm."
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_scarf_end_extrude",
-                    "feature_type": "extrude",
-                    "profile": {
-                        "sketch_ID": "sketch_scarf_end",
-                        "profile_id": "profile_scarf_end"
-                    },
-                    "distance_mm": 55,
-                    "direction": "negative",
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_scarf_end"
-                },
-                {
-                    "feature_id": "feature_scarf_end_fillet",
-                    "feature_type": "fillet",
-                    "edges": [
-                        {
-                            "body_ID": "body_scarf_end",
-                            "edge_description": "Two parallel bottom edges at the lower end of the strip (local Z=-55), running along the X direction."
+                            "profile_description": "Rectangle on plane Z=-60 mm, corners (0,0),(290,0),(290,560),(0,560). This is the 290 x 560 mm inner cavity footprint (leaves 18 mm walls and a 12 mm bottom panel).",
+                            "profile_id": "p_cabinet_cavity"
                         }
                     ],
-                    "radius_mm": 2.5,
-                    "result_body_id": "body_scarf_end"
+                    "sketch_id": "sk_cabinet_cavity"
+                },
+                {
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_description": "Rectangle on plane Z=-24 mm, corners (0,0),(12,0),(12,145),(0,145) mm. FRONT-left support cleat, 12 mm wide x 145 mm long; stops at Y=145 so the \u00d88 left button shaft (Y 149-157) passes clear.",
+                            "profile_id": "p_cabinet_cleat_left_front"
+                        },
+                        {
+                            "profile_description": "Rectangle on plane Z=-24 mm, corners (0,161),(12,161),(12,560),(0,560) mm. REAR-left support cleat, 12 mm wide, running from Y=161 to the back wall. The 16 mm gap Y=145-161 between the two left cleats gives 4 mm clearance either side of the \u00d88 left button shaft at Y=153, Z=-23.",
+                            "profile_id": "p_cabinet_cleat_left_rear"
+                        }
+                    ],
+                    "sketch_id": "sk_cabinet_cleat_left"
+                },
+                {
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_description": "Rectangle on plane Z=-24 mm, corners (278,0),(290,0),(290,145),(278,145) mm. FRONT-right support cleat, 12 mm wide x 145 mm long; stops at Y=145 so the \u00d88 right button shaft (Y 149-157) passes clear.",
+                            "profile_id": "p_cabinet_cleat_right_front"
+                        },
+                        {
+                            "profile_description": "Rectangle on plane Z=-24 mm, corners (278,161),(290,161),(290,560),(278,560) mm. REAR-right support cleat, 12 mm wide, running from Y=161 to the back wall; the 16 mm gap Y=145-161 clears the \u00d88 right button shaft at Y=153, Z=-23.",
+                            "profile_id": "p_cabinet_cleat_right_rear"
+                        }
+                    ],
+                    "sketch_id": "sk_cabinet_cleat_right"
+                },
+                {
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 278,
+                                "y": 8
+                            },
+                            "end_angle_deg": 360,
+                            "radius": 11.25,
+                            "start_angle_deg": 0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_description": "Circle diameter 22.5 mm (r=11.25) centred at X=278, Z=+8, drawn on the front-wall outer plane Y=-18 (2D coords are X,Z). Through-bore for the plunger pusher plate.",
+                            "profile_id": "p_cabinet_plunger_bore"
+                        }
+                    ],
+                    "sketch_id": "sk_cabinet_plunger_bore"
+                },
+                {
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 153,
+                                "y": -23
+                            },
+                            "end_angle_deg": 360,
+                            "radius": 4.25,
+                            "start_angle_deg": 0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_description": "Circle diameter 8.5 mm (r=4.25) centred at Y=153, Z=-23, drawn on the left-wall outer plane X=-18 (2D coords are Y,Z). Through-bore for the left push-button shaft.",
+                            "profile_id": "p_cabinet_button_bore_left"
+                        }
+                    ],
+                    "sketch_id": "sk_cabinet_button_bore_left"
+                },
+                {
+                    "lines": [
+                        {
+                            "center": {
+                                "x": 153,
+                                "y": -23
+                            },
+                            "end_angle_deg": 360,
+                            "radius": 4.25,
+                            "start_angle_deg": 0
+                        }
+                    ],
+                    "profiles": [
+                        {
+                            "profile_description": "Circle diameter 8.5 mm (r=4.25) centred at Y=153, Z=-23, drawn on the right-wall inner plane X=290 (2D coords are Y,Z). Through-bore for the right push-button shaft.",
+                            "profile_id": "p_cabinet_button_bore_right"
+                        }
+                    ],
+                    "sketch_id": "sk_cabinet_button_bore_right"
                 }
             ]
         }
-    },
-    "assembly_instructions": "Assemble the snowman upright on the ground plane Z=0. The BottomSnowball is centered at (0,0,80) with radius 80 mm, touching Z=0. The MiddleSnowball is centered at (0,0,190) with radius 60 mm, overlapping the bottom snowball. The Head is centered at (0,0,270) with radius 42.5 mm, overlapping the middle snowball. The two Eye occurrences are placed at (-15,34,285) and (15,34,285), partially embedded in the head. The CarrotNose base is at (0,30,277) and extends 35 mm along +Y with a taper from 12 mm to about 1 mm diameter, centered between the eyes and slightly below them. The five MouthPiece occurrences are placed on the head front in a symmetric upward-curving arc below the nose at z=257-262. The Arm component is a 100 mm long, 12 mm diameter cylinder with a rounded outer end; the RightArm occurrence starts at (50,0,193) and extends diagonally upward and outward at 30 degrees above horizontal, while the LeftArm occurrence is mirrored by rotating 180 degrees about Z and starting at (-50,0,193). The three Button occurrences are embedded in the middle snowball front at (0,52.0,218), (0,58.8,196.5), and (0,57.5,175), kept at X=0. The HatBrim is centered at (0,0,310) to ensure its inner edge contacts the head, and the HatCrown sits on the brim with its bottom at Z=314, forming a hollow top hat with a closed top. The ScarfCollar is revolved about Z and placed at Z=225-250, wrapping around the neck region; its outer surface tapers from radius 56 mm at z=225 to 45 mm at z=250. The two ScarfEnd occurrences attach to the front of the collar at (-15,49.4,235) and (15,49.4,235). Each scarf end is an 18 (X) x 5 (Y) x 55 (Z) mm strip whose top face is at the occurrence z (235), so the top portion of each strip is raised into the collar's z-range (225-250) and its 5 mm Y-thickness straddles the collar's tapered outer surface at that height (the collar front lies at Y about 49.4 mm for X=+/-15 at z=235). The strips are therefore embedded radially in the collar wall (which spans z=225-250) and connect to it without a visible gap, rather than hanging from its bottom edge. Both scarf ends are tilted forward about the X axis by 0.25 rad so the strips hang down in front of the middle snowball, moving forward to Y greater than 58 mm by z=190 so they do not excessively penetrate the middle snowball. The scarf ends are placed at X=+/-15 (18 mm wide, inner edges at X=+/-6) so their inner edges clear the buttons (which span X=-5 to +5) by about 1 mm and the buttons remain clearly distinguishable. All components are positioned so that accessories intersect the snow body slightly for secure connection while avoiding unintended intersections with each other."
+    }
 }
