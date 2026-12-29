@@ -36,10 +36,16 @@ async def validate_model(api_key, messages):
         client = OpenRouter(api_key=api_key, server_url = "https://openrouter.ai/api/v1")
 
         while True:
-            chat = client.chat.send(model="deepseek/deepseek-v4.1-flash-1017",
-                                    messages=messages,
-                                    tools= tools_allowed,
-                                    tool_choice="required")
+            try:
+                chat = client.chat.send(model="deepseek/deepseek-v4.1-flash-1017",
+                                        messages=messages,
+                                        tools= tools_allowed,
+                                        tool_choice="required")
+            except:
+                chat = client.chat.send(model="deepseek/deepseek-v4.1-flash-1017",
+                                                        messages=messages,
+                                                        tools= tools_allowed,
+                                                        tool_choice="required")
 
             response = chat.choices[0].message
 
@@ -49,6 +55,7 @@ async def validate_model(api_key, messages):
                     return validation_feedback
                 else:
                     result = await fusion.session.call_tool(tool.function.name, arguments = tool.function.arguments)
+                    messages.append({"role":"assistant","content":chat.choices[0].message.content})
                     messages.append({"role":"tool", "tool_call_id":tool.id, "content":result})
                 
 

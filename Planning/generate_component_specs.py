@@ -23,12 +23,20 @@ def generate_component_specs(api_key, messages = None):
               }}]
 
     while True:
-        chat = client.chat.send(
-            model = "deepseek/deepseek-v4.1-flash-1017",
-            messages = messages,
-            tools = tools,
-            tool_choice="required"
-        )
+        try:
+            chat = client.chat.send(
+                model = "deepseek/deepseek-v4.1-flash-1017",
+                messages = messages,
+                tools = tools,
+                tool_choice="required"
+            )
+        except:
+            chat = client.chat.send(
+                        model = "deepseek/deepseek-v4.1-flash-1017",
+                        messages = messages,
+                        tools = tools,
+                        tool_choice="required"
+                    )
 
         if not chat.choices or len(chat.choices) == 0:
             raise RuntimeError("No Response Given by Designer Agent!")

@@ -1,895 +1,774 @@
 {
     "components": {
         "BottomSnowball": {
-            "component_path": "Snowman/BottomSnowball",
+            "component_path": "BottomSnowball",
             "occurrences": [
                 {
                     "occurrence_name": "BottomSnowball",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
                         "y": 0,
                         "z": 80
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_001",
+                    "sketch_id": "sketch_bottom_snowball",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 90.0,
-                            "radius": 80.0,
-                            "start_angle_deg": -90.0
-                        },
-                        {
-                            "center": {
-                                "x": -2000.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 2.29061,
-                            "radius": 2001.599,
-                            "start_angle_deg": -2.29061
+                            "radius": 80,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Closed semi-circular region of radius 80 in the XY plane, entirely on the +X side of the Y axis. Bounded by the r=80 semi-circular arc running from (0,-80) through (80,0) to (0,80), and closed by the near-straight arc (radius 2001.599 centred at (-2000,0)) running from (0,-80) back to (0,80) essentially along the Y axis. The closing-arc end angles are set to the mathematically exact values +/-atan(80/2000)=+/-2.29061 deg so both its endpoints coincide with (0,+/-80) (residual gap <0.0005 mm) and the profile is effectively fully closed. Revolved 360 deg about the Y axis this profile produces a solid sphere of radius 80 centred on the local origin (the tiny flat at the poles is ~1.6 mm wide).",
-                            "profile_id": "profile_001"
+                            "profile_id": "profile_bottom_snowball",
+                            "profile_description": "Full circular disc of radius 80 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of radius 80 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_001",
+                    "feature_id": "feature_bottom_snowball_revolve",
                     "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_001",
-                        "sketch_ID": "sketch_001"
+                        "sketch_ID": "sketch_bottom_snowball",
+                        "profile_id": "profile_bottom_snowball"
                     },
-                    "axis": "y",
+                    "axis": "z",
                     "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_001"
+                    "result_body_id": "body_bottom_snowball"
                 }
             ]
         },
         "MiddleSnowball": {
-            "component_path": "Snowman/MiddleSnowball",
+            "component_path": "MiddleSnowball",
             "occurrences": [
                 {
                     "occurrence_name": "MiddleSnowball",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
                         "y": 0,
                         "z": 190
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_002",
+                    "sketch_id": "sketch_middle_snowball",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 90.0,
-                            "radius": 60.0,
-                            "start_angle_deg": -90.0
-                        },
-                        {
-                            "center": {
-                                "x": -1500.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 2.29061,
-                            "radius": 1501.199,
-                            "start_angle_deg": -2.29061
+                            "radius": 60,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Closed semi-circular region of radius 60 in the XY plane on the +X side of the Y axis, bounded by the r=60 semicircle from (0,-60) through (60,0) to (0,60) and closed by the near-straight arc (radius 1501.199 centred at (-1500,0)) from (0,-60) back to (0,60). The closing-arc end angles are set to the exact values +/-atan(60/1500)=+/-2.29061 deg so both endpoints coincide with (0,+/-60) (residual gap <0.0005 mm) and the profile is effectively fully closed. Revolved about Y it yields a sphere of radius 60 centred on the local origin.",
-                            "profile_id": "profile_002"
+                            "profile_id": "profile_middle_snowball",
+                            "profile_description": "Full circular disc of radius 60 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of radius 60 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_002",
+                    "feature_id": "feature_middle_snowball_revolve",
                     "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_002",
-                        "sketch_ID": "sketch_002"
+                        "sketch_ID": "sketch_middle_snowball",
+                        "profile_id": "profile_middle_snowball"
                     },
-                    "axis": "y",
+                    "axis": "z",
                     "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_002"
+                    "result_body_id": "body_middle_snowball"
                 }
             ]
         },
         "Head": {
-            "component_path": "Snowman/Head",
+            "component_path": "Head",
             "occurrences": [
                 {
                     "occurrence_name": "Head",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
                         "y": 0,
                         "z": 270
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_003",
+                    "sketch_id": "sketch_head",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 90.0,
                             "radius": 42.5,
-                            "start_angle_deg": -90.0
-                        },
-                        {
-                            "center": {
-                                "x": -1062.5,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 2.29061,
-                            "radius": 1063.349,
-                            "start_angle_deg": -2.29061
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Closed semi-circular region of radius 42.5 in the XY plane on the +X side of the Y axis, bounded by the r=42.5 semicircle from (0,-42.5) through (42.5,0) to (0,42.5) and closed by the near-straight arc (radius 1063.349 centred at (-1062.5,0)) from (0,-42.5) back to (0,42.5). The closing-arc end angles are the exact values +/-atan(42.5/1062.5)=+/-2.29061 deg so both endpoints coincide with (0,+/-42.5) (residual <0.0005 mm) and the profile is effectively fully closed. Revolved 360 deg about Y it yields a solid sphere of radius 42.5 centred on the local origin.",
-                            "profile_id": "profile_003"
+                            "profile_id": "profile_head",
+                            "profile_description": "Full circular disc of radius 42.5 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of radius 42.5 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_003",
+                    "feature_id": "feature_head_revolve",
                     "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_003",
-                        "sketch_ID": "sketch_003"
+                        "sketch_ID": "sketch_head",
+                        "profile_id": "profile_head"
                     },
-                    "axis": "y",
+                    "axis": "z",
                     "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_003"
+                    "result_body_id": "body_head"
                 }
             ]
         },
-        "CoalEye": {
-            "component_path": "Snowman/CoalEye",
+        "Eye": {
+            "component_path": "Eye",
             "occurrences": [
                 {
                     "occurrence_name": "LeftEye",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": -15,
                         "y": 34,
                         "z": 285
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                    }
                 },
                 {
                     "occurrence_name": "RightEye",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 15,
                         "y": 34,
                         "z": 285
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_004",
+                    "sketch_id": "sketch_eye",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 90.0,
-                            "radius": 4.0,
-                            "start_angle_deg": -90.0
-                        },
-                        {
-                            "center": {
-                                "x": -100.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 2.29061,
-                            "radius": 100.0799,
-                            "start_angle_deg": -2.29061
+                            "radius": 4,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Closed semi-circular region of radius 4 in the XY plane on the +X side of the Y axis, bounded by the r=4 semicircle from (0,-4) through (4,0) to (0,4) and closed by the near-straight arc (radius 100.0799 centred at (-100,0)) from (0,-4) back to (0,4). Closing-arc end angles are the exact values +/-atan(4/100)=+/-2.29061 deg so both endpoints coincide with (0,+/-4) (residual <0.0005 mm) and the profile is effectively fully closed. Revolved 360 deg about Y it yields a solid sphere of radius 4 centred on the local origin.",
-                            "profile_id": "profile_004"
+                            "profile_id": "profile_eye",
+                            "profile_description": "Full circular disc of radius 4 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of diameter 8 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_004",
+                    "feature_id": "feature_eye_revolve",
                     "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_004",
-                        "sketch_ID": "sketch_004"
+                        "sketch_ID": "sketch_eye",
+                        "profile_id": "profile_eye"
                     },
-                    "axis": "y",
+                    "axis": "z",
                     "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_004"
-                }
-            ]
-        },
-        "MouthCoal": {
-            "component_path": "Snowman/MouthCoal",
-            "occurrences": [
-                {
-                    "occurrence_name": "MouthCoal_1",
-                    "position": {
-                        "x": -12,
-                        "y": 39.5,
-                        "z": 266
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                },
-                {
-                    "occurrence_name": "MouthCoal_2",
-                    "position": {
-                        "x": -6,
-                        "y": 40.3,
-                        "z": 262.5
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                },
-                {
-                    "occurrence_name": "MouthCoal_3",
-                    "position": {
-                        "x": 0,
-                        "y": 40.4,
-                        "z": 261
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                },
-                {
-                    "occurrence_name": "MouthCoal_4",
-                    "position": {
-                        "x": 6,
-                        "y": 40.3,
-                        "z": 262.5
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                },
-                {
-                    "occurrence_name": "MouthCoal_5",
-                    "position": {
-                        "x": 12,
-                        "y": 39.5,
-                        "z": 266
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
-                }
-            ],
-            "sketches": [
-                {
-                    "sketch_id": "sketch_005",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 90.0,
-                            "radius": 2.5,
-                            "start_angle_deg": -90.0
-                        },
-                        {
-                            "center": {
-                                "x": -62.5,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 2.29061,
-                            "radius": 62.55,
-                            "start_angle_deg": -2.29061
-                        }
-                    ],
-                    "profiles": [
-                        {
-                            "profile_description": "Closed semi-circular region of radius 2.5 in the XY plane on the +X side of the Y axis, bounded by the r=2.5 semicircle from (0,-2.5) through (2.5,0) to (0,2.5) and closed by the near-straight arc (radius 62.55 centred at (-62.5,0)) from (0,-2.5) back to (0,2.5). Closing-arc end angles are the exact values +/-atan(2.5/62.5)=+/-2.29061 deg so both endpoints coincide with (0,+/-2.5) (residual <0.0005 mm) and the profile is effectively fully closed. Revolved 360 deg about Y it yields a solid sphere of radius 2.5 centred on the local origin.",
-                            "profile_id": "profile_005"
-                        }
-                    ]
-                }
-            ],
-            "features": [
-                {
-                    "feature_id": "feature_005",
-                    "feature_type": "revolve",
-                    "profile": {
-                        "profile_id": "profile_005",
-                        "sketch_ID": "sketch_005"
-                    },
-                    "axis": "y",
-                    "angle_deg": 360,
-                    "operation": "new_body",
-                    "target_body_id": null,
-                    "result_body_id": "body_005"
+                    "result_body_id": "body_eye"
                 }
             ]
         },
         "CarrotNose": {
-            "component_path": "Snowman/CarrotNose",
+            "component_path": "CarrotNose",
             "occurrences": [
                 {
                     "occurrence_name": "CarrotNose",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
-                        "y": 32,
-                        "z": 280
-                    },
-                    "rotation_angle": -1.5708,
-                    "rotation_axis": "x"
+                        "y": 30,
+                        "z": 277
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_006",
+                    "sketch_id": "sketch_nose",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 360.0,
-                            "radius": 6.0,
-                            "start_angle_deg": 0.0
+                            "radius": 6,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Circular disc of radius 6 centred at the local origin in the XY plane. Extruded 35 mm along +Z with a taper angle of 8.93 deg (atan((6-0.5)/35)) narrowing the section continuously from r6 at the base (local z=0) to r0.5 at the tip (local z=35), forming a right circular cone (\u00d812 base to \u00d81 tip) that grows toward local +Z.",
-                            "profile_id": "profile_006"
+                            "profile_id": "profile_nose",
+                            "profile_description": "Circle of diameter 12 mm on the XZ plane at the local origin, with normal along +Y. Extruded in the +Y direction with a taper to form the carrot nose."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_006",
+                    "feature_id": "feature_nose_extrude",
                     "feature_type": "extrude",
                     "profile": {
-                        "profile_id": "profile_006",
-                        "sketch_ID": "sketch_006"
+                        "sketch_ID": "sketch_nose",
+                        "profile_id": "profile_nose"
                     },
-                    "distance_mm": 35.0,
+                    "distance_mm": 35,
                     "direction": "positive",
-                    "taper_angle_deg": 8.93,
                     "operation": "new_body",
+                    "taper_angle_deg": 8.93,
                     "target_body_id": null,
-                    "result_body_id": "body_006"
+                    "result_body_id": "body_nose"
                 }
             ]
         },
-        "LeftArm": {
-            "component_path": "Snowman/LeftArm",
+        "MouthPiece": {
+            "component_path": "MouthPiece",
             "occurrences": [
                 {
-                    "occurrence_name": "LeftArm",
+                    "occurrence_name": "MouthPiece1",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
-                        "x": -90.302,
-                        "y": 0,
-                        "z": 227.139
-                    },
-                    "rotation_angle": -0.8727,
-                    "rotation_axis": "y"
+                        "x": -12,
+                        "y": 39.5,
+                        "z": 262
+                    }
+                },
+                {
+                    "occurrence_name": "MouthPiece2",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": -6,
+                        "y": 40.1,
+                        "z": 259
+                    }
+                },
+                {
+                    "occurrence_name": "MouthPiece3",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0,
+                        "y": 40,
+                        "z": 257
+                    }
+                },
+                {
+                    "occurrence_name": "MouthPiece4",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 6,
+                        "y": 40.1,
+                        "z": 259
+                    }
+                },
+                {
+                    "occurrence_name": "MouthPiece5",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 12,
+                        "y": 39.5,
+                        "z": 262
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_007",
+                    "sketch_id": "sketch_mouth_piece",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 360.0,
-                            "radius": 6.0,
-                            "start_angle_deg": 0.0
+                            "radius": 2.5,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Circular disc of radius 6 centred at the local origin in the XY plane. Extruded symmetrically 100 mm about the local z=0 plane to form a cylinder of radius 6 running from local z=-50 to +50 along the local Z axis; the +Z end is filleted at radius 6 into a hemispherical rounded tip.",
-                            "profile_id": "profile_007"
+                            "profile_id": "profile_mouth_piece",
+                            "profile_description": "Full circular disc of radius 2.5 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of diameter 5 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_007",
-                    "feature_type": "extrude",
+                    "feature_id": "feature_mouth_piece_revolve",
+                    "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_007",
-                        "sketch_ID": "sketch_007"
+                        "sketch_ID": "sketch_mouth_piece",
+                        "profile_id": "profile_mouth_piece"
                     },
-                    "distance_mm": 100.0,
-                    "direction": "symmetric",
+                    "axis": "z",
+                    "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_007"
-                },
-                {
-                    "feature_id": "feature_008",
-                    "feature_type": "fillet",
-                    "edges": [
-                        {
-                            "body_ID": "body_007",
-                            "edge_description": "the circular edge at the +Z end of the cylinder (local z = +50), radius 6 mm"
-                        }
-                    ],
-                    "radius_mm": 6,
-                    "result_body_id": "body_007"
+                    "result_body_id": "body_mouth_piece"
                 }
             ]
         },
-        "RightArm": {
-            "component_path": "Snowman/RightArm",
+        "Arm": {
+            "component_path": "Arm",
             "occurrences": [
                 {
                     "occurrence_name": "RightArm",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
-                        "x": 90.302,
+                        "x": 50,
                         "y": 0,
-                        "z": 227.139
-                    },
-                    "rotation_angle": 0.8727,
-                    "rotation_axis": "y"
+                        "z": 193
+                    }
+                },
+                {
+                    "occurrence_name": "LeftArm",
+                    "rotation_angle": 3.141592653589793,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": -50,
+                        "y": 0,
+                        "z": 193
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_008",
+                    "sketch_id": "sketch_arm_profile",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 360.0,
-                            "radius": 6.0,
-                            "start_angle_deg": 0.0
+                            "radius": 6,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Circular disc of radius 6 centred at the local origin in the XY plane. Extruded symmetrically 100 mm about the local z=0 plane to form a cylinder of radius 6 running from local z=-50 to +50 along the local Z axis; the +Z end is filleted at radius 6 into a hemispherical rounded tip (mirror image of the left arm).",
-                            "profile_id": "profile_008"
+                            "profile_id": "profile_arm",
+                            "profile_description": "Circle of diameter 12 mm on a plane perpendicular to the arm axis at the local origin. The arm axis points 30 degrees above the +X axis in the XZ plane (direction vector (0.866, 0, 0.5))."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_009",
-                    "feature_type": "extrude",
+                    "feature_id": "feature_arm_sweep",
+                    "feature_type": "sweep",
                     "profile": {
-                        "profile_id": "profile_008",
-                        "sketch_ID": "sketch_008"
+                        "sketch_ID": "sketch_arm_profile",
+                        "profile_id": "profile_arm"
                     },
-                    "distance_mm": 100.0,
-                    "direction": "symmetric",
+                    "sweep_path": {
+                        "path_type": "Coordinates",
+                        "path_coordinates": [
+                            {
+                                "x": 0,
+                                "y": 0,
+                                "z": 0
+                            },
+                            {
+                                "x": 86.6025,
+                                "y": 0,
+                                "z": 50
+                            }
+                        ]
+                    },
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_008"
+                    "result_body_id": "body_arm"
                 },
                 {
-                    "feature_id": "feature_010",
+                    "feature_id": "feature_arm_fillet",
                     "feature_type": "fillet",
                     "edges": [
                         {
-                            "body_ID": "body_008",
-                            "edge_description": "the circular edge at the +Z end of the cylinder (local z = +50), radius 6 mm"
+                            "body_ID": "body_arm",
+                            "edge_description": "Circular edge at the outer end of the arm (local coordinates approximately (86.6, 0, 50)), perpendicular to the arm axis."
                         }
                     ],
                     "radius_mm": 6,
-                    "result_body_id": "body_008"
+                    "result_body_id": "body_arm"
                 }
             ]
         },
         "Button": {
-            "component_path": "Snowman/Button",
+            "component_path": "Button",
             "occurrences": [
                 {
                     "occurrence_name": "UpperButton",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
-                        "y": 47.5,
-                        "z": 225
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "y": 52,
+                        "z": 218
+                    }
                 },
                 {
                     "occurrence_name": "MiddleButton",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
-                        "y": 58,
-                        "z": 200
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "y": 58.8,
+                        "z": 196.5
+                    }
                 },
                 {
                     "occurrence_name": "LowerButton",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
-                        "y": 56.9,
+                        "y": 57.5,
                         "z": 175
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_009",
+                    "sketch_id": "sketch_button",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 90.0,
-                            "radius": 5.0,
-                            "start_angle_deg": -90.0
-                        },
-                        {
-                            "center": {
-                                "x": -125.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 2.29061,
-                            "radius": 125.0999,
-                            "start_angle_deg": -2.29061
+                            "radius": 5,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Closed semi-circular region of radius 5 in the XY plane on the +X side of the Y axis, bounded by the r=5 semicircle from (0,-5) through (5,0) to (0,5) and closed by the near-straight arc (radius 125.0999 centred at (-125,0)) from (0,-5) back to (0,5). Closing-arc end angles are the exact values +/-atan(5/125)=+/-2.29061 deg so both endpoints coincide with (0,+/-5) (residual <0.0005 mm) and the profile is effectively fully closed. Revolved 360 deg about Y it yields a solid sphere of radius 5 centred on the local origin.",
-                            "profile_id": "profile_009"
+                            "profile_id": "profile_button",
+                            "profile_description": "Full circular disc of radius 5 mm on the XZ plane, centered at the local origin. Revolved about the Z axis to create a sphere of diameter 10 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_011",
+                    "feature_id": "feature_button_revolve",
                     "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_009",
-                        "sketch_ID": "sketch_009"
+                        "sketch_ID": "sketch_button",
+                        "profile_id": "profile_button"
                     },
-                    "axis": "y",
+                    "axis": "z",
                     "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_009"
+                    "result_body_id": "body_button"
                 }
             ]
         },
         "HatBrim": {
-            "component_path": "Snowman/HatBrim",
+            "component_path": "HatBrim",
             "occurrences": [
                 {
                     "occurrence_name": "HatBrim",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
                         "y": 0,
-                        "z": 311
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "z": 310
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_010",
+                    "sketch_id": "sketch_hat_brim",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 360.0,
-                            "radius": 50.0,
-                            "start_angle_deg": 0.0
+                            "radius": 50,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         },
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 360.0,
                             "radius": 22.5,
-                            "start_angle_deg": 0.0
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Annular region in the XY plane centred at the local origin with outer radius 50 and inner radius 22.5 (two concentric full circles). Extruded 8 mm along +Z to form a flat annular disc: \u00d8100 outer, \u00d845 central opening, 8 mm thick.",
-                            "profile_id": "profile_010"
+                            "profile_id": "profile_hat_brim_annulus",
+                            "profile_description": "Annular region between two concentric circles on the XY plane: outer radius 50 mm, inner radius 22.5 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_012",
+                    "feature_id": "feature_hat_brim_extrude",
                     "feature_type": "extrude",
                     "profile": {
-                        "profile_id": "profile_010",
-                        "sketch_ID": "sketch_010"
+                        "sketch_ID": "sketch_hat_brim",
+                        "profile_id": "profile_hat_brim_annulus"
                     },
-                    "distance_mm": 8.0,
-                    "direction": "positive",
+                    "distance_mm": 8,
+                    "direction": "symmetric",
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_010"
+                    "result_body_id": "body_hat_brim"
                 }
             ]
         },
         "HatCrown": {
-            "component_path": "Snowman/HatCrown",
+            "component_path": "HatCrown",
             "occurrences": [
                 {
                     "occurrence_name": "HatCrown",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
                         "y": 0,
-                        "z": 319
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "z": 314
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_011",
+                    "sketch_id": "sketch_hat_crown",
                     "lines": [
                         {
                             "center": {
-                                "x": 0.0,
-                                "y": 0.0
+                                "x": 0,
+                                "y": 0
                             },
-                            "end_angle_deg": 360.0,
-                            "radius": 30.0,
-                            "start_angle_deg": 0.0
+                            "radius": 30,
+                            "start_angle_deg": 0,
+                            "end_angle_deg": 360
                         }
                     ],
                     "profiles": [
                         {
-                            "profile_description": "Circular disc of radius 30 centred at the local origin in the XY plane. Extruded 65 mm along +Z into a solid cylinder, then shelled 5 mm from the bottom face to give a hollow open-bottomed cylinder: outer radius 30, inner radius 25, height 65, closed flat top at local z=65, open at the bottom (local z=0).",
-                            "profile_id": "profile_011"
+                            "profile_id": "profile_hat_crown",
+                            "profile_description": "Full circular disc of radius 30 mm on the XY plane at the local origin."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_013",
+                    "feature_id": "feature_hat_crown_extrude",
                     "feature_type": "extrude",
                     "profile": {
-                        "profile_id": "profile_011",
-                        "sketch_ID": "sketch_011"
+                        "sketch_ID": "sketch_hat_crown",
+                        "profile_id": "profile_hat_crown"
                     },
-                    "distance_mm": 65.0,
+                    "distance_mm": 65,
                     "direction": "positive",
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_011"
+                    "result_body_id": "body_hat_crown"
                 },
                 {
-                    "feature_id": "feature_014",
+                    "feature_id": "feature_hat_crown_shell",
                     "feature_type": "shell",
                     "faces_to_remove": [
                         {
-                            "body_ID": "body_011",
-                            "face_description": "the bottom flat circular face at local z = 0"
+                            "body_ID": "body_hat_crown",
+                            "face_description": "Circular bottom face of the crown cylinder at local Z=0, normal pointing in -Z."
                         }
                     ],
                     "thickness_mm": 5,
-                    "result_body_id": "body_011"
+                    "result_body_id": "body_hat_crown"
                 }
             ]
         },
         "ScarfCollar": {
-            "component_path": "Snowman/ScarfCollar",
+            "component_path": "ScarfCollar",
             "occurrences": [
                 {
                     "occurrence_name": "ScarfCollar",
+                    "rotation_angle": 0,
+                    "rotation_axis": "z",
                     "position": {
                         "x": 0,
                         "y": 0,
-                        "z": 232
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "z": 225
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_012",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 0.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 360.0,
-                            "radius": 46.0,
-                            "start_angle_deg": 0.0
-                        },
-                        {
-                            "center": {
-                                "x": 0.0,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 360.0,
-                            "radius": 38.0,
-                            "start_angle_deg": 0.0
-                        }
-                    ],
+                    "sketch_id": "sketch_scarf_collar",
+                    "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Annular region in the XY plane centred at the local origin with outer radius 46 and inner radius 38 (two concentric full circles). Extruded 25 mm along +Z to form an annular band 8 mm thick radially and 25 mm tall; the outer top and bottom rim edges are then filleted 1.5 mm for a soft fabric appearance.",
-                            "profile_id": "profile_012"
+                            "profile_id": "profile_scarf_collar",
+                            "profile_description": "Closed trapezoidal profile in the XZ plane with vertices (x,z): (48,0), (56,0), (45,25), (37,25). This represents the radial cross-section of the collar: inner radius 48 mm at the bottom, inner radius 37 mm at the top, outer radius 56 mm at the bottom, outer radius 45 mm at the top. Revolve about the Z axis."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_015",
-                    "feature_type": "extrude",
+                    "feature_id": "feature_scarf_collar_revolve",
+                    "feature_type": "revolve",
                     "profile": {
-                        "profile_id": "profile_012",
-                        "sketch_ID": "sketch_012"
+                        "sketch_ID": "sketch_scarf_collar",
+                        "profile_id": "profile_scarf_collar"
                     },
-                    "distance_mm": 25.0,
-                    "direction": "positive",
+                    "axis": "z",
+                    "angle_deg": 360,
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_012"
+                    "result_body_id": "body_scarf_collar"
                 },
                 {
-                    "feature_id": "feature_016",
+                    "feature_id": "feature_scarf_collar_fillet",
                     "feature_type": "fillet",
                     "edges": [
                         {
-                            "body_ID": "body_012",
-                            "edge_description": "the outer circular edge at the top rim (local z = 25, radius 46)"
+                            "body_ID": "body_scarf_collar",
+                            "edge_description": "Outer circular edge at the top of the collar (local Z=25, radius 45 mm)."
                         },
                         {
-                            "body_ID": "body_012",
-                            "edge_description": "the outer circular edge at the bottom rim (local z = 0, radius 46)"
+                            "body_ID": "body_scarf_collar",
+                            "edge_description": "Outer circular edge at the bottom of the collar (local Z=0, radius 56 mm)."
                         }
                     ],
-                    "radius_mm": 1.5,
-                    "result_body_id": "body_012"
+                    "radius_mm": 2,
+                    "result_body_id": "body_scarf_collar"
                 }
             ]
         },
         "ScarfEnd": {
-            "component_path": "Snowman/ScarfEnd",
+            "component_path": "ScarfEnd",
             "occurrences": [
                 {
-                    "occurrence_name": "LeftScarfEnd",
+                    "occurrence_name": "ScarfEndLeft",
+                    "rotation_angle": 0.25,
+                    "rotation_axis": "x",
                     "position": {
-                        "x": -16,
-                        "y": 55.3,
-                        "z": 209.85
-                    },
-                    "rotation_angle": 2.0749,
-                    "rotation_axis": "x"
+                        "x": -15,
+                        "y": 49.4,
+                        "z": 235
+                    }
                 },
                 {
-                    "occurrence_name": "RightScarfEnd",
+                    "occurrence_name": "ScarfEndRight",
+                    "rotation_angle": 0.25,
+                    "rotation_axis": "x",
                     "position": {
                         "x": 15,
-                        "y": 56,
-                        "z": 210.1
-                    },
-                    "rotation_angle": 2.0899,
-                    "rotation_axis": "x"
+                        "y": 49.4,
+                        "z": 235
+                    }
                 }
             ],
             "sketches": [
                 {
-                    "sketch_id": "sketch_013",
-                    "lines": [
-                        {
-                            "center": {
-                                "x": -37.5139,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 36.246,
-                            "radius": 46.5139,
-                            "start_angle_deg": -36.246
-                        },
-                        {
-                            "center": {
-                                "x": 37.5139,
-                                "y": 0.0
-                            },
-                            "end_angle_deg": 216.246,
-                            "radius": 46.5139,
-                            "start_angle_deg": 143.754
-                        }
-                    ],
+                    "sketch_id": "sketch_scarf_end",
+                    "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Closed pointed-oval (lens) region in the XY plane bounded by two arcs: arc 0 (centre (-37.5139,0), radius 46.5139) from (0,-27.5) to (0,+27.5) bulging toward +X, and arc 1 (centre (37.5139,0), radius 46.5139) from (0,+27.5) back to (0,-27.5) bulging toward -X; the two arcs meet at (0,+/-27.5), giving a lens 18 mm wide (x=-9 to +9) and 55 mm long (y=-27.5 to +27.5). Extruded 5 mm in the local -Z direction to form a 5 mm thick fabric strip whose material lies on the outside of the snow surface.",
-                            "profile_id": "profile_013"
+                            "profile_id": "profile_scarf_end",
+                            "profile_description": "Rectangular profile on the XY plane centered at the local origin: width 18 mm along X, depth 5 mm along Y. Extruded in the -Z direction to create a hanging strip of length 55 mm."
                         }
                     ]
                 }
             ],
             "features": [
                 {
-                    "feature_id": "feature_017",
+                    "feature_id": "feature_scarf_end_extrude",
                     "feature_type": "extrude",
                     "profile": {
-                        "profile_id": "profile_013",
-                        "sketch_ID": "sketch_013"
+                        "sketch_ID": "sketch_scarf_end",
+                        "profile_id": "profile_scarf_end"
                     },
-                    "distance_mm": 5.0,
+                    "distance_mm": 55,
                     "direction": "negative",
                     "operation": "new_body",
                     "target_body_id": null,
-                    "result_body_id": "body_013"
+                    "result_body_id": "body_scarf_end"
+                },
+                {
+                    "feature_id": "feature_scarf_end_fillet",
+                    "feature_type": "fillet",
+                    "edges": [
+                        {
+                            "body_ID": "body_scarf_end",
+                            "edge_description": "Two parallel bottom edges at the lower end of the strip (local Z=-55), running along the X direction."
+                        }
+                    ],
+                    "radius_mm": 2.5,
+                    "result_body_id": "body_scarf_end"
                 }
             ]
         }
     },
-    "assembly_instructions": "PLACEMENT CONVENTION (read first). Every component is modelled in its own local coordinate system and its occurrences place that local geometry in the world. The occurrence `position` is the world location of the component's LOCAL ORIGIN, and `rotation_angle` (radians) rotates the component about the named global axis through that local origin. Sketches are always on the local XY plane (local z = 0); an extrude with direction \"positive\" grows along local +Z, \"negative\" grows along local -Z, and \"symmetric\" grows +/- half the distance about local z = 0. Local origins per component: spheres (BottomSnowball, MiddleSnowball, Head, CoalEye, MouthCoal, Button) = sphere centre; CarrotNose = centre of the carrot base disc, cone grows to local z = +35; LeftArm/RightArm = mid-length of the branch, axis along local Z, tip at local z = +50; HatBrim = centre of its bottom face, thickness 8 upwards; HatCrown = centre of its bottom face, height 65 upwards; ScarfCollar = centre of its bottom face, height 25 upwards; ScarfEnd = centre of the lens strip on its local z = 0 face, thickness 5 towards local -Z (directed outward, away from the body/snow surface).\n\n1. SNOW BODY. BottomSnowball (sphere r80) at (0,0,80) so its lowest point touches Z=0. MiddleSnowball (sphere r60) at (0,0,190) overlapping the bottom ball between Z=130 and Z=160. Head (sphere r42.5) at (0,0,270) overlapping the middle ball between Z=227.5 and Z=250. All three spheres are concentric about the X=0, Y=0 vertical axis. Each sphere profile is a semicircle closed by an exact near-straight arc whose end angles are +/-2.29061 deg (= +/-atan(r/L), computed with the exact closure angle for each sphere: atan(80/2000), atan(60/1500), atan(42.5/1062.5)) so the endpoints coincide with the semicircle poles to within <0.0005 mm and the 360 deg revolve produces a fully closed solid body; the tiny ~1.6 mm flat at the poles is a modelling artefact and is visually negligible. The same exact closure angle convention (+/-2.29061 deg) is used for every other revolved sphere component (CoalEye, MouthCoal, Button). The snowballs should be given a matte white snow appearance with a subtly irregular (not mirror-smooth) surface.\n\n2. FACIAL FEATURES (all face +Y). CoalEye component (sphere r4, 8 mm diameter) is instanced twice: LeftEye at (-15,34,285) and RightEye at (15,34,285) - each centre is about 2.4 mm inside the head surface so roughly 1.6 mm of coal protrudes. CarrotNose is modelled as a disc of radius 6 extruded 35 mm along +Z with an 8.93 deg taper (atan((6-0.5)/35) = atan(0.15714) = 8.93 deg) narrowing the cross-section from r6 at the base to r0.5 at the tip, giving the required \u00d812 base -> \u00d81 tip cone; the taper narrows toward local +Z, i.e., toward the exposed tip. Its occurrence rotates -1.5708 rad about X (local +Z -> global +Y) and positions the base centre at (0,32,280), giving base at (0,32,280) and tip at (0,67,280) - the base is buried ~9 mm in the head and the nose protrudes ~26 mm. MouthCoal (sphere r2.5, 5 mm diameter) is instanced five times along a shallow upward-curving (smiling) arc at (-12,39.5,266), (-6,40.3,262.5), (0,40.4,261), (6,40.3,262.5), (12,39.5,266); each is embedded ~1.1 mm, symmetric about X=0 and clearly below the nose. Give eyes and mouth a matte black coal appearance, the nose a vivid orange carrot appearance.\n\n3. ARMS. LeftArm and RightArm are cylinders r6 x 100 long, symmetric about their local origin, with the +Z end filleted at r6 into a rounded tip. LeftArm occurrence: position (-90.302, 0, 227.139), rotation -0.8727 rad about Y - the branch runs from (-52,0,195), buried ~8 mm inside the middle snowball, up and out to its rounded tip at (-128.6,0,259.3). RightArm occurrence: position (90.302, 0, 227.139), rotation +0.8727 rad about Y - mirror image, from (52,0,195) to (128.6,0,259.3). Neither arm reaches the head, hat or scarf. Give them a natural brown wood appearance.\n\n4. BUTTONS. Button component (sphere r5, 10 mm diameter) is instanced three times vertically on the front of the middle snowball: UpperButton (0,47.5,225), MiddleButton (0,58,200), LowerButton (0,56.9,175). Each is embedded ~1.2 mm into the torso, evenly spaced 25 mm apart, all at X=0 facing +Y. Matte black coal appearance.\n\n5. HAT. HatBrim: annulus outer r50 / inner r22.5 extruded 8 mm, occurrence at (0,0,311) so the brim occupies Z=311..319 and is centred on the head axis, extending well beyond the head (r42.5). The head top (Z=312.5) rises into the brim's 45 mm central opening without touching it. HatCrown: solid disc r30 extruded 65 mm then shelled 5 mm from the bottom face, giving outer \u00d860 / inner \u00d850, closed flat top, open bottom; occurrence at (0,0,319) so it sits exactly on the brim's upper face and rises to Z=384. Both hat parts are concentric at X=0,Y=0; matte black fabric appearance.\n\n6. SCARF COLLAR. Annulus outer r46 / inner r38 (8 mm radial thickness) extruded 25 mm, occurrence at (0,0,232) so the collar spans Z=232..257 and wraps continuously around the neck region. Its inner wall bites ~5 mm into the snow at its lower rim and ~2 mm at its upper rim, bridging the narrow neck in between, so it never floats or penetrates excessively. Outer top and bottom rim edges are filleted 1.5 mm for a soft fabric look. Red fabric appearance.\n\n7. SCARF ENDS. ScarfEnd is a pointed-oval fabric strip 55 mm long, 18 mm wide, 5 mm thick, instanced twice. The strip is extruded 5 mm in its local -Z direction so that its material thickness lies on the OUTSIDE of the snow surface, with its local z=0 face against the torso; thus the flat-strip approximation no longer buries any thickness inside the middle snowball (previously the thickness pointed inward and produced ~5-6.6 mm of penetration). LeftScarfEnd: local origin at (-16,55.3,209.85), rotated 2.0749 rad about X, so the strip runs from about (-16,42,234) at its top - tucked against the collar's outer annular surface (radial ~45 mm, within 38-46 mm; z ~234, within 232-257 mm) with no visible gap - forward and down to about (-16,69,186) hanging over the chest. RightScarfEnd: local origin at (15,56,210.1), rotated 2.0899 rad about X, running from about (15,42,234) at its top - against the collar's outer annular surface (radial ~45 mm; z ~234) - down to about (15,71,186) hanging over the chest. The different tilt angles give the two ends slightly different, natural orientations. They are placed at X=-16 and X=+15 so they clear the central buttons (X=-5..5). Because a flat strip cannot perfectly follow the curved torso, its local z=0 inner face follows the sphere closely and the residual penetration of the torso surface is at most ~2 mm at the deepest point (instead of the previous ~5-6.6 mm); no part of the strip is more than ~2 mm inside the snow surface. Red fabric appearance.\n\n8. VALIDATION. Ground contact at Z=0 (bottom of base sphere). All parts share the X=0,Y=0 vertical axis except the intentionally offset facial, arm, button and scarf-end features. No accessory intersects another: buttons stop at Z=230 below the collar's Z=232 start; the scarf ends run outside the button columns (|x| > 5) and their upper ends sit against the collar's outer annular surface (radial 38-46 mm, z 232-257 mm) so there is no visible gap between scarf and collar; the flat scarf strips follow the curved torso with a residual penetration of at most ~2 mm (their thickness now lies on the outside of the snow surface); the crown sits on, not in, the brim; the head passes through the brim opening without contact. The carrot nose tapers smoothly and continuously from the \u00d812 base to the \u00d81 tip so it reads as a cone rather than a cylinder. Total height 384 mm, standing unsupported and upright, recognisable as a traditional snowman when viewed from +Y.\n\n9. APPEARANCE SUMMARY (assign materials per component so they can be changed independently of geometry): Bottom/Middle/Head snowballs - matte white snow with slight surface irregularity; CoalEye, MouthCoal, Button - matte black coal; CarrotNose - vivid orange; LeftArm/RightArm - natural brown wood; HatBrim/HatCrown - matte black fabric; ScarfCollar/ScarfEnd - red fabric. All accessories should be relatively smooth compared with the snow."
+    "assembly_instructions": "Assemble the snowman upright on the ground plane Z=0. The BottomSnowball is centered at (0,0,80) with radius 80 mm, touching Z=0. The MiddleSnowball is centered at (0,0,190) with radius 60 mm, overlapping the bottom snowball. The Head is centered at (0,0,270) with radius 42.5 mm, overlapping the middle snowball. The two Eye occurrences are placed at (-15,34,285) and (15,34,285), partially embedded in the head. The CarrotNose base is at (0,30,277) and extends 35 mm along +Y with a taper from 12 mm to about 1 mm diameter, centered between the eyes and slightly below them. The five MouthPiece occurrences are placed on the head front in a symmetric upward-curving arc below the nose at z=257-262. The Arm component is a 100 mm long, 12 mm diameter cylinder with a rounded outer end; the RightArm occurrence starts at (50,0,193) and extends diagonally upward and outward at 30 degrees above horizontal, while the LeftArm occurrence is mirrored by rotating 180 degrees about Z and starting at (-50,0,193). The three Button occurrences are embedded in the middle snowball front at (0,52.0,218), (0,58.8,196.5), and (0,57.5,175), kept at X=0. The HatBrim is centered at (0,0,310) to ensure its inner edge contacts the head, and the HatCrown sits on the brim with its bottom at Z=314, forming a hollow top hat with a closed top. The ScarfCollar is revolved about Z and placed at Z=225-250, wrapping around the neck region; its outer surface tapers from radius 56 mm at z=225 to 45 mm at z=250. The two ScarfEnd occurrences attach to the front of the collar at (-15,49.4,235) and (15,49.4,235). Each scarf end is an 18 (X) x 5 (Y) x 55 (Z) mm strip whose top face is at the occurrence z (235), so the top portion of each strip is raised into the collar's z-range (225-250) and its 5 mm Y-thickness straddles the collar's tapered outer surface at that height (the collar front lies at Y about 49.4 mm for X=+/-15 at z=235). The strips are therefore embedded radially in the collar wall (which spans z=225-250) and connect to it without a visible gap, rather than hanging from its bottom edge. Both scarf ends are tilted forward about the X axis by 0.25 rad so the strips hang down in front of the middle snowball, moving forward to Y greater than 58 mm by z=190 so they do not excessively penetrate the middle snowball. The scarf ends are placed at X=+/-15 (18 mm wide, inner edges at X=+/-6) so their inner edges clear the buttons (which span X=-5 to +5) by about 1 mm and the buttons remain clearly distinguishable. All components are positioned so that accessories intersect the snow body slightly for secure connection while avoiding unintended intersections with each other."
 }

@@ -45,11 +45,18 @@ async def model_components(api_key, messages = None):
                     {"role":"user","content":json.dumps(modelling_instructions)}]
 
         while True:
-            chat = client.chat.send(
-                                model="deepseek/deepseek-v4.1-flash-1017",
-                                messages = messages,
-                                tools = tools,
-                                tool_choice = "required")
+            try:
+                chat = client.chat.send(
+                                    model="deepseek/deepseek-v4.1-flash-1017",
+                                    messages = messages,
+                                    tools = tools,
+                                    tool_choice = "required")
+            except:
+                chat = client.chat.send(
+                                                model="deepseek/deepseek-v4.1-flash-1017",
+                                                messages = messages,
+                                                tools = tools,
+                                                tool_choice = "required")
             
             tool_calls = chat.choices[0].message.tool_calls
             for tool_call in tool_calls:
@@ -59,4 +66,5 @@ async def model_components(api_key, messages = None):
                     tool_name = tool_call.function.name
                     arguments = json.loads(tool_call.function.arguments)
                     result = await fusion.session.call_tool(tool_name, arguments=arguments)
+                    messages.append({"role":"assistant", "content":chat.choices[0].message.content})
                     messages.append({"role":"tool","tool_call_id":tool_call.id,"content":str(result.content)})

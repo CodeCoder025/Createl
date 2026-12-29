@@ -14,7 +14,8 @@ def validate_plan(design_plan, validation_logs, api_key):
     
     schema = PlanValidatorSchema.model_json_schema()
 
-    chat = client.chat.send(
+    try:
+        chat = client.chat.send(
         model="deepseek/deepseek-v4.1-flash-1017",
         messages=messages,
         tools= [{"type":"function",
@@ -25,16 +26,27 @@ def validate_plan(design_plan, validation_logs, api_key):
                  }}],
         tool_choice="required"
     )
+    except:
+        chat = client.chat.send(
+                model="deepseek/deepseek-v4.1-flash-1017",
+                messages=messages,
+                tools= [{"type":"function",
+                         "function":{
+                             "name":"return_validation",
+                             "description":"Returns the result of the plan validation",
+                             "parameters":schema
+                         }}],
+                tool_choice="required"
+            )
 
-    while True:
-        if not chat.choices or len(chat.choices) == 0:
+    if not chat.choices or len(chat.choices) == 0:
+        raise RuntimeError("Plan Validation Agent Failed to Return with Tool Call!")
+    else:
+        if chat.choices[0].message.tool_calls is None or len(chat.choices[0].message.tool_calls) == 0:
             raise RuntimeError("Plan Validation Agent Failed to Return with Tool Call!")
         else:
-            if chat.choices[0].message.tool_calls is None or len(chat.choices[0].message.tool_calls) == 0:
-                raise RuntimeError("Plan Validation Agent Failed to Return with Tool Call!")
-            else:
-                tool_call = chat.choices[0].message.tool_calls[0]
-                output = tool_call.function.arguments
-                return output
+            tool_call = chat.choices[0].message.tool_calls[0]
+            output = tool_call.function.arguments
+            return output
                 
             
