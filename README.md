@@ -29,6 +29,14 @@ Snowman ($0.36USD Credit Cost)\
 4. Run `main.py` through the GUI of your IDE, or run `python main.py` (for the latter ensure that you have this folder as your cwd)
 5. If you have left `product_specs.md` blank, a LLM would assist you through the CLI in writing a detailed description of the product
 
+## Workflow & Processes
+
+1. Based on some guiding questions asked by the descriptor agent, a detailed description of the desired product would be written by the descriptor agent.
+2. A planner agent would then convert the detailed, natural-language description of the desired product into a structured 3D design plan with parameters from a fixed template.
+3. A validator agent would then analyse this structured plan against the original description of the product and decide whether the plan is feasible. If otherwise, it would give structured feedback to the planner agent, and `step 2` would repeat.
+4. A 3D modelling agent with access to the Fusion 360 MCP connection would then execute the given plan in Autodesk Fusion 360, exactly as the plan states.
+5. A validator agent would then analyse this 3D model relative to the original design plan, based on the correctness of its design. If the design is incorrect or mechanically infeasible, the validator agent would give structured feedback to the modelling agent, which rectifies the plan based on this feedback. `step 5` would then repeat.
+
 ## Keywords
 
 - text-to-3D-model
