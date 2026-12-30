@@ -10,6 +10,12 @@ from dotenv import load_dotenv
 import os
 
 async def model_components(api_key, messages = None):
+
+    if messages == None:
+        original_message == None
+    else:
+        original_message = messages.copy()
+
     async with FusionMCP() as fusion:
         output = await fusion.session.list_tools() #there is a bit of mismatch between openrouter tool formatting and that returned
         tools = []
@@ -40,34 +46,42 @@ async def model_components(api_key, messages = None):
         with open("component_descriptions.json", "r") as file:
             modelling_instructions = json.load(file)
 
-        if messages == None:
-            messages = [{"role":"system", "content":instruction},
-                    {"role":"user","content":json.dumps(modelling_instructions)}]
+        for component, instructions in modelling_instructions["components"].items():
+            single_component_instructions = {component:instructions}
+            if original_message == None:
+                messages = [{"role":"system", "content":instruction},
+                            {"role":"system","content":"Component to Model: %s"%single_component_instructions["component"]},
+                        {"role":"user","content":json.dumps(single_component_instructions)},
+                        {"role":"user","content": "Desired Component Relationships and Positions: %s"%modelling_instructions["assembly_instructions"]}]
+            else:
+                messages = original_message.copy()
 
-        while True:
-            try:
-                chat = client.chat.send(
-                                    model="deepseek/deepseek-v4.1-flash-1017",
-                                    messages = messages,
-                                    tools = tools,
-                                    tool_choice = "required")
-            except:
-                chat = client.chat.send(
-                                                model="deepseek/deepseek-v4.1-flash-1017",
-                                                messages = messages,
-                                                tools = tools,
-                                                tool_choice = "required")
-            
-            tool_calls = chat.choices[0].message.tool_calls
-            for tool_call in tool_calls:
-                if tool_call.function.name == "finished_modelling":
-                    return
-                else:
-                    tool_name = tool_call.function.name
-                    try:
-                        arguments = json.loads(tool_call.function.arguments)
-                    except:
-                        arguments = json.loads(tool_call.function.arguments)
-                    result = await fusion.session.call_tool(tool_name, arguments=arguments)
-                    messages.append({"role":"assistant", "content":chat.choices[0].message.content})
-                    messages.append({"role":"tool","tool_call_id":tool_call.id,"content":str(result.content)})
+            while True:
+                try:
+                    chat = client.chat.send(
+                                        model="deepseek/deepseek-v4.1-flash-1017",
+                                        messages = messages,
+                                        tools = tools,
+                                        tool_choice = "required")
+                except:
+                    chat = client.chat.send(
+                                                    model="deepseek/deepseek-v4.1-flash-1017",
+                                                    messages = messages,
+                                                    tools = tools,
+                                                    tool_choice = "required")
+                
+                tool_calls = chat.choices[0].message.tool_calls
+                for tool_call in tool_calls:
+                    if tool_call.function.name == "finished_modelling":
+                        print("Modelling Agent Finished Modelling %s!" %list(single_component_instructions.keys())[0])
+                        continue
+                    else:
+                        tool_name = tool_call.function.name
+                        try:
+                            arguments = json.loads(tool_call.function.arguments)
+                        except:
+                            arguments = json.loads(tool_call.function.arguments)
+                        result = await fusion.session.call_tool(tool_name, arguments=arguments)
+                        messages.append({"role":"assistant", "content":chat.choices[0].message.content})
+                        messages.append({"role":"tool","tool_call_id":tool_call.id,"content":str(result.content)})
+

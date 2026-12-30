@@ -1,0 +1,223 @@
+{
+    "validation_feedback_1": {
+        "validation_status": "fail",
+        "issues": [
+            {
+                "issue_type": "EntityDefectIssue",
+                "entity_path": "components.component_013_left_flipper.sketches[2]",
+                "problematic_parameters": [
+                    {
+                        "absolute_json_path": "components.component_013_left_flipper.sketches[2].profiles[0].profile_description",
+                        "old_value": "Rectangle 6 mm wide in X and 22 mm long in -Y from the pivot, forming the steel crank bar. Sketch plane at Z = -26.",
+                        "new_value": "Rectangle 6 mm wide and 22 mm long from the pivot, oriented 65\u00b0 clockwise from the +X axis (pointing toward +X and -Y, i.e. along -65\u00b0), so that the crank makes an included angle of 65\u00b0 with the blade. After the flipper occurrence's -25\u00b0 rest rotation the crank points exactly along -Y. Sketch plane at Z = -26."
+                    },
+                    {
+                        "absolute_json_path": "components.component_013_left_flipper.sketches[3].profiles[0].profile_description",
+                        "old_value": "Circle of diameter 6 mm centred at (0, -22), representing the nylon roller knob at the end of the crank. Sketch plane at Z = -26.",
+                        "new_value": "Circle of diameter 6 mm centred at (9.30, -19.94) in the local frame (22 mm from the pivot along the -65\u00b0 crank direction); after the flipper's -25\u00b0 rest rotation this lands at world (83, 153). Sketch plane at Z = -26."
+                    }
+                ],
+                "supporting_text": "The crank and blade are rigidly joined into the same body, so the whole part rotates with the -25\u00b0 rest-attitude occurrence. Because the crank was drawn along local -Y, a 90\u00b0 included angle relative to the blade results; the design requires a 65\u00b0 included angle (blade at -25\u00b0, crank along -Y at rest). With the current 90\u00b0 angle the left crank knob actually lands at world (73.7, 155.1) instead of the required (83, 153). This misplaces the crank knob (~9.3 mm inward in X and 2.1 mm in Y) so the left push-button no longer bears correctly on the roller (the \u00d88 shaft would instead collide with/pass the knob)."
+            },
+            {
+                "issue_type": "EntityDefectIssue",
+                "entity_path": "components.component_014_right_flipper.sketches[2]",
+                "problematic_parameters": [
+                    {
+                        "absolute_json_path": "components.component_014_right_flipper.sketches[2].profiles[0].profile_description",
+                        "old_value": "Rectangle 6 mm wide in X and 22 mm long in -Y from the pivot, forming the steel crank bar. Sketch plane at Z = -26.",
+                        "new_value": "Rectangle 6 mm wide and 22 mm long from the pivot, oriented 115\u00b0 clockwise from the +X axis (pointing toward -X and -Y, i.e. along -115\u00b0), so that the crank makes an included angle of 65\u00b0 with the blade. After the flipper occurrence's +25\u00b0 rest rotation the crank points exactly along -Y. Sketch plane at Z = -26."
+                    },
+                    {
+                        "absolute_json_path": "components.component_014_right_flipper.sketches[3].profiles[0].profile_description",
+                        "old_value": "Circle of diameter 6 mm centred at (0, -22), representing the nylon roller knob at the end of the crank. Sketch plane at Z = -26.",
+                        "new_value": "Circle of diameter 6 mm centred at (-9.30, -19.94) in the local frame (22 mm from the pivot along the -115\u00b0 crank direction); after the flipper's +25\u00b0 rest rotation this lands at world (178, 153). Sketch plane at Z = -26."
+                    }
+                ],
+                "supporting_text": "Same defect as the left flipper on the mirror side. With the crank drawn along local -Y and the +25\u00b0 rest rotation applied to the whole body, the right crank knob actually lands at world (187.3, 155.1) instead of the required (178, 153). The 25\u00b0 error must be removed by giving the crank a 65\u00b0 included angle to the blade so that at rest the right crank points along -Y."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_016_right_push_button.occurrences[0]",
+                    "components.component_014_right_flipper.occurrences[0]"
+                ],
+                "relationship_description": "At rest the right push-button's flat inner shaft end must bear directly on the right flipper crank's nylon roller knob with a 0 mm gap, so that any inward button travel immediately rotates the flipper. The right crank knob centre is at X = 178 mm (radius 3 mm, so its +X edge is at X = 181 mm).",
+                "required_correction": "The right push-button shaft currently runs from the outer-face datum X = 308 mm inward by 115 mm (profile shaft local X = 0 to -115), terminating at X = 193 mm. That end is 12\u201315 mm short of the right crank knob and therefore never contacts it. Extend the \u00d88 shaft so its flat inner end reaches X \u2248 181 mm (a 0\u20131 mm gap to the knob's +X edge), i.e. lengthen the shaft in components.component_016_right_push_button.sketches[0].profiles[0] from 115 mm to about 127 mm (local X = 0 to -127). Alternatively reposition the whole button ~12 mm further inboard. Keep the shaft coaxial with the knob at Y = 153, Z = -23. Note the design text also states the right shaft should 'end at X = 182 mm', which is inconsistent with the 115 mm length measured from X = 308; the functional requirement (0 mm rest contact with the knob) is what must be satisfied.",
+                "supporting_text": "For reference, the left push-button shaft (100 mm from X = -18) ends at X = 82 mm, which correctly meets the left crank knob at X = 83 mm, so only the right-hand shaft needs lengthening. After correcting the left crank (issue on component_013) the left-hand interface is acceptable."
+            },
+            {
+                "issue_type": "EntityDefectIssue",
+                "entity_path": "components.component_012_plunger_spring.occurrences[0]",
+                "problematic_parameters": [
+                    {
+                        "absolute_json_path": "components.component_012_plunger_spring.occurrences[0].position.y",
+                        "old_value": -78.0,
+                        "new_value": -48.0
+                    }
+                ],
+                "supporting_text": "The spring is a helix of 18 turns at 3.333 mm pitch = 60 mm axial length along Y, so its ends lie at occurrence_Y \u00b1 30 mm. It must be compressed between the front wall's OUTER face (Y = -18) and a collar on the rod. With the occurrence at Y = -78 the spring spans Y = -108 to -48, leaving a 30 mm air gap to the wall and therefore no reaction force. Setting the occurrence to Y = -48 makes the spring span Y = -18 to -78, seating its +Y end on the wall. A collar at approximately Y = -78 on the plunger rod (currently not modelled, see also components.component_011_plunger) is needed as the rear spring seat; it should be added so the spring is genuinely captured."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_020_slingshot_band.occurrences[0]",
+                    "components.component_019_slingshot_post.occurrences[0]",
+                    "components.component_019_slingshot_post.occurrences[1]",
+                    "components.component_020_slingshot_band.occurrences[1]",
+                    "components.component_019_slingshot_post.occurrences[2]",
+                    "components.component_019_slingshot_post.occurrences[3]"
+                ],
+                "relationship_description": "Each slingshot band must be a stretched rubber loop lying in the horizontal playfield plane at Z = 8, wrapping around its pair of posts and forming a springy near-vertical wall facing the play area. Left band spans posts (40,250) and (46,200) (centre distance 50.4 mm); right band spans (221,250) and (215,200).",
+                "required_correction": "The current band is a torus produced by revolving a \u00d83 circle about the local Y axis (components.component_020_slingshot_band), which yields a VERTICAL ring oriented perpendicular to the post-to-post direction (its ring lies in the XZ plane and would even extend below Z = 0). Rebuild each band as a closed horizontal loop in the XY plane at Z = 8 enclosing both posts: two straight tube segments of \u224850.4 mm parallel to the post line connected by semicircular arcs (radius \u2248 5.5 mm) around each \u00d88 post, swept with a \u00d83 round section. Left loop centred at (43,225), right at (218,225); the solid must sit only at Z \u2248 6.5\u20139.5 (a \u00d83 band centred on Z = 8) so it aligns with the ball centre height and never dips below the playfield.",
+                "supporting_text": "As modelled, the band is a vertical ring floating between the posts rather than a loop encircling them, so it cannot act as the passive slingshot rebound element described."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_015_left_push_button.occurrences[0]",
+                    "components.component_016_right_push_button.occurrences[0]",
+                    "components.component_001_cabinet_shell.features[5]",
+                    "components.component_001_cabinet_shell.features[6]"
+                ],
+                "relationship_description": "Each \u00d88 push-button shaft must pass from its side-wall bore across the inner wall into the cavity at Z = -23 to reach its flipper crank knob, without intersecting the playfield support cleats that run along the left and right inner walls over Z = -24 to -12.",
+                "required_correction": "The left cleat (X 0\u201312, Y 100\u2013280 and 340\u2013520, Z -24 to -12) and the right cleat (X 278\u2013290, same Y and Z) occupy the same Y-band (Y \u2248 153) and Z-band as the button shafts. The left shaft (centre Z = -23, \u00d88, so Z -27 to -19) passes through X 0\u201312 and the right shaft through X 278\u2013290, so each shaft penetrates its cleat by \u22485 mm (cleat bottom Z = -24 vs shaft top Z = -19). Interrupt each cleat with a relief opening at Y \u2248 145\u2013161 (at least 10 mm wide) over the full cleat height (Z -24 to -12), or split the Y 100\u2013280 cleat segment into e.g. Y 100\u2013145 and Y 161\u2013280, so the button shaft can pass freely to the crank while the cleat still supports the playfield.",
+                "supporting_text": "As written the button shaft cannot even enter the cavity past the side cleat, so the side-button/flipper actuation path is physically blocked on both sides."
+            }
+        ],
+        "supporting_text": "Additional deficiencies that must be addressed but are not separately enumerated above: (1) The flipper return springs (\u00d86 OD, 0.6 mm wire, free length 40 mm, \u22480.2 N/mm) and the two side push-button return springs (\u00d812 OD, 0.8 mm wire, free length 32 mm, \u22480.5 N/mm) are entirely absent. Since both are missing, there is nothing to return the blade to its rest stop when a button is released; add these spring components and their anchor posts/eyes (the crank collar positions in components.component_015_left_push_button and component_016_right_push_button also sit only \u22484\u20137 mm from the wall instead of \u224822 mm, so the button-spring seats are also wrong). (2) The plunger rod has no collar for the spring to bear against (see plunger spring correction). (3) The bumpers/posts are modelled as solid merged stacks (join operations) rather than free-floating caps/rings; acceptable as a cosmetic simplification but note the passive 'pop' and free-sliding cap cannot be represented by a fused body. (4) The 6.1 mm playfield flipper bores, the \u00d816 ball, the R70 corner guide, the 22.5 mm flipper-tip gap and the drain-rail/gate geometry all check out correctly and need no change."
+    },
+    "validation_feedback_2": {
+        "validation_status": "fail",
+        "issues": [
+            {
+                "issue_type": "EntityDefectIssue",
+                "entity_path": "components.component_015_left_push_button.sketches[0]",
+                "problematic_parameters": [
+                    {
+                        "absolute_json_path": "components.component_015_left_push_button.sketches[0].profiles[0].profile_description",
+                        "old_value": "Closed revolved profile about the local X axis: acetal cap from X = -8 to 0 at radius 12 mm; stainless shaft from X = 0 to 100 at radius 4 mm; fixed spring collar from X = 22 to 25 at radius 7 mm. Profile closed along the X axis.",
+                        "new_value": "Closed revolved profile about the local X axis: acetal cap from X = -8 to 0 at radius 12 mm; stainless shaft from X = 0 to 100 at radius 4 mm; fixed spring collar from X = 40 to 43 at radius 7 mm (this is 22-25 mm inboard of the left wall inner face, i.e. world X = 22-25, so the \u00d812 button return spring has a 22 mm installed length between the wall inner face and the collar). Profile closed along the X axis."
+                    }
+                ],
+                "supporting_text": "The left push-button is inserted at occurrence X = -18 and the left wall spans world X = -18 to 0 (inner face at X = 0, = local X 18). The current collar at local X = 22 to 25 therefore sits at world X = 4 to 7, only 4-7 mm from the wall inner face. The specification (3.13) calls for the button return spring to be trapped with an installed length of 22 mm between the wall inner face and the collar, so the collar must be relocated to world X = 22-25 (local X = 40-43). The collar \u00d814 (radius 7) is large enough to seat a \u00d812 spring (spring ID \u224810.4 mm), so only its axial position needs correcting."
+            },
+            {
+                "issue_type": "EntityDefectIssue",
+                "entity_path": "components.component_016_right_push_button.sketches[0]",
+                "problematic_parameters": [
+                    {
+                        "absolute_json_path": "components.component_016_right_push_button.sketches[0].profiles[0].profile_description",
+                        "old_value": "Closed revolved profile about the local X axis: acetal cap from X = 0 to 8 at radius 12 mm; stainless shaft from X = 0 to -127 at radius 4 mm; fixed spring collar from X = -25 to -22 at radius 7 mm. Profile closed along the X axis.",
+                        "new_value": "Closed revolved profile about the local X axis: acetal cap from X = 0 to 8 at radius 12 mm; stainless shaft from X = 0 to -127 at radius 4 mm; fixed spring collar from X = -43 to -40 at radius 7 mm (this is 22-25 mm inboard of the right wall inner face, i.e. world X = 265-268, so the \u00d812 button return spring has a 22 mm installed length between the wall inner face and the collar). Profile closed along the X axis."
+                    }
+                ],
+                "supporting_text": "Mirror of the left-hand defect: the right push-button occurrence is at X = 308 and the right wall spans world X = 290 to 308 (inner face at X = 290, = local X -18). The current collar at local X = -25 to -22 sits at world X = 283-286, only 4-7 mm from the inner face. It must be moved to world X = 265-268 (local X = -43 to -40) to give the specified 22 mm installed spring length."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_015_left_push_button.sketches[0]",
+                    "components.component_016_right_push_button.sketches[0]"
+                ],
+                "relationship_description": "Each push-button must be returned outward to its rest stop by a \u00d812 mm OD, 0.8 mm wire, free-length-32 mm, \u22480.5 N/mm compression spring trapped coaxially on its \u00d88 mm shaft between the side-wall inner face and the fixed \u00d814 collar, installed at 22 mm length (\u22485 N preload). The specification (3.13) requires this spring on both buttons.",
+                "required_correction": "Introduce the two push-button return springs (see MissingEntityIssue for the button return-spring component, proposed path components.component_024_push_button_return_spring) and ensure the collar on each button is positioned exactly one spring-installed-length (22 mm) inboard of its side-wall inner face so the spring seats between the wall inner face and the collar: left collar at world X = 22-25, right collar at world X = 265-268 (see the two collar EntityDefectIssues). The spring must be a compression type resisting inward button travel so that releasing the button drives it back out to the protruding rest position.",
+                "supporting_text": "These springs are entirely absent from the current plan; as a result nothing returns either side button (or, via the crank, either flipper) to rest after a press. The collar position defect and the absent spring must be corrected together for the side-button/flipper return mechanism to function."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_013_left_flipper.features[2]",
+                    "components.component_014_right_flipper.features[2]",
+                    "components.component_001_cabinet_shell.features[0]"
+                ],
+                "relationship_description": "Each flipper must be returned to its rest stop (blade at 25\u00b0 below the X axis) by a \u00d86 mm OD, 0.6 mm wire, free-length-40 mm, \u22480.2 N/mm extension spring hooked between an eye on the flipper crank and a fixed anchor post on the cabinet underside. The specification (3.12) requires this on both flippers.",
+                "required_correction": "Add a flipper return spring for each flipper (see MissingEntityIssue for the flipper return-spring component, proposed path components.component_023_flipper_return_spring). Because the existing flipper crank bodies (components.component_013_left_flipper.features[2] and components.component_014_right_flipper.features[2]) and the cabinet shell contain no attachment features, an integral spring eye/boss must be added to each crank near the pivot (offset toward the rest position on the Z = -26 to -20 crank body) and a fixed anchor post/eye must be added hanging from the cabinet underside. The spring line of action must pass on the correct side of the flipper pivot so that it is in tension at rest and provides a consistent return torque back toward the rest stop over the full 45\u00b0 swing (it must not go over-centre).",
+                "supporting_text": "No flipper return springs, crank eyes, or anchor posts exist in the current plan, so after a button is released the flipper would remain in its flipped position and the machine could not be played continuously."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_013_left_flipper",
+                    "components.component_014_right_flipper",
+                    "components.component_001_cabinet_shell.features[6]"
+                ],
+                "relationship_description": "Each flipper rotates 45\u00b0 about its vertical shaft between its 25\u00b0-below rest stop and its 20\u00b0-above flipped position, and must be driven back to rest by an extension spring. The return spring anchors (crank eye and cabinet anchor post) must lie within the open mechanism volume beneath the playfield (Z \u2248 -12 to -60) that is not occupied by the side-wall support cleats (Z = -24 to -12, at X = 0-12 and X = 278-290).",
+                "required_correction": "When adding the flipper return springs and their anchor posts, place the anchor posts and crank eyes clear of the side-wall cleats and clear of the push-button shafts (which run at Y = 153, Z = -23), i.e. choose anchor points in the open underside cavity near the flipper pivots (X \u2248 83 and X \u2248 178) at Y values away from 153 and at a Z permitting a 40 mm-free-length tension spring to have its required installed length.",
+                "supporting_text": "This is guidance to avoid the new spring/anchor geometry intersecting the existing cleats or button shafts; the exact anchor coordinates must be chosen so the spring sits in tension at rest and produces return torque through the whole throw."
+            }
+        ],
+        "supporting_text": "All six issues raised in the previous iteration are verified as resolved in the current plan: the left crank is now drawn along -65\u00b0 local (knob at world (83,153)), the right crank along -115\u00b0 local (knob at world (178,153)); the right button shaft is lengthened to 127 mm reaching world X = 181 (0 mm gap to the knob's +X edge); the plunger spring is moved to occurrence Y = -48 (spanning Y = -18 to -78) with a rod collar at Y = -76..-80; the slingshot bands are rebuilt as horizontal XY-plane loops at Z = 8 correctly aligned to their post pairs (verified: left rotation +0.1194 rad, right -0.1194 rad, arc centres coincident with the \u00d88 posts); and the side support cleats are split with a full-height relief at Y = 145-161 so the \u00d88 button shafts pass freely. The remaining deficiencies that block a pass are the absent return springs (flipper extension springs and push-button compression springs) and the mis-positioned button collars, all of which are required by the specification for the flippers/buttons to return to rest. Note as an accepted cosmetic simplification (not blocking): the recoil-bumper cap/spring/ring are modelled as a fused solid stack, so the modelled bumper cannot physically float and 'pop' \u2014 this represents a loss of the passive-pop behaviour but was previously accepted as a visual simplification; if functional fidelity is required, the cap should be a separate free-sliding body."
+    },
+    "validation_feedback_3": {
+        "validation_status": "fail",
+        "issues": [
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_013_left_flipper.sketches[2]",
+                    "components.component_013_left_flipper.sketches[4]",
+                    "components.component_013_left_flipper.features[4]"
+                ],
+                "relationship_description": "The \u00d88 mm return-spring eye boss (sketch lf_sk_eye, extruded by feature lf_f_eye from Z = -26 downward 8 mm to Z = -34) must be an integral part of the flipper crank body lf_body. lf_sk_crank places the crank bar 6 mm wide (\u00b13 mm lateral) along the -65\u00b0 crank direction, and lf_sk_eye places the eye centre 7 mm laterally outboard of that bar, so a \u00d88 boss (radius 4) is exactly tangent to the crank side face (lateral 3 mm) and shares only a single point with the crank.",
+                "required_correction": "Increase the eye-boss diameter from \u00d88 mm to \u00d811 mm (radius 5.5 mm) while keeping its centre at local (9.30, -3.39). The boss then spans local lateral 1.5 mm to 12.5 mm and overlaps the 6 mm crank bar (lateral \u00b13 mm) by 1.5 mm; the boss top face at Z = -26 then shares a finite area with the crank bottom face at Z = -26, so the 'join' feature lf_f_eye produces a single valid body lf_body. The existing \u00d83.5 eye bore (lf_sk_eye_bore / lf_f_eye_bore) spans local lateral 5.25-8.75 mm and remains wholly outside the crank, so it still does not cut the crank. Do not move the eye centre: it must remain at world (90, 168) at rest so that the anchor post at (90, 124) and the flipper return spring occurrence at (90, 146, -30) stay correct. Keep the boss extrusion Z = -26 to -34 and the bore extrusion Z = -36 to -24 unchanged.",
+                "supporting_text": "As currently defined the boss is only point-connected to the crank (the crank occupies Z \u2265 -26 and the boss Z \u2264 -26, and in plan the \u00d88 circle is tangent to the crank side face), so the extrude cannot actually merge into lf_body and the eye would end up as a detached lump. The flipper return spring would then have no valid attachment to the crank and the flipper could not be returned to its rest stop."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_014_right_flipper.sketches[2]",
+                    "components.component_014_right_flipper.sketches[4]",
+                    "components.component_014_right_flipper.features[4]"
+                ],
+                "relationship_description": "Mirror of the left-hand defect: the \u00d88 mm return-spring eye boss (sketch rf_sk_eye, extruded by rf_f_eye from Z = -26 down to Z = -34) must be integral with the right crank body rf_body. rf_sk_crank places the 6 mm-wide crank bar (\u00b13 mm lateral) along the -115\u00b0 direction, and rf_sk_eye places the eye centre 7 mm laterally outboard, so the \u00d88 boss is exactly tangent to the crank side face and shares only a single point with it.",
+                "required_correction": "Increase the eye-boss diameter from \u00d88 mm to \u00d811 mm (radius 5.5 mm) keeping the centre at local (-9.30, -3.39). The boss then spans local lateral 1.5 mm to 12.5 mm and overlaps the 6 mm crank bar by 1.5 mm, giving a face-to-face overlap between the boss top face (Z = -26) and the crank bottom face (Z = -26) so rf_f_eye joins into one valid body rf_body. The \u00d83.5 bore at the same centre spans lateral 5.25-8.75 mm and remains clear of the crank. Do not move the centre: world rest position must stay (171, 168) to match the anchor post at (171, 124) and the spring occurrence at (171, 146, -30). Keep the boss extrusion Z = -26 to -34 and the bore extrusion unchanged.",
+                "supporting_text": "Same failure mode as the left flipper: the boss would remain a separate body, so the right flipper return spring would have nothing to attach to and the right flipper would not return to its 25\u00b0-below rest stop after a press."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_011_plunger.sketches[0]",
+                    "components.component_012_plunger_spring.occurrences[0]"
+                ],
+                "relationship_description": "The rear collar on the plunger rod must provide the -Y spring seat for the \u00d820 mm OD plunger compression spring (0.8 mm wire, helix radius 9.6 mm \u2192 coil inner diameter \u224818.4 mm), which is modelled 60 mm long spanning Y = -18 to -78 between the front-wall outer face (Y = -18) and the collar.",
+                "required_correction": "The collar is currently \u00d814 (radius 7 mm) at Y = -80 to -76 in components.component_011_plunger.sketches[0]. Because the collar radius (7 mm) is smaller than the spring's inner radius (9.2 mm), the spring end coil (radius 9.2-10.0 mm) passes over the collar and is never retained; moreover the collar's +Y face at Y = -76 lies 2 mm inside the spring's -Y end at Y = -78. Change the collar to \u00d822 (radius 11 mm) and relocate it so its +Y face is exactly at Y = -78: replace 'rear spring collar from Y = -80 to -76 at radius 7 mm' with 'rear spring collar from Y = -82 to -78 at radius 11 mm', and set the rod sections to radius 4 mm from Y = -115 to -82 and from Y = -78 to 19. The spring then bears on a \u00d822 shoulder at Y = -78, preserving the specified 60 mm installed length between Y = -18 and Y = -78.",
+                "supporting_text": "With the \u00d814 collar in place the spring has no abutment at all (the only larger-diameter feature further back is the \u00d826 knob at Y = -115), so the spring would neither be compressed nor retained and the plunger would produce no launch force on the ball. The collar diameter must exceed the spring inner diameter (18.4 mm); \u00d822 also leaves 2 mm radial clearance to the \u00d826 knob."
+            },
+            {
+                "issue_type": "RelationshipDefectIssue",
+                "entity_paths": [
+                    "components.component_015_left_push_button.sketches[0]",
+                    "components.component_013_left_flipper.sketches[3]"
+                ],
+                "relationship_description": "At rest the left push-button's \u00d88 mm shaft (axis Y = 153, Z = -23) must bear on the left crank's \u00d86 mm nylon roller knob (lf_sk_knob, centre world (83, 153), extruded Z = -26 to -20) with exactly a 0 mm gap, so that any inward button travel immediately rotates the flipper and the flipper still reaches its rest stop.",
+                "required_correction": "The left push-button occurrence is at world X = -18 and the shaft section of the revolved profile runs from local X = 0 to local X = 100, so the flat inner end face is at world X = 82. The knob's -X cylindrical surface is at X = 83 - 3 = 80. The \u00d88 shaft (Y 149-157, Z -27 to -19) therefore overlaps the knob (\u00d86, X 80-86, Y 150-156, Z -26 to -20) by 2 mm in the region X 80-82. Shorten the shaft section from 'X = 0 to 100' to 'X = 0 to 98' so the end face lies at world X = 80, exactly tangent to the knob (0 mm gap at rest). Leave the cap (local X -8 to 0, radius 12) and the fixed spring collar (local X 40 to 43, radius 7) unchanged. This also makes the left side consistent with the right button, whose 127 mm shaft ends at world X = 181, i.e. exactly on the right knob's +X surface at X = 178 + 3 = 181.",
+                "supporting_text": "This supersedes the iteration-1 assessment that a left shaft tip at X = 82 'correctly meets' the knob at X = 83. The knob is \u00d86, so its contact surface is at X = 80, not at its centre-line X = 83; ending at 82 presses the \u00d88 shaft 2 mm into the knob. With the current 2 mm interference the button cannot seat its cap on the wall (world X = -18) and the flipper is held roughly 5\u00b0 off its rest stop, contradicting the requirement that the flipper be held firmly against its rest stop."
+            }
+        ],
+        "supporting_text": "Verified as correct in the current plan and needing no change: the two flipper return springs (component_023) are correctly positioned and dimensioned \u2014 \u00d86 OD (radius 2.7 + 0.6 wire), 22 turns x 2.0 pitch = 44 mm installed length spanning Y = 124-168 at Z = -30, coaxial with the crank eyes at world (90,168) and (171,168) and the anchor posts at (90,124) and (171,124), offset ~7 mm outboard of each pivot so the moment arm never crosses the pivot (left spring gives -z torque, right +z torque, both restoring over the full 45\u00b0 throw); the two push-button return springs (component_024) are correctly positioned \u2014 \u00d812 OD (radius 5.6 + 0.8 wire), 12 turns x 1.8333 = 22 mm, spanning world X = 0-22 on the left and 268-290 on the right, coaxial with the \u00d88 shafts, with \u00d812 envelopes inside the 16 mm cleat relief at Y 145-161; the corrected button collars (left local X 40-43, right local X -43 to -40) now sit 22 mm inboard of the wall inner faces; the flipper cranks/knobs (left knob world (83,153), right (178,153)), the slingshot bands (horizontal XY loops at Z 6.5-9.5, arc centres coincident with their \u00d88 posts, rotations +0.1194/-0.1194 rad), the lane gate (rotation -1.8 rad = -103.1\u00b0, tip at (254.7,58.7) spanning the 30.8 mm passage to the drain-rail free end at (254,56)), the 6.1 mm flipper bores, the \u00d816 ball, the R70 corner guide, the 22.5 mm flipper-tip gap and the drain-rail geometry all check out.\n\nAdditional non-blocking refinements (not separately enumerated above, none of which affects the corrections listed): (1) the flipper-return-spring anchor posts are \u00d88 mm with tops at Z = -32, i.e. below the spring axis at Z = -30 \u2014 a \u00d88 post is larger than the springs' 4.8 mm coil ID and cannot be encircled by an end hook; if fidelity is required reduce them to ~\u00d84 mm and raise the tops to ~Z = -26 (extrude ~34 mm from Z = -60). (2) The corner hood (X 220-290, Y 480-560, Z 30-33) and the solid backbox (Z 30-170, Y 518-578) overlap by 3 mm over X 220-290, Y 518-560 \u2014 cosmetic only, resolve by notching the backbox bottom or trimming the hood. (3) The button caps protrude 8 mm rather than the specified 10 mm and are modelled flat rather than domed; the nylon guide blocks, bronze wall bushings, flipper blade rubber rings and the bumper's free-floating cap/spring/ring are not modelled (accepted cosmetic simplifications). (4) The plunger pusher plate at rest (Y 19-25) sits in the cavity rather than inside the 22.5 mm front-wall bore; the plate only enters the bore near the end of the pull \u2014 this follows the explicit 'plate front face at Y = 25' requirement and is accepted."
+    },
+    "validation_feedback_4": {
+        "validation_status": "pass_with_warnings",
+        "issues": [
+            {
+                "issue_type": "EntityDefectIssue",
+                "entity_path": "components.component_001_cabinet_shell.sketches[7]",
+                "problematic_parameters": [
+                    {
+                        "absolute_json_path": "components.component_001_cabinet_shell.sketches[7].profiles[0].profile_description",
+                        "old_value": "Two circles of diameter 8 mm on the cabinet bottom-panel inner face plane Z = -60, centred at (X = 90, Y = 124) and (X = 171, Y = 124), forming the two fixed flipper return-spring anchor posts. They rise 28 mm to Z = -32 and sit in the open underside cavity, clear of the side-wall support cleats (X = 0-12 and X = 278-290) and well clear of the push-button shafts (Y = 153, Z = -23).",
+                        "new_value": "Two circles of diameter 4 mm on the cabinet bottom-panel inner face plane Z = -60, centred at (X = 90, Y = 124) and (X = 171, Y = 124), forming the two fixed flipper return-spring anchor posts. They rise 32 mm to Z = -28 and sit in the open underside cavity, clear of the side-wall support cleats (X = 0-12 and X = 278-290) and well clear of the push-button shafts (Y = 153, Z = -23)."
+                    },
+                    {
+                        "absolute_json_path": "components.component_001_cabinet_shell.features[7].distance_mm",
+                        "old_value": 28.0,
+                        "new_value": 32.0
+                    }
+                ],
+                "supporting_text": "The flipper return-spring anchor posts are currently \u00d88 mm with their tops at Z = -32, while the flipper return springs (component_023_flipper_return_spring) are \u00d86 mm OD (mean helix radius 2.7 mm, wire 0.6 mm) giving a coil inner diameter of ~4.8 mm and a helix axis at Z = -30 spanning Y = 124-168. An \u00d88 mm post (radius 4 mm) cannot be encircled by a 4.8 mm-ID spring, and the post top (Z = -32) sits just below the coil bottom (Z = -32.7), so the modelled fixed end of each spring cannot actually engage its post. Reducing the posts to \u00d84 mm and extending them to Z = -28 (extrude 32 mm from Z = -60) lets the end coil (inner radius 2.4 mm) pass around the \u00d84 post while leaving the coil centreline (radius 2.7 mm) free, and raises the post into the coil band so the spring is physically retained. This is a minor fidelity refinement of the spring-fixed-end interface and does not change any other geometry: the spring occurrences (components.component_023_flipper_return_spring.occurrences[0] at (90,146,-30) and .occurrences[1] at (171,146,-30)), the crank eyes at world (90,168)/(171,168) and the moment-arm behaviour are unaffected."
+            }
+        ],
+        "supporting_text": "All six defects raised in the previous iteration are verified as resolved in the current plan and are not re-reported: (1)(2) the left and right crank eye bosses are now \u00d811 mm (lf_sk_eye / rf_sk_eye) centred at local (9.30,-3.39)/( -9.30,-3.39), spanning local lateral 1.5-12.5 mm and overlapping the 6 mm crank bar by 1.5 mm so lf_f_eye / rf_f_eye join into a single valid body, with the \u00d83.5 bores wholly outboard of the crank; (3) the plunger rear collar is now \u00d822 (radius 11 mm) at Y = -82 to -78, giving a genuine +Y spring seat at Y = -78 matching the 60 mm installed spring span Y = -78 to -18 (coil ID 18.4 mm < collar \u00d822, and 2 mm clearance to the \u00d826 knob); (4) the left push-button shaft is shortened to local X = 0 to 98 mm so its flat end lands at world X = 80, exactly tangent to the \u00d86 left crank knob (X 80-86) with 0 mm gap; and the right shaft (127 mm) ends at world X = 181, tangent to the right knob (X 175-181) \u2014 both buttons now seat against their cranks with no interference.\\n\\nIndependent re-validation of the full assembly: The crank/knob geometry is correct at rest (left knob world (83,153), right (178,153)), at full flip (left knob (98.6,159.4), right (162.4,159.4)), and blades move from -25\u00b0/+25\u00b0 rest to +20\u00b0/-20\u00b0 flipped with tips at Y\u2248188.7, no inter-blade collision (\u226519 mm gap). Both push-button return springs (component_024, \u00d812 envelope within the 16 mm cleat relief at Y 145-161, spanning world X 0-22 and 268-290) and both flipper return springs (component_023, \u00d86, Z = -30, spanning Y 124-168 with restoring torque maintained across the full 45\u00b0 throw and never crossing the pivot) are present, coaxial, and clear of the cranks, knobs and button shafts. The slingshot bands (component_020) are horizontal XY loops at Z 6.5-9.5 whose arc centres coincide with their \u00d88 posts (verified by the +0.1194/-0.1194 rad occurrences). The plunger (\u00d822 plate in the \u00d822.5 bore, ball centre at (278,33,8) bearing on the plate front face at Y=25), the drain rail (front free end 254,56), the one-way gate (pivot 261,86, flap tip \u2248(254.7,58.7) closing the 30.8 mm passage), the 6.1 mm playfield flipper bores, the \u00d816 ball, the R70 corner guide, the 22.5 mm flipper-tip gap and the shooter-lane geometry are all coherent. The remaining accepted simplifications (springs modelled as plain helixes without explicit end hooks, recoil-bumper cap/spring/ring fused into one body rather than free-floating, button caps flat rather than domed, nylon guide blocks / bronze bushings / flipper rubber rings / the gate stop pin not separately modelled, and the 3 mm corner-hood / backbox overlap) are non-blocking cosmetic/fidelity items that do not prevent construction, assembly or the intended mechanical function."
+    }
+}

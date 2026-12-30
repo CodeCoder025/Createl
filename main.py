@@ -46,6 +46,7 @@ if __name__ == "__main__":
         try:
             validation_output = json.loads(validation_output_json)
         except:
+            print(validation_output_json)
             plan_validation_count -= 1
             print("Unexpected Occurrence from plan validation agent. Retrying...")
             continue
@@ -84,11 +85,15 @@ if __name__ == "__main__":
         validator_messages = [{"role":"system","content":validator_system_prompt},
                               {"role":"system","content":"Validation Feedback History: %s"%str(model_validation_logs)},
                               {"role":"user","content":"Desired Product: %s"%desired_outcome}]
-        try:
-            validation_feedback = json.loads(asyncio.run(validate_model(api_key, validator_messages)))
-        except:          
-            validation_feedback = json.loads(asyncio.run(validate_model(api_key, validator_messages)))
 
+        validation_feedback_json = asyncio.run(validate_model(api_key, validator_messages))
+        try:
+            validation_feedback = json.loads(validation_feedback_json)
+        except:
+            print(validation_feedback_json) 
+            model_validation_count -= 1
+            print("Unexpected Occurrence from plan modellor. Retrying...")
+            continue
 
         if validation_feedback["state"] != "fail":
             break

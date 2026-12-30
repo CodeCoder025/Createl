@@ -1,4 +1,4 @@
-2.27 spend before pinball machine
+4.67 spend before padlock
 
 Next steps: (Big)
 

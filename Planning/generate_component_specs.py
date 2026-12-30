@@ -49,6 +49,7 @@ def generate_component_specs(api_key, messages = None):
                     try:
                         output = json.loads(response.message.tool_calls[0].function.arguments)
                     except:
+                        print(response.message.tool_calls[0].function.arguments)
                         output = json.loads(response.message.tool_calls[0].function.arguments)
                     try:
                         with open("component_descriptions.json", "w", encoding = "utf-8") as file:

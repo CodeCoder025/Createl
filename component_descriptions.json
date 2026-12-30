@@ -1,166 +1,1776 @@
 {
-    "assembly_instructions": "COORDINATE SYSTEM: all components are modelled in the playfield frame (mm): +X to the player's right, +Y toward the back, Z=0 at the playfield upper surface, +Z up perpendicular to the playfield. The entire finished assembly is then given a rigid-body tilt of 6.5 deg about the X axis (front lower than back) for placement on the desk; every \"up the lane / down the slope\" behaviour follows from this tilt. The model itself is built flat and the tilt applied at the end.\n\nCABINET & PLAYFIELD: The cabinet_shell (outer 326x596, walls 18 mm, bottom panel 12 mm at Z=-72..-60, walls rising to Z=+30) encloses the 290x560x12 mm playfield_panel. The playfield rests on FOUR 12 x 12 mm cleats (Z=-24..-12) built into the inner faces of the left and right walls: a front cleat (Y 0-145) and a rear cleat (Y 161-560) on each side, each 12 mm wide (X 0-12 on the left, X 278-290 on the right), with its top face flush at Z=-12 under the playfield underside. The 16 mm gap Y 145-161 in each cleat line is the clearance window for the \u00d88 push-button shafts, which run along X at Y=153, Z=-23 (occupying Y 149-157, Z -27..-19): 4 mm clear fore and aft of the shaft, so each shaft travels its 16 mm stroke entirely along X without touching any cabinet material. The mechanism bay between the playfield underside (Z=-12) and the bottom panel (Z=-60) houses the flipper cranks and button shafts.\n\nFEET: front_foot pairs sit at (12,12) and (278,12) hanging from Z=-72 to -87 (15 mm tall); rear_foot pairs sit at (12,548) and (278,548) hanging from Z=-72 to -154 (82 mm tall). The 67 mm height difference over the 596 mm length sets the 6.5 deg incline; M6 studs (not modelled) fix them into the bottom panel.\n\nCORNER: the corner_guide fills the top-right cabinet corner behind its concave R70 (centre 220,490) face, continuous with the right wall (X=290) and back wall (Y=560). A 3 mm clear acrylic corner hood (not modelled) is screwed onto the wall tops above it (Z=+30..+33) over X 220-290, Y 480-560 to stop the fast ball hopping the wall.\n\nSHOOTER LANE & PLUNGER: the 24 mm-wide shooter lane is X 266-290, bounded left by shooter_lane_divider (X 261-266, Y 86-470, rounded R2.5 nose at Y=86) and right by the right wall. The plunger_assembly is coaxial with the lane centreline (X=278) at ball-centre height Z=+8: the pusher plate is \u00d822 (r=11 about X=278, Z=8) but D-shaped \u2014 the circular arc is kept only on or above the playfield, closed by a straight chord on Z=0 between (270.45,0) and (285.55,0) \u2014 so it spans X 267-289 at Z=8 and Z 0-19 in height; it therefore sits exactly on the playfield surface with no interference (the full \u00d822 circle used to dip 3 mm into the panel) and still blocks the whole ball section (the ball spans Z 0-16 at rest). Its front face is at Y=25 (rest), the \u00d88 rod runs back in -Y through the \u00d822.5 front-wall bore, and the \u00d826 knurled knob protrudes from the front face. A \u00d820 spring (free 110 mm, installed 60 mm; not modelled) traps between the front-wall outer face and a rod collar and drives the 40 mm stroke. With the plunger at rest the steel_ball rests on the lane floor against the pusher plate, centre at (278,33,8).\n\nRETURN: the drain_rail (6 mm thick, 16 mm tall, oblique from (0,190) to (254,56)) forms the front boundary of the play area, leaving a dead triangle in front of it. A drained ball lands on its uphill face and the 6.5 deg slope plus the rail skew create a ~3 deg down-slope that carries it right to the free end at (254,56). The one-way gate is now modelled as component one_way_gate (single occurrence at the origin, all geometry defined in global playfield coordinates): a \u00d83 x 22 mm vertical pivot pin at (261,86) pressed into the divider nose; a separate 0.6 mm thick spring-steel flap 28 mm long x 20 mm tall (Z 1-21) whose vertical mid-plane contains the pivot axis and whose free end lies at (254.64,58.73) \u2014 2.8 mm from the rail's free end \u2014 so at rest the flap spans and closes the 30.8 mm passage between the rail end and the divider nose; and a \u00d83 x 10 mm stop pin at (253.65,62.41) on the play-area (-X) side of the flap near its free end. Because the flap is a separate body from the pin it pivots freely: a ball arriving along the rail pushes it counter-clockwise (free end swinging +X into the shooter lane over X 266-290) and passes through to the plunger, while the stop pin prevents it swinging clockwise into the play area.\n\nFLIPPERS, BUTTONS & LINKAGE: left/right_flipper_assembly drop their \u00d86 shafts through the \u00d86.1 playfield bores down to Z=-28. The blades sit on top (Z 1..+10), each a tapered blade 18 mm wide at the hub and 11 mm at the tip that now extends 5 mm behind the pivot and carries a \u00d814 x 9 mm hub boss (Z 1..+10) centred on the pivot and surrounding the \u00d86 shaft, at the stated rest attitude (25 deg below the X axis, tips at (119.3,158.1) and (141.8,158.1), 22.5 mm gap centred on X=130.5). Below the playfield each shaft carries a 22 mm crank at Z=-26..-20 ending in a \u00d86 roller knob at (83,153) / (178,153) pointing -Y. The left/right_button_assembly shafts sit exactly at the crank mid-plane Z=-23 (Y=153) with their flat inner ends touching those knobs (left shaft end X=79, right shaft end X=182): the left button pushes +X, the right button -X, so a 16 mm push swings each crank and produces the correct mirror-image 45 deg blade lift; the button and flipper return springs restore them to the rest stops. Each shaft passes freely through the \u00d88.5 bore in the cabinet side wall and through the 16 mm gap (Y 145-161) left between the front and rear support cleats, so the whole \u00d88 x 16 mm stroke is clear of cabinet material. Bronze bushings in the wall bores and nylon guide blocks under the playfield (not modelled) steady the shafts.\n\nPLAYFIELD FURNITURE: recoil_bumper (3 off) at (70,410),(130,450),(190,410) \u2014 sprung caps on fixed posts giving a passive pop via springs and rubber rings (rings not modelled). rubber_post (2 off) at (108,330),(153,330). slingshot_post (4 off) at (40,250),(46,200),(221,250),(215,200); the slingshot_band component is instantiated twice to provide the two \u00d83 mm silicone rebound bands at ball-centre height Z=+8 (band material Z 6.5-9.5): the left band at position (43,225,0) with rotation 0, the right band at position (218,225,0) rotated -0.2388 rad (-13.68 deg) about Z, which maps the loop exactly onto the mirrored right post pair. Each band is a rigid closed ring: two straight legs offset \u00b15.5 mm from the line joining the post centres of its pair, closed by R5.5 semicircular ends centred on the posts (outer boundary at \u00b17 mm, inner boundary at \u00b14 mm, i.e. coincident with the \u00d88 post surfaces so the band is taut against the posts without intersecting them). The left ball-facing (+X) leg runs from (45.46,250.66) to (51.46,200.66) and the right ball-facing (-X) leg from (215.54,250.66) to (209.54,200.66); the bands therefore bridge the ~50 mm gap between each post pair, closing the lower left and lower right boundaries of the playfield so the \u00d816 ball is contained, and leave the centre lane between them (X \u2248 52 to 209) open, with the nearest flipper hub edge (X \u2248 74.7) about 24 mm clear of the left band leg. target_plate (3 off) stand at X faces \u224830 with centres at Y=470,505,540, oriented so their +X rubber faces rebound a ball travelling left along the back wall. All these stand on the playfield between the corner guide and the flippers, leaving continuous ball-width paths down the centre and both sides. The slingshot bands are modelled rigid (their elastic stretch is not represented); the remaining springs and rubber rings are noted here but not modelled as solids to keep the model parametric and simple.\n\nBACKBOX: the decorative backbox (326x60x140) sits on top of the rear wall centred on the cabinet width; a printed 3 mm acrylic backglass (not modelled) is let into its front face. The whole machine is symmetric left-to-right except the right-hand shooter lane and the left-hand target bank, matching a classic narrow-body pinball layout.",
     "components": {
-        "cabinet_shell": {
+        "component_001_cabinet_shell": {
             "component_path": "cabinet_shell",
-            "features": [
-                {
-                    "feature_id": "f_cabinet_outer",
-                    "feature_type": "loft",
-                    "operation": "new_body",
-                    "profiles": [
-                        {
-                            "profile_id": "p_cabinet_outer",
-                            "sketch_ID": "sk_cabinet_outer"
-                        },
-                        {
-                            "profile_id": "p_cabinet_outer",
-                            "sketch_ID": "sk_cabinet_outer"
-                        }
-                    ],
-                    "result_body_id": "body_cabinet",
-                    "target_body_id": null
-                },
-                {
-                    "feature_id": "f_cabinet_outer",
-                    "feature_type": "loft",
-                    "operation": "new_body",
-                    "profiles": [
-                        {
-                            "profile_id": "p_cabinet_outer",
-                            "sketch_ID": "sk_cabinet_outer"
-                        },
-                        {
-                            "profile_id": "p_cabinet_outer",
-                            "sketch_ID": "sk_cabinet_outer"
-                        }
-                    ],
-                    "result_body_id": "body_cabinet",
-                    "target_body_id": null
-                }
-            ],
             "occurrences": [
                 {
-                    "occurrence_name": "cabinet_shell_main",
+                    "occurrence_name": "cabinet_shell_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
                     "position": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotation_angle": 0,
-                    "rotation_axis": "z"
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
                 }
             ],
             "sketches": [
                 {
+                    "sketch_id": "cab_sk_outer",
                     "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Rectangle on the base plane Z=-72 mm, corners (-18,-18),(308,-18),(308,578),(-18,578) mm. This is the 326 x 596 mm outer footprint of the cabinet.",
-                            "profile_id": "p_cabinet_outer"
+                            "profile_id": "cab_prof_outer",
+                            "profile_description": "Outer rectangle of the cabinet in the XY plane: X from -18 to 308, Y from -18 to 578 (326 x 596 mm). Sketch plane at Z = -72."
                         }
-                    ],
-                    "sketch_id": "sk_cabinet_outer"
+                    ]
                 },
                 {
+                    "sketch_id": "cab_sk_cavity",
                     "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Rectangle on plane Z=-60 mm, corners (0,0),(290,0),(290,560),(0,560). This is the 290 x 560 mm inner cavity footprint (leaves 18 mm walls and a 12 mm bottom panel).",
-                            "profile_id": "p_cabinet_cavity"
+                            "profile_id": "cab_prof_cavity",
+                            "profile_description": "Inner cavity rectangle in the XY plane: X from 0 to 290, Y from 0 to 560 (290 x 560 mm). Sketch plane at Z = -60."
                         }
-                    ],
-                    "sketch_id": "sk_cabinet_cavity"
+                    ]
                 },
                 {
+                    "sketch_id": "cab_sk_front_bore",
                     "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Rectangle on plane Z=-24 mm, corners (0,0),(12,0),(12,145),(0,145) mm. FRONT-left support cleat, 12 mm wide x 145 mm long; stops at Y=145 so the \u00d88 left button shaft (Y 149-157) passes clear.",
-                            "profile_id": "p_cabinet_cleat_left_front"
+                            "profile_id": "cab_prof_front_bore",
+                            "profile_description": "Circle of diameter 22.5 mm centred at X = 278, Z = 8 on the front wall outer face plane Y = -18, for the plunger bore."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "cab_sk_left_bore",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "cab_prof_left_bore",
+                            "profile_description": "Circle of diameter 8.5 mm centred at Y = 153, Z = -23 on the left wall outer face plane X = -18, for the left push-button bore."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "cab_sk_right_bore",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "cab_prof_right_bore",
+                            "profile_description": "Circle of diameter 8.5 mm centred at Y = 153, Z = -23 on the right wall outer face plane X = 308, for the right push-button bore."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "cab_sk_left_cleats",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "cab_prof_left_cleats",
+                            "profile_description": "Three rectangles in the XY plane at Z = -24 representing the left support cleats: X from 0 to 12, Y from 100 to 145; X from 0 to 12, Y from 161 to 280; and X from 0 to 12, Y from 340 to 520. The 16 mm gap at Y 145 to 161 is a full-height relief opening so the left push-button shaft (Y = 153, Z = -23) can pass through to the flipper crank."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "cab_sk_right_cleats",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "cab_prof_right_cleats",
+                            "profile_description": "Three rectangles in the XY plane at Z = -24 representing the right support cleats: X from 278 to 290, Y from 100 to 145; X from 278 to 290, Y from 161 to 280; and X from 278 to 290, Y from 340 to 520. The 16 mm gap at Y 145 to 161 is a full-height relief opening so the right push-button shaft (Y = 153, Z = -23) can pass through to the flipper crank."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "cab_sk_anchor_posts",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "cab_prof_anchor_posts",
+                            "profile_description": "Two circles of diameter 8 mm on the cabinet bottom-panel inner face plane Z = -60, centred at (X = 90, Y = 124) and (X = 171, Y = 124), forming the two fixed flipper return-spring anchor posts. They rise 28 mm to Z = -32 and sit in the open underside cavity, clear of the side-wall support cleats (X = 0-12 and X = 278-290) and well clear of the push-button shafts (Y = 153, Z = -23)."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "cab_f_outer",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_outer",
+                        "profile_id": "cab_prof_outer"
+                    },
+                    "distance_mm": 102.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_cavity",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_cavity",
+                        "profile_id": "cab_prof_cavity"
+                    },
+                    "distance_mm": 90.0,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_front_bore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_front_bore",
+                        "profile_id": "cab_prof_front_bore"
+                    },
+                    "distance_mm": 18.0,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_left_bore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_left_bore",
+                        "profile_id": "cab_prof_left_bore"
+                    },
+                    "distance_mm": 18.0,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_right_bore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_right_bore",
+                        "profile_id": "cab_prof_right_bore"
+                    },
+                    "distance_mm": 18.0,
+                    "direction": "negative",
+                    "operation": "cut",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_left_cleats",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_left_cleats",
+                        "profile_id": "cab_prof_left_cleats"
+                    },
+                    "distance_mm": 12.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_right_cleats",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_right_cleats",
+                        "profile_id": "cab_prof_right_cleats"
+                    },
+                    "distance_mm": 12.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                },
+                {
+                    "feature_id": "cab_f_anchor_posts",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cab_sk_anchor_posts",
+                        "profile_id": "cab_prof_anchor_posts"
+                    },
+                    "distance_mm": 28.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "cab_body",
+                    "result_body_id": "cab_body"
+                }
+            ]
+        },
+        "component_002_feet_front": {
+            "component_path": "feet_front",
+            "occurrences": [
+                {
+                    "occurrence_name": "front_left_foot",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 12.0,
+                        "y": 12.0,
+                        "z": -79.5
+                    }
+                },
+                {
+                    "occurrence_name": "front_right_foot",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 278.0,
+                        "y": 12.0,
+                        "z": -79.5
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "ftf_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "ftf_prof",
+                            "profile_description": "Circle of diameter 32 mm centred at the local origin, representing the cylindrical rubber foot."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "ftf_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "ftf_sk",
+                        "profile_id": "ftf_prof"
+                    },
+                    "distance_mm": 15.0,
+                    "direction": "symmetric",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "ftf_body"
+                }
+            ]
+        },
+        "component_003_feet_rear": {
+            "component_path": "feet_rear",
+            "occurrences": [
+                {
+                    "occurrence_name": "rear_left_foot",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 12.0,
+                        "y": 548.0,
+                        "z": -113.0
+                    }
+                },
+                {
+                    "occurrence_name": "rear_right_foot",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 278.0,
+                        "y": 548.0,
+                        "z": -113.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "ftr_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "ftr_prof",
+                            "profile_description": "Circle of diameter 32 mm centred at the local origin, representing the tall rear cylindrical rubber foot."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "ftr_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "ftr_sk",
+                        "profile_id": "ftr_prof"
+                    },
+                    "distance_mm": 82.0,
+                    "direction": "symmetric",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "ftr_body"
+                }
+            ]
+        },
+        "component_004_playfield": {
+            "component_path": "playfield",
+            "occurrences": [
+                {
+                    "occurrence_name": "playfield_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "pf_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "pf_prof",
+                            "profile_description": "Rectangle X from 0 to 290, Y from 0 to 560 with the top-right corner replaced by a concave R70 arc centred at (220, 490), the arc running from (290, 490) to (220, 560). Sketch plane at Z = 0."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "pf_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "pf_sk",
+                        "profile_id": "pf_prof"
+                    },
+                    "distance_mm": 12.0,
+                    "direction": "negative",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "pf_body"
+                },
+                {
+                    "feature_id": "pf_f_flipper_holes",
+                    "feature_type": "hole",
+                    "body_ID": "pf_body",
+                    "hole_center_positions": [
+                        {
+                            "x": -62.0,
+                            "y": -105.0,
+                            "z": 6.0
                         },
                         {
-                            "profile_description": "Rectangle on plane Z=-24 mm, corners (0,161),(12,161),(12,560),(0,560) mm. REAR-left support cleat, 12 mm wide, running from Y=161 to the back wall. The 16 mm gap Y=145-161 between the two left cleats gives 4 mm clearance either side of the \u00d88 left button shaft at Y=153, Z=-23.",
-                            "profile_id": "p_cabinet_cleat_left_rear"
+                            "x": 33.0,
+                            "y": -105.0,
+                            "z": 6.0
                         }
                     ],
-                    "sketch_id": "sk_cabinet_cleat_left"
-                },
+                    "diameter_mm": 6.1,
+                    "depth_mm": 12.0,
+                    "hole_type": "simple",
+                    "through_all": true,
+                    "result_body_id": "pf_body"
+                }
+            ]
+        },
+        "component_005_corner_guide": {
+            "component_path": "corner_guide",
+            "occurrences": [
                 {
+                    "occurrence_name": "corner_guide_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "cg_sk",
                     "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Rectangle on plane Z=-24 mm, corners (278,0),(290,0),(290,145),(278,145) mm. FRONT-right support cleat, 12 mm wide x 145 mm long; stops at Y=145 so the \u00d88 right button shaft (Y 149-157) passes clear.",
-                            "profile_id": "p_cabinet_cleat_right_front"
+                            "profile_id": "cg_prof",
+                            "profile_description": "Closed triangular region at the top-right corner: bounded by the concave R70 arc centred at (220, 490) from (290, 490) to (220, 560), the straight line from (220, 560) to (290, 560), and the straight line from (290, 560) back to (290, 490). Sketch plane at Z = 0."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "cg_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "cg_sk",
+                        "profile_id": "cg_prof"
+                    },
+                    "distance_mm": 30.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "cg_body"
+                }
+            ]
+        },
+        "component_006_corner_hood": {
+            "component_path": "corner_hood",
+            "occurrences": [
+                {
+                    "occurrence_name": "corner_hood_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "ch_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "ch_prof",
+                            "profile_description": "Plate region X from 220 to 290, Y from 480 to 560, with the lower-left corner following the R70 arc centred at (220, 490). Sketch plane at Z = 30."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "ch_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "ch_sk",
+                        "profile_id": "ch_prof"
+                    },
+                    "distance_mm": 3.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "ch_body"
+                }
+            ]
+        },
+        "component_007_shooter_lane_divider": {
+            "component_path": "shooter_lane_divider",
+            "occurrences": [
+                {
+                    "occurrence_name": "shooter_lane_divider_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "dv_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "dv_prof",
+                            "profile_description": "Rectangle X from 261 to 266, Y from 86 to 470, defining the straight shooter-lane divider wall. Sketch plane at Z = 0."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "dv_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "dv_sk",
+                        "profile_id": "dv_prof"
+                    },
+                    "distance_mm": 22.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "dv_body"
+                },
+                {
+                    "feature_id": "dv_f_nose_fillet",
+                    "feature_type": "fillet",
+                    "edges": [
+                        {
+                            "body_ID": "dv_body",
+                            "edge_description": "Front vertical edge of the divider at X = 261, Y = 86, running from Z = 0 to Z = 22."
                         },
                         {
-                            "profile_description": "Rectangle on plane Z=-24 mm, corners (278,161),(290,161),(290,560),(278,560) mm. REAR-right support cleat, 12 mm wide, running from Y=161 to the back wall; the 16 mm gap Y=145-161 clears the \u00d88 right button shaft at Y=153, Z=-23.",
-                            "profile_id": "p_cabinet_cleat_right_rear"
+                            "body_ID": "dv_body",
+                            "edge_description": "Front vertical edge of the divider at X = 266, Y = 86, running from Z = 0 to Z = 22."
                         }
                     ],
-                    "sketch_id": "sk_cabinet_cleat_right"
-                },
+                    "radius_mm": 2.5,
+                    "result_body_id": "dv_body"
+                }
+            ]
+        },
+        "component_008_drain_rail": {
+            "component_path": "drain_rail",
+            "occurrences": [
                 {
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 278,
-                                "y": 8
-                            },
-                            "end_angle_deg": 360,
-                            "radius": 11.25,
-                            "start_angle_deg": 0
-                        }
-                    ],
+                    "occurrence_name": "drain_rail_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "dr_sk",
+                    "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Circle diameter 22.5 mm (r=11.25) centred at X=278, Z=+8, drawn on the front-wall outer plane Y=-18 (2D coords are X,Z). Through-bore for the plunger pusher plate.",
-                            "profile_id": "p_cabinet_plunger_bore"
+                            "profile_id": "dr_prof",
+                            "profile_description": "Closed quadrilateral forming a 6 mm wide straight bar centred on the line from (0, 190) to (254, 56), running the full length of that line. Sketch plane at Z = 0."
                         }
-                    ],
-                    "sketch_id": "sk_cabinet_plunger_bore"
-                },
+                    ]
+                }
+            ],
+            "features": [
                 {
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 153,
-                                "y": -23
-                            },
-                            "end_angle_deg": 360,
-                            "radius": 4.25,
-                            "start_angle_deg": 0
-                        }
-                    ],
+                    "feature_id": "dr_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "dr_sk",
+                        "profile_id": "dr_prof"
+                    },
+                    "distance_mm": 16.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "dr_body"
+                }
+            ]
+        },
+        "component_009_lane_gate": {
+            "component_path": "lane_gate",
+            "occurrences": [
+                {
+                    "occurrence_name": "lane_gate_occ",
+                    "rotation_angle": -1.8,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 261.0,
+                        "y": 86.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "gt_sk",
+                    "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Circle diameter 8.5 mm (r=4.25) centred at Y=153, Z=-23, drawn on the left-wall outer plane X=-18 (2D coords are Y,Z). Through-bore for the left push-button shaft.",
-                            "profile_id": "p_cabinet_button_bore_left"
+                            "profile_id": "gt_prof",
+                            "profile_description": "Rectangle 28 mm long in X and 0.6 mm thick in Y, pivot end at the local origin, representing the flat spring-steel one-way gate flap. Sketch plane at Z = 0."
                         }
-                    ],
-                    "sketch_id": "sk_cabinet_button_bore_left"
-                },
+                    ]
+                }
+            ],
+            "features": [
                 {
-                    "lines": [
-                        {
-                            "center": {
-                                "x": 153,
-                                "y": -23
-                            },
-                            "end_angle_deg": 360,
-                            "radius": 4.25,
-                            "start_angle_deg": 0
-                        }
-                    ],
+                    "feature_id": "gt_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "gt_sk",
+                        "profile_id": "gt_prof"
+                    },
+                    "distance_mm": 20.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "gt_body"
+                }
+            ]
+        },
+        "component_010_steel_ball": {
+            "component_path": "steel_ball",
+            "occurrences": [
+                {
+                    "occurrence_name": "ball_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 278.0,
+                        "y": 33.0,
+                        "z": 8.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "bl_sk",
+                    "lines": null,
                     "profiles": [
                         {
-                            "profile_description": "Circle diameter 8.5 mm (r=4.25) centred at Y=153, Z=-23, drawn on the right-wall inner plane X=290 (2D coords are Y,Z). Through-bore for the right push-button shaft.",
-                            "profile_id": "p_cabinet_button_bore_right"
+                            "profile_id": "bl_prof",
+                            "profile_description": "Half-disc of radius 8 mm in the XZ plane: a semicircular arc from (8, 0) through (0, 8) to (-8, 0), closed by a straight line along the X axis from (-8, 0) back to (8, 0). Sketch plane through the origin."
                         }
-                    ],
-                    "sketch_id": "sk_cabinet_button_bore_right"
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "bl_f_revolve",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "bl_sk",
+                        "profile_id": "bl_prof"
+                    },
+                    "axis": "z",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "bl_body"
+                }
+            ]
+        },
+        "component_011_plunger": {
+            "component_path": "plunger",
+            "occurrences": [
+                {
+                    "occurrence_name": "plunger_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 278.0,
+                        "y": 0.0,
+                        "z": 8.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "pl_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "pl_prof",
+                            "profile_description": "Closed revolved profile in the YZ plane around the local Y axis: knob from Y = -129 to -115 at radius 13 mm; rod from Y = -115 to -82 at radius 4 mm; rear spring collar from Y = -82 to -78 at radius 11 mm; rod from Y = -78 to 19 at radius 4 mm; pusher plate from Y = 19 to 25 at radius 11 mm; the profile is closed along the Y axis. The plate front face at Y = 25 is slightly concave (R25, 1.5 mm deep)."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "pl_f_revolve",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "pl_sk",
+                        "profile_id": "pl_prof"
+                    },
+                    "axis": "y",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "pl_body"
+                }
+            ]
+        },
+        "component_012_plunger_spring": {
+            "component_path": "plunger_spring",
+            "occurrences": [
+                {
+                    "occurrence_name": "plunger_spring_occ",
+                    "rotation_angle": -1.5708,
+                    "rotation_axis": "x",
+                    "position": {
+                        "x": 278.0,
+                        "y": -48.0,
+                        "z": 8.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "ps_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "ps_prof",
+                            "profile_description": "Circle of diameter 0.8 mm representing the spring wire cross-section, located at the start of the helix. Sketch plane normal to the helix start tangent."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "ps_f_sweep",
+                    "feature_type": "sweep",
+                    "profile": {
+                        "sketch_ID": "ps_sk",
+                        "profile_id": "ps_prof"
+                    },
+                    "sweep_path": {
+                        "path_type": "Helix",
+                        "radius": 9.6,
+                        "pitch": 3.333,
+                        "number_of_turns": 18,
+                        "intial_angle": 0.0
+                    },
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "ps_body"
+                }
+            ]
+        },
+        "component_013_left_flipper": {
+            "component_path": "left_flipper",
+            "occurrences": [
+                {
+                    "occurrence_name": "left_flipper_occ",
+                    "rotation_angle": -0.4363,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 83.0,
+                        "y": 175.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "lf_sk_shaft",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lf_prof_shaft",
+                            "profile_description": "Circle of diameter 6 mm centred at the local origin, representing the vertical stainless flipper shaft. Sketch plane at Z = -28."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "lf_sk_blade",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lf_prof_blade",
+                            "profile_description": "Blade outline in the XY plane: extends 5 mm behind the pivot in -X, 40 mm forward in +X, tapering from 18 mm width at the hub to 11 mm at the tip, with a 14 mm diameter hub boss centred on the pivot. Sketch plane at Z = 1."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "lf_sk_crank",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lf_prof_crank",
+                            "profile_description": "Rectangle 6 mm wide and 22 mm long from the pivot, oriented 65 degrees clockwise from the +X axis (pointing toward +X and -Y, i.e. along -65 degrees), so that the crank makes an included angle of 65 degrees with the blade. After the flipper occurrence's -25 degree rest rotation the crank points exactly along -Y. Sketch plane at Z = -26."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "lf_sk_knob",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lf_prof_knob",
+                            "profile_description": "Circle of diameter 6 mm centred at (9.30, -19.94) in the local frame (22 mm from the pivot along the -65 degree crank direction); after the flipper's -25 degree rest rotation this lands at world (83, 153). Sketch plane at Z = -26."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "lf_sk_eye",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lf_prof_eye",
+                            "profile_description": "Circle of diameter 11 mm centred at (9.30, -3.39) in the local frame - that is 7 mm along the -65 degree crank direction from the pivot and 7 mm laterally outboard on the +X side of the crank, so the boss spans local lateral 1.5 mm to 12.5 mm and overlaps the 6 mm wide crank bar (local lateral +/-3 mm) by 1.5 mm, giving a finite face-to-face overlap between the boss top face at Z = -26 and the crank bottom face at Z = -26 so the join produces a single valid body. After the flipper's -25 degree rest rotation this centre lands at world (90, 168), i.e. 7 mm outboard of the pivot and 7 mm toward -Y (the rest direction of the crank). Extruded downward from Z = -26, this forms the integral return-spring eye boss hanging below the crank. Sketch plane at Z = -26."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "lf_sk_eye_bore",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lf_prof_eye_bore",
+                            "profile_description": "Circle of diameter 3.5 mm centred at (9.30, -3.39) in the local frame (the same centre as the eye boss, world (90, 168) at rest). Used to bore the \u00d83.5 mm through-hole in the eye boss so the extension spring end hook can engage it; the bore lies entirely outboard of the 6 mm wide crank (local lateral 5.25 to 8.75 mm) so it does not cut the crank body. Sketch plane at Z = -36."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "lf_f_shaft",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "lf_sk_shaft",
+                        "profile_id": "lf_prof_shaft"
+                    },
+                    "distance_mm": 38.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "lf_body"
+                },
+                {
+                    "feature_id": "lf_f_blade",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "lf_sk_blade",
+                        "profile_id": "lf_prof_blade"
+                    },
+                    "distance_mm": 9.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "lf_body",
+                    "result_body_id": "lf_body"
+                },
+                {
+                    "feature_id": "lf_f_crank",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "lf_sk_crank",
+                        "profile_id": "lf_prof_crank"
+                    },
+                    "distance_mm": 6.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "lf_body",
+                    "result_body_id": "lf_body"
+                },
+                {
+                    "feature_id": "lf_f_knob",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "lf_sk_knob",
+                        "profile_id": "lf_prof_knob"
+                    },
+                    "distance_mm": 6.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "lf_body",
+                    "result_body_id": "lf_body"
+                },
+                {
+                    "feature_id": "lf_f_eye",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "lf_sk_eye",
+                        "profile_id": "lf_prof_eye"
+                    },
+                    "distance_mm": 8.0,
+                    "direction": "negative",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "lf_body",
+                    "result_body_id": "lf_body"
+                },
+                {
+                    "feature_id": "lf_f_eye_bore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "lf_sk_eye_bore",
+                        "profile_id": "lf_prof_eye_bore"
+                    },
+                    "distance_mm": 12.0,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "lf_body",
+                    "result_body_id": "lf_body"
+                }
+            ]
+        },
+        "component_014_right_flipper": {
+            "component_path": "right_flipper",
+            "occurrences": [
+                {
+                    "occurrence_name": "right_flipper_occ",
+                    "rotation_angle": 0.4363,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 178.0,
+                        "y": 175.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "rf_sk_shaft",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rf_prof_shaft",
+                            "profile_description": "Circle of diameter 6 mm centred at the local origin, representing the vertical stainless flipper shaft. Sketch plane at Z = -28."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rf_sk_blade",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rf_prof_blade",
+                            "profile_description": "Blade outline in the XY plane: extends 5 mm behind the pivot in +X, 40 mm forward in -X, tapering from 18 mm width at the hub to 11 mm at the tip, with a 14 mm diameter hub boss centred on the pivot. Sketch plane at Z = 1."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rf_sk_crank",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rf_prof_crank",
+                            "profile_description": "Rectangle 6 mm wide and 22 mm long from the pivot, oriented 115 degrees clockwise from the +X axis (pointing toward -X and -Y, i.e. along -115 degrees), so that the crank makes an included angle of 65 degrees with the blade. After the flipper occurrence's +25 degree rest rotation the crank points exactly along -Y. Sketch plane at Z = -26."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rf_sk_knob",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rf_prof_knob",
+                            "profile_description": "Circle of diameter 6 mm centred at (-9.30, -19.94) in the local frame (22 mm from the pivot along the -115 degree crank direction); after the flipper's +25 degree rest rotation this lands at world (178, 153). Sketch plane at Z = -26."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rf_sk_eye",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rf_prof_eye",
+                            "profile_description": "Circle of diameter 11 mm centred at (-9.30, -3.39) in the local frame - that is 7 mm along the -115 degree crank direction from the pivot and 7 mm laterally outboard on the -X side of the crank, so the boss spans local lateral 1.5 mm to 12.5 mm and overlaps the 6 mm wide crank bar (local lateral +/-3 mm) by 1.5 mm, giving a finite face-to-face overlap between the boss top face at Z = -26 and the crank bottom face at Z = -26 so the join produces a single valid body. After the flipper's +25 degree rest rotation this centre lands at world (171, 168), i.e. 7 mm outboard of the pivot and 7 mm toward -Y (the rest direction of the crank). Extruded downward from Z = -26, this forms the integral return-spring eye boss hanging below the crank. Sketch plane at Z = -26."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rf_sk_eye_bore",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rf_prof_eye_bore",
+                            "profile_description": "Circle of diameter 3.5 mm centred at (-9.30, -3.39) in the local frame (the same centre as the eye boss, world (171, 168) at rest). Used to bore the \u00d83.5 mm through-hole in the eye boss so the extension spring end hook can engage it; the bore lies entirely outboard of the 6 mm wide crank (local lateral 5.25 to 8.75 mm) so it does not cut the crank body. Sketch plane at Z = -36."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "rf_f_shaft",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rf_sk_shaft",
+                        "profile_id": "rf_prof_shaft"
+                    },
+                    "distance_mm": 38.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "rf_body"
+                },
+                {
+                    "feature_id": "rf_f_blade",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rf_sk_blade",
+                        "profile_id": "rf_prof_blade"
+                    },
+                    "distance_mm": 9.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rf_body",
+                    "result_body_id": "rf_body"
+                },
+                {
+                    "feature_id": "rf_f_crank",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rf_sk_crank",
+                        "profile_id": "rf_prof_crank"
+                    },
+                    "distance_mm": 6.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rf_body",
+                    "result_body_id": "rf_body"
+                },
+                {
+                    "feature_id": "rf_f_knob",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rf_sk_knob",
+                        "profile_id": "rf_prof_knob"
+                    },
+                    "distance_mm": 6.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rf_body",
+                    "result_body_id": "rf_body"
+                },
+                {
+                    "feature_id": "rf_f_eye",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rf_sk_eye",
+                        "profile_id": "rf_prof_eye"
+                    },
+                    "distance_mm": 8.0,
+                    "direction": "negative",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rf_body",
+                    "result_body_id": "rf_body"
+                },
+                {
+                    "feature_id": "rf_f_eye_bore",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rf_sk_eye_bore",
+                        "profile_id": "rf_prof_eye_bore"
+                    },
+                    "distance_mm": 12.0,
+                    "direction": "positive",
+                    "operation": "cut",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rf_body",
+                    "result_body_id": "rf_body"
+                }
+            ]
+        },
+        "component_015_left_push_button": {
+            "component_path": "left_push_button",
+            "occurrences": [
+                {
+                    "occurrence_name": "left_button_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": -18.0,
+                        "y": 153.0,
+                        "z": -23.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "lb_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "lb_prof",
+                            "profile_description": "Closed revolved profile about the local X axis: acetal cap from X = -8 to 0 at radius 12 mm; stainless shaft from X = 0 to 98 at radius 4 mm; fixed spring collar from X = 40 to 43 at radius 7 mm (this is 22-25 mm inboard of the left wall inner face, i.e. world X = 22-25, so the \u00d812 button return spring has a 22 mm installed length between the wall inner face and the collar). Profile closed along the X axis."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "lb_f_revolve",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "lb_sk",
+                        "profile_id": "lb_prof"
+                    },
+                    "axis": "x",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "lb_body"
+                }
+            ]
+        },
+        "component_016_right_push_button": {
+            "component_path": "right_push_button",
+            "occurrences": [
+                {
+                    "occurrence_name": "right_button_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 308.0,
+                        "y": 153.0,
+                        "z": -23.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "rb_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rb_prof",
+                            "profile_description": "Closed revolved profile about the local X axis: acetal cap from X = 0 to 8 at radius 12 mm; stainless shaft from X = 0 to -127 at radius 4 mm; fixed spring collar from X = -43 to -40 at radius 7 mm (this is 22-25 mm inboard of the right wall inner face, i.e. world X = 265-268, so the \u00d812 button return spring has a 22 mm installed length between the wall inner face and the collar). Profile closed along the X axis."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "rb_f_revolve",
+                    "feature_type": "revolve",
+                    "profile": {
+                        "sketch_ID": "rb_sk",
+                        "profile_id": "rb_prof"
+                    },
+                    "axis": "x",
+                    "angle_deg": 360.0,
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "rb_body"
+                }
+            ]
+        },
+        "component_017_recoil_bumper": {
+            "component_path": "recoil_bumper",
+            "occurrences": [
+                {
+                    "occurrence_name": "bumper_left",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 70.0,
+                        "y": 410.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "bumper_centre",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 130.0,
+                        "y": 450.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "bumper_right",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 190.0,
+                        "y": 410.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "bp_sk_post",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bp_prof_post",
+                            "profile_description": "Circle of diameter 12 mm centred at the local origin, representing the fixed steel bumper post. Sketch plane at Z = 0."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "bp_sk_spring",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bp_prof_spring",
+                            "profile_description": "Circle of diameter 18 mm centred at the local origin, representing the compression-spring envelope around the post. Sketch plane at Z = 0."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "bp_sk_cap",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bp_prof_cap",
+                            "profile_description": "Circle of diameter 28 mm centred at the local origin, representing the free-floating acetal cap. Sketch plane at Z = 2."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "bp_sk_ring",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bp_prof_ring",
+                            "profile_description": "Circle of diameter 32 mm centred at the local origin, representing the silicone rubber ring around the cap. Sketch plane at Z = 6."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "bp_f_post",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "bp_sk_post",
+                        "profile_id": "bp_prof_post"
+                    },
+                    "distance_mm": 34.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "bp_body"
+                },
+                {
+                    "feature_id": "bp_f_spring",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "bp_sk_spring",
+                        "profile_id": "bp_prof_spring"
+                    },
+                    "distance_mm": 14.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "bp_body",
+                    "result_body_id": "bp_body"
+                },
+                {
+                    "feature_id": "bp_f_cap",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "bp_sk_cap",
+                        "profile_id": "bp_prof_cap"
+                    },
+                    "distance_mm": 16.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "bp_body",
+                    "result_body_id": "bp_body"
+                },
+                {
+                    "feature_id": "bp_f_ring",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "bp_sk_ring",
+                        "profile_id": "bp_prof_ring"
+                    },
+                    "distance_mm": 4.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "bp_body",
+                    "result_body_id": "bp_body"
+                }
+            ]
+        },
+        "component_018_rubber_post": {
+            "component_path": "rubber_post",
+            "occurrences": [
+                {
+                    "occurrence_name": "rubber_post_left",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 108.0,
+                        "y": 330.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "rubber_post_right",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 153.0,
+                        "y": 330.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "rp_sk_post",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rp_prof_post",
+                            "profile_description": "Circle of diameter 10 mm centred at the local origin, representing the acetal post. Sketch plane at Z = 0."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rp_sk_ring",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rp_prof_ring",
+                            "profile_description": "Circle of diameter 18 mm centred at the local origin, representing the rubber ring around the post. Sketch plane at Z = 6."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "rp_f_post",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rp_sk_post",
+                        "profile_id": "rp_prof_post"
+                    },
+                    "distance_mm": 30.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "rp_body"
+                },
+                {
+                    "feature_id": "rp_f_ring",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rp_sk_ring",
+                        "profile_id": "rp_prof_ring"
+                    },
+                    "distance_mm": 4.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rp_body",
+                    "result_body_id": "rp_body"
+                }
+            ]
+        },
+        "component_019_slingshot_post": {
+            "component_path": "slingshot_post",
+            "occurrences": [
+                {
+                    "occurrence_name": "slingshot_left_upper",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 40.0,
+                        "y": 250.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "slingshot_left_lower",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 46.0,
+                        "y": 200.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "slingshot_right_upper",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 221.0,
+                        "y": 250.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "slingshot_right_lower",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 215.0,
+                        "y": 200.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sp_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "sp_prof",
+                            "profile_description": "Circle of diameter 8 mm centred at the local origin, representing the acetal slingshot post with a 3 mm deep rubber groove at Z = 8. Sketch plane at Z = 0."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "sp_f_extrude",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "sp_sk",
+                        "profile_id": "sp_prof"
+                    },
+                    "distance_mm": 28.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "sp_body"
+                }
+            ]
+        },
+        "component_020_slingshot_band": {
+            "component_path": "slingshot_band",
+            "occurrences": [
+                {
+                    "occurrence_name": "left_slingshot_band",
+                    "rotation_angle": 0.1194,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 43.0,
+                        "y": 225.0,
+                        "z": 8.0
+                    }
+                },
+                {
+                    "occurrence_name": "right_slingshot_band",
+                    "rotation_angle": -0.1194,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 218.0,
+                        "y": 225.0,
+                        "z": 8.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "sb_sk_section",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "sb_prof_section",
+                            "profile_description": "Circle of diameter 3 mm representing the silicone rubber band round cross-section, located at the start point of the band centreline loop (local point (5.5, -25.2, 0)) in a plane normal to the local path direction (the XZ plane there)."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "sb_sk_path",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "sb_prof_path",
+                            "profile_description": "Closed stadium (racetrack) centreline loop in the XY plane at Z = 0, centred on the local origin with its long axis along local Y: two semicircular arcs of radius 5.5 mm centred at (0, +25.2) and (0, -25.2), connected by two straight segments 50.4 mm long at X = +5.5 and X = -5.5 running parallel to Y from Y = -25.2 to Y = +25.2. This closed loop is the sweep path for the round band section; when swept with the diameter 3 mm section it forms a horizontal tube lying only in the band Z = -1.5 to +1.5 (world Z = 6.5 to 9.5)."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "sb_f_sweep",
+                    "feature_type": "sweep",
+                    "profile": {
+                        "sketch_ID": "sb_sk_section",
+                        "profile_id": "sb_prof_section"
+                    },
+                    "sweep_path": {
+                        "path_type": "Sketch",
+                        "sketch_id": "sb_sk_path"
+                    },
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "sb_body"
+                }
+            ]
+        },
+        "component_021_rebound_target": {
+            "component_path": "rebound_target",
+            "occurrences": [
+                {
+                    "occurrence_name": "target_rear",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 24.0,
+                        "y": 540.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "target_middle",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 24.0,
+                        "y": 505.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "occurrence_name": "target_front",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 24.0,
+                        "y": 470.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "rt_sk_plate",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rt_prof_plate",
+                            "profile_description": "Rectangle X from 0 to 6, Y from -13 to 13, representing the 6 mm thick steel target plate. Sketch plane at Z = 0."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "rt_sk_rubber",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "rt_prof_rubber",
+                            "profile_description": "Rectangle X from 6 to 8, Y from -13 to 13, representing the 2 mm thick rubber facing on the +X face of the target. Sketch plane at Z = 0."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "rt_f_plate",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rt_sk_plate",
+                        "profile_id": "rt_prof_plate"
+                    },
+                    "distance_mm": 30.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "rt_body"
+                },
+                {
+                    "feature_id": "rt_f_rubber",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "rt_sk_rubber",
+                        "profile_id": "rt_prof_rubber"
+                    },
+                    "distance_mm": 30.0,
+                    "direction": "positive",
+                    "operation": "join",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": "rt_body",
+                    "result_body_id": "rt_body"
+                }
+            ]
+        },
+        "component_022_backbox": {
+            "component_path": "backbox",
+            "occurrences": [
+                {
+                    "occurrence_name": "backbox_occ",
+                    "rotation_angle": 0.0,
+                    "rotation_axis": "z",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "bb_sk_box",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bb_prof_box",
+                            "profile_description": "Rectangle X from -18 to 308, Y from 518 to 578, defining the 326 x 60 mm footprint of the backbox sitting on the rear wall. Sketch plane at Z = 30."
+                        }
+                    ]
+                },
+                {
+                    "sketch_id": "bb_sk_glass",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bb_prof_glass",
+                            "profile_description": "Rectangle X from 10 to 298, Y from 518 to 521, defining the 3 mm thick printed acrylic backglass on the front face. Sketch plane at Z = 40."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "bb_f_box",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "bb_sk_box",
+                        "profile_id": "bb_prof_box"
+                    },
+                    "distance_mm": 140.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "bb_body"
+                },
+                {
+                    "feature_id": "bb_f_glass",
+                    "feature_type": "extrude",
+                    "profile": {
+                        "sketch_ID": "bb_sk_glass",
+                        "profile_id": "bb_prof_glass"
+                    },
+                    "distance_mm": 120.0,
+                    "direction": "positive",
+                    "operation": "new_body",
+                    "taper_angle_deg": 0.0,
+                    "target_body_id": null,
+                    "result_body_id": "bb_glass"
+                }
+            ]
+        },
+        "component_023_flipper_return_spring": {
+            "component_path": "flipper_return_spring",
+            "occurrences": [
+                {
+                    "occurrence_name": "left_flipper_spring_occ",
+                    "rotation_angle": -1.5708,
+                    "rotation_axis": "x",
+                    "position": {
+                        "x": 90.0,
+                        "y": 146.0,
+                        "z": -30.0
+                    }
+                },
+                {
+                    "occurrence_name": "right_flipper_spring_occ",
+                    "rotation_angle": -1.5708,
+                    "rotation_axis": "x",
+                    "position": {
+                        "x": 171.0,
+                        "y": 146.0,
+                        "z": -30.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "fs_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "fs_prof",
+                            "profile_description": "Circle of diameter 0.6 mm representing the extension-spring wire cross-section, located at the start of the helix. Sketch plane normal to the helix start tangent."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "fs_f_sweep",
+                    "feature_type": "sweep",
+                    "profile": {
+                        "sketch_ID": "fs_sk",
+                        "profile_id": "fs_prof"
+                    },
+                    "sweep_path": {
+                        "path_type": "Helix",
+                        "radius": 2.7,
+                        "pitch": 2.0,
+                        "number_of_turns": 22,
+                        "intial_angle": 0.0
+                    },
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "fs_body"
+                }
+            ]
+        },
+        "component_024_push_button_return_spring": {
+            "component_path": "push_button_return_spring",
+            "occurrences": [
+                {
+                    "occurrence_name": "left_button_spring_occ",
+                    "rotation_angle": 1.5708,
+                    "rotation_axis": "y",
+                    "position": {
+                        "x": 11.0,
+                        "y": 153.0,
+                        "z": -23.0
+                    }
+                },
+                {
+                    "occurrence_name": "right_button_spring_occ",
+                    "rotation_angle": 1.5708,
+                    "rotation_axis": "y",
+                    "position": {
+                        "x": 279.0,
+                        "y": 153.0,
+                        "z": -23.0
+                    }
+                }
+            ],
+            "sketches": [
+                {
+                    "sketch_id": "bs_sk",
+                    "lines": null,
+                    "profiles": [
+                        {
+                            "profile_id": "bs_prof",
+                            "profile_description": "Circle of diameter 0.8 mm representing the compression-spring wire cross-section, located at the start of the helix. Sketch plane normal to the helix start tangent."
+                        }
+                    ]
+                }
+            ],
+            "features": [
+                {
+                    "feature_id": "bs_f_sweep",
+                    "feature_type": "sweep",
+                    "profile": {
+                        "sketch_ID": "bs_sk",
+                        "profile_id": "bs_prof"
+                    },
+                    "sweep_path": {
+                        "path_type": "Helix",
+                        "radius": 5.6,
+                        "pitch": 1.8333,
+                        "number_of_turns": 12,
+                        "intial_angle": 0.0
+                    },
+                    "operation": "new_body",
+                    "target_body_id": null,
+                    "result_body_id": "bs_body"
                 }
             ]
         }
-    }
+    },
+    "assembly_instructions": "All component geometry is constructed in the playfield frame: origin at the front-left corner of the playfield upper surface, +X to the player's right, +Y toward the back, +Z perpendicular to and above the playfield. All linear dimensions are millimetres.\n\n1. TILT: After all playfield-frame geometry is constructed, the entire assembly is rotated as a rigid body by +6.5 degrees (+0.1134 rad) about the global X axis so that the front (Y = 0) is lower than the rear (Y = 560), producing the 6.5-degree playfield incline. The front feet (15 mm tall) and rear feet (82 mm tall) establish this same incline from the desk; the feet occurrence positions are placed beneath the cabinet bottom panel at Z = -72.\n\n2. CABINET: The cabinet shell encloses X = -18 to 308 and Y = -18 to 578, with 18 mm walls and a 12 mm bottom panel. The inner cavity is X = 0 to 290, Y = 0 to 560. Walls rise to Z = +30; the bottom panel outer face is Z = -72. Support cleats at Z = -24 to -12 on the left and right inner walls (Y = 100-145, 161-280 and 340-520) carry the playfield panel so its top face is at Z = 0; the 16 mm gap at Y = 145-161 in each cleat is a full-height relief allowing the push-button shafts to pass through to the flipper cranks. Two \u00d88 mm flipper return-spring anchor posts rise from the bottom-panel inner face (Z = -60) to Z = -32 at (90, 124) and (171, 124); they sit in the open underside cavity, clear of the cleats and clear of the push-button shafts, and each carries the end hook of one flipper return spring.\n\n3. PLAYFIELD: The 290 x 560 x 12 mm playfield panel fits into the cavity on the cleats with its top face at Z = 0. Its top-right corner is cut back along the R70 arc centred at (220, 490). The two 6.1 mm flipper-shaft bores are at (83, 175) and (178, 175).\n\n4. CORNER GUIDE AND HOOD: The corner deflection guide is fitted into the top-right corner so that its concave R70 face is continuous with the right wall at X = 290 and the back wall at Y = 560. The clear acrylic corner hood sits on the wall and guide tops from Z = +30 to +33 over X = 220 to 290, Y = 480 to 560.\n\n5. SHOOTER LANE AND PLUNGER: The shooter-lane divider occupies X = 261 to 266, Y = 86 to 470, forming the 24 mm wide lane X = 266 to 290 against the right wall. The plunger is coaxial with the lane at X = 278, Z = +8, with its pusher plate front face at Y = 25 at rest. The plunger spring is installed around the rod between the front wall outer face (Y = -18) and the rear rod collar shoulder at Y = -78, spanning Y = -18 to -78 so it is captured and preloaded; the \u00d822 (radius 11 mm) collar from Y = -82 to -78 provides the -Y spring seat, its \u00d822 diameter exceeding the spring coil inner diameter (\u224818.4 mm) so the spring bears on a genuine shoulder while leaving 2 mm radial clearance to the \u00d826 knob. The ball at rest has its centre at (278, 33, 8).\n\n6. DRAIN RAIL AND GATE: The drain rail runs as a 6 mm thick, 16 mm tall wall from (0, 190) to (254, 56). Its free end at (254, 56) and the divider nose at (261, 86) form the only passage between the play area and the shooter lane. The one-way gate flap is pivoted at the divider nose (261, 86) and hangs across this passage; its free end moves toward +X into the shooter lane when a draining ball pushes it.\n\n7. FLIPPERS: The left flipper shaft passes through the playfield at (83, 175); the right at (178, 175). Each blade is built with its pivot at the local origin and is rotated into its 25-degree rest attitude by the occurrence rotation: left flipper -25 degrees (-0.4363 rad) and right flipper +25 degrees (+0.4363 rad) about Z. Each crank is built at a 65-degree included angle to its blade so that, at rest, both cranks point toward -Y, with the left crank knob at (83, 153) and the right at (178, 153), both at Z = -23. Each crank additionally carries an integral \u00d811 mm eye boss hanging below the crank body (extruded from Z = -26 down to Z = -34) centred 7 mm along the crank and 7 mm laterally outboard of the pivot, i.e. at world (90, 168) on the left and (171, 168) on the right at rest; the \u00d811 boss spans local lateral 1.5 mm to 12.5 mm, overlapping the 6 mm crank bar by 1.5 mm so its top face shares a finite area with the crank bottom face at Z = -26 and the join produces a single body, and each boss is bored \u00d83.5 mm so it forms a spring eye. The eyes sit below the crank sweep band (Z = -26 to -20), so they never foul the crank, the knob or the push-button shaft.\n\n8. PUSH-BUTTONS: The left push-button is mounted in the left wall at Y = 153, Z = -23 with its shaft along +X; its 98 mm shaft reaches world X = 80 and bears on the left crank knob (\u00d86, centre X = 83, so its -X cylindrical surface is at X = 80) with a 0 mm gap at rest. The right push-button is mounted in the right wall at Y = 153, Z = -23 with its shaft along -X; its 127 mm shaft reaches X = 181 and bears on the right crank knob at X = 178 (knob +X edge at X = 181, 0 mm gap). The button caps protrude 10 mm from the outer wall faces. Both shafts pass through the full-height relief openings (Y = 145-161) in the side-wall support cleats so they can reach the crank knobs.\n\n9. BUTTON RETURN SPRINGS: Each push-button is returned outward to its rest stop by a \u00d812 mm OD, 0.8 mm wire compression spring (free length 32 mm, rate about 0.5 N/mm) trapped coaxially on the \u00d88 mm shaft between the side-wall inner face and the fixed \u00d814 mm collar, installed at 22 mm length (about 5 N preload). The left spring spans world X = 0 to 22 (wall inner face to the collar face at X = 22) and the right spring spans world X = 268 to 290 (collar face at X = 268 to the wall inner face at X = 290); both are centred at Y = 153, Z = -23 (helix axis along X, mean coil radius 5.6 mm, ID 10.4 mm so it clears the \u00d88 shaft and seats on the \u00d814 collar). Their \u00d812 mm envelope (Y = 147 to 159) passes through the 16 mm cleat relief at Y = 145-161, so neither spring touches a cleat. The collars are held 22 mm inboard of the wall inner faces by the button profile itself, so each spring is compressed between the wall and the collar and drives its button back out to the protruding rest position when the player releases it.\n\n10. FLIPPER RETURN SPRINGS: Each flipper is returned to its 25-degree-below rest stop by a \u00d86 mm OD, 0.6 mm wire extension spring (free length 40 mm, rate about 0.2 N/mm) hooked between the crank eye and the cabinet anchor post. Both springs lie along Y (helix axis at Z = -30, below the crank band Z = -26 to -20, clear of the crank and knob sweep, of the push-button shafts at Y = 153 and of the side-wall cleats) and are installed at 44 mm length (4 mm of preload extension): the left spring runs from the crank eye at (90, 168) forward to the anchor post at (90, 124); the right spring runs from the crank eye at (171, 168) forward to the anchor post at (171, 124). Because each spring line of action is offset about 7 mm outboard of its flipper pivot, the spring is always in tension and always produces a returning torque: for the left flipper the eye is on the +X side of the pivot so the spring torque is negative (driving the crank and blade back from the +45-degree flipped position to rest), and for the right flipper the eye is on the -X side so the torque is positive (driving back from the -45-degree flipped position to rest). The moment arm stays on the same side of the pivot over the whole 45-degree throw, so the mechanism never goes over-centre.\n\n11. PLAYFIELD FURNITURE: The three recoil bumpers are placed at cap centres (70, 410), (130, 450) and (190, 410). The two rubber posts are at (108, 330) and (153, 330). The four slingshot posts are at (40, 250), (46, 200), (221, 250) and (215, 200); the two silicone rubber bands each form a horizontal loop at Z = +8 that wraps its pair of posts, with loop centres at (43, 225) and (218, 225), the loop solid lying only in the Z = 6.5 to 9.5 band. The three rebound target plates are mounted with their rubber-faced +X surfaces at X = 30 and their centres at Y = 470, 505 and 540.\n\n12. BACKBOX: The decorative backbox sits on top of the rear wall, spanning X = -18 to 308, Y = 518 to 578, from Z = +30 to Z = +170, with the 3 mm printed backglass set into its front face.\n\n13. PLAY FUNCTION: The player pulls the plunger knob back 40 mm and releases it, launching the ball up the lane. The ball is deflected left by the R70 corner guide, crosses the top of the playfield, rebounds from the target bank, falls through the bumpers, posts and slingshot bands, and is batted by the flippers. Pressing a side button drives its push-button shaft inward against the crank knob, swinging that flipper up through 45 degrees against its return spring; releasing the button lets the button return spring drive the button back out while the flipper return spring swings the flipper back to its rest stop, so the flippers recover automatically. A drained ball lands on the drain rail, rolls rightward along it, pushes the one-way gate open, and returns to the shooter lane against the plunger pusher plate, re-arming the machine for the next launch."
 }
