@@ -55,7 +55,7 @@ async def validate_model(api_key, messages):
                     return validation_feedback
                 else:
                     result = await fusion.session.call_tool(tool.function.name, arguments = tool.function.arguments)
-                    messages.append({"role":"assistant","content":chat.choices[0].message.content})
+                    messages.append({"role":"assistant","content":chat.choices[0].message})
                     messages.append({"role":"tool", "tool_call_id":tool.id, "content":result})
                 
 

@@ -155,7 +155,7 @@ Do not spend the majority of your response repeating the validation feedback, de
 
 ## 5. Output Requirements
 
-Return your result using the `return_components` function.
+Return your result using the `finished_modelling` function.
 
 The returned component specifications must represent the corrected design and retain all unaffected existing specifications.
 
